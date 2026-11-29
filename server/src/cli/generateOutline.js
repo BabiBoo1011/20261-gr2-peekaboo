@@ -34,7 +34,11 @@ try {
     console.log(JSON.stringify(result, null, 2));
   } else {
     console.log(`${result.outline.title}  (${result.model}, ${result.attempts} lần thử, ${(result.durationMs / 1000).toFixed(1)} giây)`);
-    result.outline.slides.forEach((s, i) => console.log(`  ${i + 1}. ${s.sentence}   [${s.scene.objects.join(', ')}]`));
+    result.outline.slides.forEach((s, i) => {
+      const vi = result.vietnamese[i];
+      console.log(`  ${i + 1}. ${s.sentence}   [${s.scene.objects.join(', ')}]`);
+      console.log(`     ${vi.sentenceVi ?? '(chưa có nghĩa)'}   ${vi.vocabulary.map((w) => `${w.en} = ${w.vi ?? '?'}`).join(', ')}`);
+    });
     for (const w of result.warnings) console.log(`  ⚠ ${w}`);
     for (const f of result.fixes) console.log(`  ✎ tự sửa${f.slide ? ` slide ${f.slide}` : ''}: ${f.message}`);
   }

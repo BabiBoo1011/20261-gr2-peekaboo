@@ -81,6 +81,7 @@ CREATE TABLE slides (
   position    smallint    NOT NULL CHECK (position BETWEEN 1 AND 10),   -- BR01
   title       text        NOT NULL,
   sentence    text        NOT NULL,
+  sentence_vi text,                                       -- nghĩa câu mẫu (CV3.2a); NULL khi chưa ghép được, giáo viên tự điền
   vocabulary  jsonb       NOT NULL DEFAULT '[]',          -- [{ "en": "cat", "vi": "con mèo" }]
   scene       jsonb       NOT NULL,
   created_at  timestamptz NOT NULL DEFAULT now(),

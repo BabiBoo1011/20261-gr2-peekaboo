@@ -29,7 +29,11 @@ Tách hai loại để **LLM không bao giờ sinh con số toạ độ** (xem [
 | `relations[].object` | chuỗi | | Vật làm mốc |
 | `relations[].object2` | chuỗi | chỉ dùng với *between* | Vật làm mốc thứ hai |
 
-- LLM **chỉ sinh tiếng Anh**. Nghĩa tiếng Việt được ghép từ `nameVi` trong thư viện mô hình (CV3.2a), không dùng bản dịch của LLM.
+- LLM **chỉ sinh tiếng Anh**. Nghĩa tiếng Việt được ghép từ `nameVi` trong thư viện mô hình (CV3.2a, [`shared/vietnamese.js`](../shared/vietnamese.js)), không dùng bản dịch của LLM:
+  - Câu: `<vật> ở <vị trí> <vật mốc>.`, ví dụ *Con mèo ở dưới cái bàn.*, *Quả bóng ở giữa cái ghế và cái hộp.*
+  - Giới từ: in = ở trong, on = ở trên, under = ở dưới, behind = ở phía sau, in front of = ở phía trước, next to = ở bên cạnh, between = ở giữa.
+  - Từ vựng: `[{ "en": "cat", "vi": "con mèo" }]`, đúng dạng cột `vocabulary` của bảng `slides`. Từ không tra được thì `vi` là `null`, giáo viên tự điền (F21).
+  - Nghĩa không nằm trong dàn ý; bước sinh dàn ý trả kèm trường `vietnamese` (mỗi slide một `{ sentenceVi, vocabulary }`), lưu vào cột `slides.sentence_vi` và `slides.vocabulary`. Client dùng lại cùng hàm khi đổi giới từ trên slide (F35).
 - Schema dàn ý chỉ dùng các từ khoá Ollama hỗ trợ (`type`, `properties`, `required`, `enum`, `minItems`, `maxItems`…), vì cũng được gửi cho Ollama để ép cấu trúc đầu ra (CV3.2).
 
 Ví dụ:

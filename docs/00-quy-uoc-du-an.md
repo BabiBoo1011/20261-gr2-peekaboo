@@ -52,7 +52,8 @@ Tài liệu này quy định cấu trúc thư mục, cách đặt tên và cách
 │
 ├── shared/                    Dùng chung cho client và server
 │   ├── schemas/                   JSON Schema của dàn ý và cảnh 3D
-│   └── constants.js               Giới từ, chủ đề, mã trạng thái
+│   ├── constants.js               Giới từ, chủ đề, mã trạng thái
+│   └── vietnamese.js              Ghép nghĩa tiếng Việt cho câu mẫu và từ vựng
 │
 ├── database/
 │   ├── schema.sql                 Tạo bảng

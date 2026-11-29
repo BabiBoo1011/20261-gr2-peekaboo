@@ -179,6 +179,7 @@ GET /api/lessons/12
       "position": 1,
       "title": "Under",
       "sentence": "The cat is under the table.",
+      "sentenceVi": "Con mèo ở dưới cái bàn.",
       "vocabulary": [{ "en": "cat", "vi": "con mèo" }, { "en": "table", "vi": "cái bàn" }],
       "scene": { "units": "m", "up": "+Y", "front": "+Z", "objects": ["..."], "relations": ["..."], "camera": {}, "warnings": [] }
     }

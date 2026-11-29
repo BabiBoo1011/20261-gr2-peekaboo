@@ -51,3 +51,7 @@ Cùng 4 đề bài như mục 2 (đề 4 thêm số slide = 5, giống ứng d�
 - Đề "bedroom" ở cả 2 mô hình cần sinh lại 1 lần; lần 2 đã sửa xong lỗi.
 - Tự sửa: bỏ 1 vật thừa. Đổi *beside* → *next to* kèm cảnh báo.
 - Chưa phải lỗi nhưng cần chấm ở RQ3: lệch chủ đề (*pencil, book* trong bài đồ ăn), cảnh lạ (*tiger behind the bunk bed*).
+
+## 6. Ghép nghĩa tiếng Việt (CV3.2a, 29/11)
+
+Hàm [`shared/vietnamese.js`](../../shared/vietnamese.js) ghép nghĩa từ tên tiếng Việt trong thư viện theo mẫu "ở …". Đặt ở `shared/` để client dùng lại khi đổi giới từ (F35). Cả 91 mô hình đều có tên tiếng Việt. Thử với Ollama: *The book is between the chair and the table.* → *Quyển sách ở giữa cái ghế và cái bàn.*

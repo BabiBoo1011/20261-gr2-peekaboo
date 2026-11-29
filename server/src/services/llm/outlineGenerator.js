@@ -6,6 +6,7 @@ import { OLLAMA_MODEL } from '../../config.js';
 import { chat as ollamaChat } from './ollamaClient.js';
 import { buildSystemPrompt, buildUserPrompt, buildOutlineFormat } from './outlinePrompt.js';
 import { checkOutline, preprocessRequest } from './outlineCheck.js';
+import { buildNameMap, slideVi } from '../../../../shared/vietnamese.js';
 
 export const MAX_ATTEMPTS = 3; // BR03
 const OUTLINE_SCHEMA = JSON.parse(
@@ -28,7 +29,8 @@ function feedback(errors) {
 /**
  * input: { request, grade?, slideCount? }
  * deps:  { models (thư viện, không gồm mô hình bị ẩn), chat? (để thay khi kiểm thử), model?, temperature? }
- * Trả về { outline, model, attempts, durationMs, warnings, fixes, log }
+ * Trả về { outline, vietnamese, model, attempts, durationMs, warnings, fixes, log }
+ * vietnamese[i] = { sentenceVi, vocabulary: [{ en, vi }] } của slide i, ghép từ thư viện (CV3.2a)
  */
 export async function generateOutline(input, { models, chat = ollamaChat, model = OLLAMA_MODEL, temperature = 0.2 }) {
   const started = Date.now();
@@ -38,6 +40,7 @@ export async function generateOutline(input, { models, chat = ollamaChat, model 
     { role: 'system', content: buildSystemPrompt(models) },
     { role: 'user', content: buildUserPrompt({ ...input, request: pre.request }) },
   ];
+  const names = buildNameMap(models);
   const log = [];
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -56,6 +59,7 @@ export async function generateOutline(input, { models, chat = ollamaChat, model 
     if (!result.errors.length) {
       return {
         outline: result.outline,
+        vietnamese: result.outline.slides.map((slide) => slideVi(slide, names)),
         model,
         attempts: attempt,
         durationMs: Date.now() - started,

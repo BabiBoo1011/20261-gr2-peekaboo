@@ -27,6 +27,7 @@ test('đúng ngay lần đầu: 1 lần gọi, gửi kèm schema có danh sách 
   assert.equal(r.attempts, 1);
   assert.equal(calls.length, 1);
   assert.deepEqual(r.outline, EXAMPLE_OUTLINE);
+  assert.deepEqual(r.vietnamese.map((v) => v.sentenceVi), ['Con mèo ở dưới cái bàn.', 'Quả bóng ở giữa cái ghế và cái hộp.']);
   const enumNames = calls[0].format.properties.slides.items.properties.scene.properties.objects.items.enum;
   assert.equal(enumNames.length, models.length);
   assert.match(calls[0].messages[1].content, /Grade: 3/);
