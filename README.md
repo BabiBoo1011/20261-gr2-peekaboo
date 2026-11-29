@@ -67,7 +67,7 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
 
 5. Mở <http://localhost:5173>. Đầu trang hiện trạng thái Server, PostgreSQL, Ollama; bên trái là danh sách mô hình, bấm vào để xem mô hình 3D.
 
-Sinh thử dàn ý bài giảng từ dòng lệnh (cần Ollama đang chạy; đổi mô hình bằng `--model llama3.1:8b`; thêm `--save` để ghi nhật ký vào bảng `generations`):
+Sinh thử dàn ý bài giảng từ dòng lệnh (cần Ollama đang chạy; đổi mô hình bằng `--model llama3.1:8b`, đổi nhà cung cấp LLM bằng `--provider`; thêm `--save` để ghi nhật ký vào bảng `generations`):
 
 ```bash
 npm --prefix server run outline -- "Bài học về in, on, under cho lớp 3" --grade 3 --slides 3
@@ -83,4 +83,4 @@ Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem t
 
 ## Trạng thái
 
-Đang ở **giai đoạn 3 – Sinh dàn ý bằng LLM** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
+Đã xong **giai đoạn 3 – Sinh dàn ý bằng LLM**; tiếp theo là **giai đoạn 4 – Tìm mô hình 3D** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).

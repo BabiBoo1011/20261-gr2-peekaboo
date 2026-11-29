@@ -1,21 +1,24 @@
 // Sinh dàn ý bài giảng từ dòng lệnh (CV3.2, phục vụ mốc M3).
 // Cách dùng (trong thư mục server):
 //   npm run outline -- "Bài học về in, on, under cho lớp 3" --grade 3 --slides 3
-//   thêm --model llama3.1:8b để đổi mô hình, --json để in toàn bộ kết quả dạng JSON,
+//   thêm --model llama3.1:8b để đổi mô hình, --provider để đổi nhà cung cấp LLM (mặc định LLM_PROVIDER),
+//   --json để in toàn bộ kết quả dạng JSON,
 //   --save để ghi nhật ký lần sinh vào bảng generations (CV3.4, dữ liệu RQ3)
 import { parseArgs } from 'node:util';
 import { listModels } from '../services/modelLibrary.js';
 import { generateOutline, OutlineGenerationError } from '../services/llm/outlineGenerator.js';
 import { saveGeneration } from '../services/generationLog.js';
 import { pool } from '../db/pool.js';
-import { OLLAMA_MODEL } from '../config.js';
+import { getProvider } from '../services/llm/provider.js';
+import { LLM_PROVIDER } from '../config.js';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     grade: { type: 'string' },
     slides: { type: 'string' },
-    model: { type: 'string', default: OLLAMA_MODEL },
+    provider: { type: 'string', default: LLM_PROVIDER },
+    model: { type: 'string' },
     json: { type: 'boolean', default: false },
     save: { type: 'boolean', default: false },
   },
@@ -25,6 +28,15 @@ if (!request) {
   console.error('Cần nhập mô tả bài giảng, ví dụ: npm run outline -- "Bài học về in, on, under" --grade 3 --slides 3');
   process.exit(1);
 }
+
+let provider;
+try {
+  provider = getProvider(values.provider);
+} catch (err) {
+  console.error(`✗ ${err.message}`);
+  process.exit(1);
+}
+const model = values.model ?? provider.defaultModel;
 
 const input = {
   request,
@@ -36,7 +48,7 @@ const input = {
 async function save(entry) {
   if (!values.save) return;
   try {
-    const id = await saveGeneration({ input, model: values.model, ...entry });
+    const id = await saveGeneration({ input, model, ...entry });
     console.log(`  ✓ đã ghi nhật ký: generations.id = ${id}`);
   } catch (err) {
     console.error(`  ✗ không ghi được nhật ký: ${err.message}`);
@@ -45,11 +57,11 @@ async function save(entry) {
 
 let exitCode = 0;
 try {
-  const result = await generateOutline(input, { models: await listModels(), model: values.model });
+  const result = await generateOutline(input, { models: await listModels(), provider, model });
   if (values.json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
-    console.log(`${result.outline.title}  (${result.model}, ${result.attempts} lần thử, ${(result.durationMs / 1000).toFixed(1)} giây)`);
+    console.log(`${result.outline.title}  (${result.provider}/${result.model}, ${result.attempts} lần thử, ${(result.durationMs / 1000).toFixed(1)} giây)`);
     result.outline.slides.forEach((s, i) => {
       const vi = result.vietnamese[i];
       console.log(`  ${i + 1}. ${s.sentence}   [${s.scene.objects.join(', ')}]`);

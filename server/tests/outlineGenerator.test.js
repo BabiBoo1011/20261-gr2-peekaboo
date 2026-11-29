@@ -23,7 +23,7 @@ wrongPlace.slides[0].sentence = 'The cat is in the table.';
 
 test('đúng ngay lần đầu: 1 lần gọi, gửi kèm schema có danh sách vật', async () => {
   const { chat, calls } = fakeChat([EXAMPLE_OUTLINE]);
-  const r = await generateOutline({ request: 'Bài học về under, between', grade: 3, slideCount: 2 }, { models, chat });
+  const r = await generateOutline({ request: 'Bài học về under, between', grade: 3, slideCount: 2 }, { models, provider: { name: 'fake', chat } });
   assert.equal(r.attempts, 1);
   assert.equal(calls.length, 1);
   assert.deepEqual(r.outline, EXAMPLE_OUTLINE);
@@ -35,7 +35,7 @@ test('đúng ngay lần đầu: 1 lần gọi, gửi kèm schema có danh sách 
 
 test('lỗi lớn thì sinh lại, gửi kèm danh sách lỗi cho LLM', async () => {
   const { chat, calls } = fakeChat([wrongPlace, EXAMPLE_OUTLINE]);
-  const r = await generateOutline({ request: 'x', slideCount: 2 }, { models, chat });
+  const r = await generateOutline({ request: 'x', slideCount: 2 }, { models, provider: { name: 'fake', chat } });
   assert.equal(r.attempts, 2);
   const retry = calls[1].messages;
   assert.equal(retry.at(-2).role, 'assistant');
@@ -45,7 +45,7 @@ test('lỗi lớn thì sinh lại, gửi kèm danh sách lỗi cho LLM', async (
 
 test('trả lời không phải JSON cũng được sinh lại', async () => {
   const { chat } = fakeChat(['không phải JSON', EXAMPLE_OUTLINE]);
-  const r = await generateOutline({ request: 'x' }, { models, chat });
+  const r = await generateOutline({ request: 'x' }, { models, provider: { name: 'fake', chat } });
   assert.equal(r.attempts, 2);
   assert.equal(r.log[0].errors[0].code, 'INVALID_JSON');
 });
@@ -53,7 +53,7 @@ test('trả lời không phải JSON cũng được sinh lại', async () => {
 test(`sau ${MAX_ATTEMPTS} lần vẫn lỗi thì báo lỗi kèm nhật ký (BR03)`, async () => {
   const { chat, calls } = fakeChat([wrongPlace]);
   await assert.rejects(
-    generateOutline({ request: 'x' }, { models, chat }),
+    generateOutline({ request: 'x' }, { models, provider: { name: 'fake', chat } }),
     (err) => err instanceof OutlineGenerationError && err.log.length === MAX_ATTEMPTS,
   );
   assert.equal(calls.length, MAX_ATTEMPTS);
@@ -61,7 +61,7 @@ test(`sau ${MAX_ATTEMPTS} lần vẫn lỗi thì báo lỗi kèm nhật ký (BR0
 
 test('giới từ đồng nghĩa được đổi trước khi gửi, kèm cảnh báo', async () => {
   const { chat, calls } = fakeChat([EXAMPLE_OUTLINE]);
-  const r = await generateOutline({ request: 'Dạy beside và at' }, { models, chat });
+  const r = await generateOutline({ request: 'Dạy beside và at' }, { models, provider: { name: 'fake', chat } });
   assert.match(calls[0].messages[1].content, /Dạy next to và at/);
   assert.equal(r.warnings.length, 2);
 });

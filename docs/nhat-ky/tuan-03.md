@@ -68,3 +68,9 @@ Hàm [`generationLog.js`](../../server/src/services/generationLog.js) ghi mỗi 
   - r06 (câu chuyện con mèo): hợp lệ, nhưng slide 2 bỏ con mèo (*book on the chair*), sẽ bị trừ điểm M3.
   - r13 (đủ 7 giới từ): **thất bại sau 3 lần**, cả 3 lần đều *in the bookcase*. Giá sách trong thư viện chỉ có mặt đỡ, chưa có lòng chứa. **Đã sửa:** thêm vai trò chứa cho giá sách, nhập tay ngăn giữa (đáy 0,757 m, trần 1,186 m, rộng 0,7 × sâu 0,4 m) vì đo tự động từ trên xuống bị mặt nóc che. Chạy lại: cả `qwen2.5:7b` (38,9 giây) và `llama3.1:8b` (58,1 giây) đều hợp lệ ngay lần đầu.
   - r14 (*at, above, near*): hợp lệ sau 3 lần, có cảnh báo.
+
+## 9. Tách lớp nhà cung cấp LLM (CV3.6, 29/11)
+
+[`provider.js`](../../server/src/services/llm/provider.js) định nghĩa giao diện chung (`name`, `defaultModel`, `chat`, `check`); Ollama là nhà cung cấp duy nhất hiện có. Bộ sinh dàn ý, trang trạng thái và dòng lệnh chỉ gọi qua lớp này. Đổi mô hình: `OLLAMA_MODEL` hoặc `--model`; đổi nhà cung cấp: `LLM_PROVIDER` hoặc `--provider`. Mô hình trên mạng (để so sánh ở RQ3, nếu kịp) chỉ cần thêm một nhà cung cấp mới.
+
+**Giai đoạn 3 xong** (CV3.1–CV3.6). Mốc M3 còn chờ giai đoạn 4 (gắn vật với mô hình, RQ1 sơ bộ).

@@ -1,5 +1,5 @@
 import { checkDatabase } from '../db/pool.js';
-import { checkOllama } from '../services/llm/ollamaClient.js';
+import { getProvider } from '../services/llm/provider.js';
 
 // Kiểm tra từng dịch vụ; một dịch vụ lỗi không làm hỏng cả phản hồi
 async function probe(check) {
@@ -11,6 +11,7 @@ async function probe(check) {
 }
 
 export async function getHealth(req, res) {
-  const [database, ollama] = await Promise.all([probe(checkDatabase), probe(checkOllama)]);
+  // Giữ tên trường "ollama" để client hiện tại không phải sửa
+  const [database, ollama] = await Promise.all([probe(checkDatabase), probe(() => getProvider().check())]);
   res.json({ server: { ok: true }, database, ollama });
 }

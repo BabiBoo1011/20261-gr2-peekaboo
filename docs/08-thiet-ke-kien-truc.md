@@ -46,7 +46,7 @@ flowchart LR
 | Khung 3D | `client/src/scene` | Hiển thị cảnh theo `scene.schema.json`, xoay, bấm vật, đổi giới từ | 2 (khung), 6 |
 | API | `server/src/routes`, `controllers`, `middlewares` | Nhận yêu cầu, kiểm tra dữ liệu và quyền ([docs/03](03-thiet-ke-api.md)) | 6 |
 | Công việc sinh chạy nền | `server/src/services` | Điều phối 3 bước sinh, lưu trạng thái để client hỏi (F14) | 6 |
-| Sinh dàn ý | `server/src/services/llm` | Gọi Ollama kèm `outline.schema.json`, kiểm tra, thử lại tối đa 3 lần | 3 |
+| Sinh dàn ý | `server/src/services/llm` | Gọi LLM qua lớp nhà cung cấp (`provider.js`; hiện có Ollama) kèm `outline.schema.json`, kiểm tra, thử lại tối đa 3 lần | 3 |
 | Tìm mô hình | `server/src/services/retrieval` | Kết hợp từ khoá và vector ngữ nghĩa, so với ngưỡng (BR09) | 4 |
 | Sắp xếp cảnh | `server/src/services/layout` | Quy tắc cho 7 giới từ, chống chồng lấn, chọn camera | 5 |
 | Truy cập CSDL | `server/src/db` | Mọi câu SQL có tham số (NFR03) | 2 (kết nối), 6 |

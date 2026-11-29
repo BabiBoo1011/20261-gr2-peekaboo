@@ -1,4 +1,4 @@
-// Gọi Ollama qua HTTP API.
+// Nhà cung cấp LLM: Ollama chạy cục bộ, gọi qua HTTP API (giao diện chung: xem provider.js).
 import { OLLAMA_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT_MS } from '../../config.js';
 
 async function request(pathname) {
@@ -32,3 +32,10 @@ export async function chat({ messages, format, model = OLLAMA_MODEL, options = {
   const data = await res.json();
   return data.message?.content ?? '';
 }
+
+export const ollamaProvider = {
+  name: 'ollama',
+  defaultModel: OLLAMA_MODEL,
+  chat,
+  check: checkOllama,
+};

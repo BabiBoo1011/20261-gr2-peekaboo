@@ -2,8 +2,7 @@
 // tự sửa lỗi nhỏ, còn lỗi lớn thì gửi lại danh sách lỗi cho LLM sửa; tối đa 3 lần (BR03).
 import fs from 'node:fs';
 import path from 'node:path';
-import { OLLAMA_MODEL } from '../../config.js';
-import { chat as ollamaChat } from './ollamaClient.js';
+import { getProvider } from './provider.js';
 import { buildSystemPrompt, buildUserPrompt, buildOutlineFormat } from './outlinePrompt.js';
 import { checkOutline, preprocessRequest } from './outlineCheck.js';
 import { buildNameMap, slideVi } from '../../../../shared/vietnamese.js';
@@ -30,11 +29,12 @@ function feedback(errors) {
 
 /**
  * input: { request, grade?, slideCount? }
- * deps:  { models (thư viện, không gồm mô hình bị ẩn), chat? (để thay khi kiểm thử), model?, temperature? }
- * Trả về { outline, vietnamese, model, attempts, durationMs, warnings, fixes, log }
+ * deps:  { models (thư viện, không gồm mô hình bị ẩn), provider? (nhà cung cấp LLM, mặc định theo LLM_PROVIDER;
+ *          kiểm thử truyền nhà cung cấp giả), model? (mặc định provider.defaultModel), temperature? }
+ * Trả về { outline, vietnamese, provider, model, attempts, durationMs, warnings, fixes, log }
  * vietnamese[i] = { sentenceVi, vocabulary: [{ en, vi }] } của slide i, ghép từ thư viện (CV3.2a)
  */
-export async function generateOutline(input, { models, chat = ollamaChat, model = OLLAMA_MODEL, temperature = 0.2 }) {
+export async function generateOutline(input, { models, provider = getProvider(), model = provider.defaultModel, temperature = 0.2 }) {
   const started = Date.now();
   const pre = preprocessRequest(input.request);
   const format = buildOutlineFormat(OUTLINE_SCHEMA, models);
@@ -49,7 +49,7 @@ export async function generateOutline(input, { models, chat = ollamaChat, model 
     const t0 = Date.now();
     let content;
     try {
-      content = await chat({ model, messages, format, options: { temperature } });
+      content = await provider.chat({ model, messages, format, options: { temperature } });
     } catch (err) {
       // Lỗi gọi LLM (Ollama tắt, quá thời gian): gắn thêm thông tin để vẫn ghi được nhật ký (CV3.4)
       Object.assign(err, { log, attempts: attempt, durationMs: Date.now() - started });
@@ -69,6 +69,7 @@ export async function generateOutline(input, { models, chat = ollamaChat, model 
       return {
         outline: result.outline,
         vietnamese: result.outline.slides.map((slide) => slideVi(slide, names)),
+        provider: provider.name,
         model,
         attempts: attempt,
         durationMs: Date.now() - started,

@@ -6,6 +6,8 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 
 export const PORT = Number(process.env.PORT ?? 3001);
 export const DATABASE_URL = process.env.DATABASE_URL;
+// Nhà cung cấp LLM (CV3.6); hiện chỉ có "ollama"
+export const LLM_PROVIDER = process.env.LLM_PROVIDER ?? 'ollama';
 export const OLLAMA_URL = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 // Mô hình sinh dàn ý; tạm dùng qwen2.5:7b, chọn chính thức sau khi có kết quả RQ3
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'qwen2.5:7b';
