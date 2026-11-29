@@ -47,12 +47,15 @@ erDiagram
         bigint id PK
         bigint lesson_id FK
         text request_text
+        smallint grade
+        smallint slide_count
         text llm_model
         jsonb outline
         smallint attempts
         integer duration_ms
         text status
         text error
+        jsonb attempt_log
         timestamptz created_at
     }
     models {
@@ -89,7 +92,7 @@ erDiagram
 | `users` | Tài khoản giáo viên và quản trị viên | F01–F03, F43 |
 | `lessons` | Bài giảng của giáo viên | F10, F20, F31 |
 | `slides` | Nội dung chữ (câu mẫu, nghĩa tiếng Việt, từ vựng) và cảnh 3D của từng slide | F21–F25 |
-| `generations` | Nhật ký mỗi lần sinh dàn ý | CV3.4, RQ3 |
+| `generations` | Nhật ký mỗi lần sinh dàn ý: mô tả, khối lớp, số slide, mô hình, số lần thử, thời gian, kết quả; `attempt_log` giữ câu trả lời thô và lỗi của từng lần thử để tính tỉ lệ đúng ngay lần đầu (RQ3) | CV3.4, RQ3 |
 | `models` | Thư viện mô hình 3D | F40–F42 |
 | `model_embeddings` | Vector ngữ nghĩa của mô hình | CV4.2, RQ1 |
 

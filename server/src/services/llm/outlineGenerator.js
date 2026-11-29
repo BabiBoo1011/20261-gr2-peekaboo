@@ -15,10 +15,12 @@ const OUTLINE_SCHEMA = JSON.parse(
 
 // Lỗi khi đã thử đủ số lần mà dàn ý vẫn còn lỗi lớn; log ghi lại từng lần thử (dùng cho RQ3)
 export class OutlineGenerationError extends Error {
-  constructor(message, log) {
+  constructor(message, log, durationMs) {
     super(message);
     this.name = 'OutlineGenerationError';
     this.log = log;
+    this.attempts = log.length;
+    this.durationMs = durationMs;
   }
 }
 
@@ -45,7 +47,14 @@ export async function generateOutline(input, { models, chat = ollamaChat, model 
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const t0 = Date.now();
-    const content = await chat({ model, messages, format, options: { temperature } });
+    let content;
+    try {
+      content = await chat({ model, messages, format, options: { temperature } });
+    } catch (err) {
+      // Lỗi gọi LLM (Ollama tắt, quá thời gian): gắn thêm thông tin để vẫn ghi được nhật ký (CV3.4)
+      Object.assign(err, { log, attempts: attempt, durationMs: Date.now() - started });
+      throw err;
+    }
     let parsed = null;
     let result;
     try {
@@ -70,5 +79,5 @@ export async function generateOutline(input, { models, chat = ollamaChat, model 
     }
     messages.push({ role: 'assistant', content }, { role: 'user', content: feedback(result.errors) });
   }
-  throw new OutlineGenerationError(`Không sinh được dàn ý hợp lệ sau ${MAX_ATTEMPTS} lần thử`, log);
+  throw new OutlineGenerationError(`Không sinh được dàn ý hợp lệ sau ${MAX_ATTEMPTS} lần thử`, log, Date.now() - started);
 }

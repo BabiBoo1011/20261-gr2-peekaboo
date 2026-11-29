@@ -97,12 +97,15 @@ CREATE TABLE generations (
   id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   lesson_id    bigint      REFERENCES lessons (id) ON DELETE SET NULL,  -- trống khi chạy thực nghiệm
   request_text text        NOT NULL,
+  grade        smallint    CHECK (grade BETWEEN 1 AND 5),
+  slide_count  smallint    CHECK (slide_count BETWEEN 1 AND 10),        -- số slide giáo viên yêu cầu
   llm_model    text        NOT NULL,                      -- ví dụ qwen2.5:7b
-  outline      jsonb,                                     -- dàn ý trả về lần cuối
+  outline      jsonb,                                     -- dàn ý trả về lần cuối (đã tự sửa lỗi nhỏ)
   attempts     smallint    NOT NULL CHECK (attempts BETWEEN 1 AND 3),   -- BR03
   duration_ms  integer     NOT NULL CHECK (duration_ms >= 0),
   status       text        NOT NULL CHECK (status IN ('SUCCESS', 'FAILED')),
   error        text,
+  attempt_log  jsonb       NOT NULL DEFAULT '[]',         -- từng lần thử: [{ attempt, durationMs, raw, fixes, errors }] (RQ3)
   created_at   timestamptz NOT NULL DEFAULT now(),
   CHECK (status = 'FAILED' OR outline IS NOT NULL)        -- thành công thì phải có dàn ý
 );
