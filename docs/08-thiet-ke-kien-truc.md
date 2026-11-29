@@ -4,7 +4,7 @@ Liên quan: CV2.1 (giai đoạn 2). Tài liệu liên quan: [API](03-thiet-ke-ap
 
 ## 1. Sơ đồ thành phần
 
-Toàn bộ hệ thống chạy trên **một máy cá nhân** (GPU 6 GB); cách đưa đường liên kết chia sẻ ra ngoài sẽ chốt ở CV2.7.
+Toàn bộ hệ thống chạy trên **một máy cá nhân** (GPU 6 GB); cách đưa đường liên kết chia sẻ ra ngoài xem mục 5.
 
 ```mermaid
 flowchart LR
@@ -143,3 +143,58 @@ sequenceDiagram
 3. **Phần gọi LLM tách thành lớp riêng** để đổi mô hình mà không sửa phần khác (NFR06, so sánh mô hình ở RQ3).
 4. **Cấu trúc dữ liệu định nghĩa một lần** trong `shared/`; client, server và kiểm thử cùng dùng.
 5. **Kiểm tra quyền ở server** cho mọi API (NFR03); client chỉ ẩn nút, không phải lớp bảo vệ.
+
+## 5. Triển khai
+
+**Quyết định (CV2.7, 29/11/2026):** chạy toàn bộ hệ thống trên laptop; dùng **Cloudflare Quick Tunnel** để có địa chỉ công khai khi demo và khi học sinh mở đường liên kết chia sẻ; **mạng nội bộ (cùng Wi-Fi)** làm phương án dự phòng.
+
+```mermaid
+flowchart LR
+    subgraph Laptop["Laptop (GPU 6 GB)"]
+        Server["Server Express, cổng 3001<br/>API + bản build của client<br/>+ tệp mô hình"]
+        DB[("PostgreSQL")]
+        Ollama["Ollama"]
+        Tunnel["cloudflared"]
+        Server --> DB
+        Server --> Ollama
+        Tunnel --> Server
+    end
+
+    Edge["Cloudflare<br/>https://(tên ngẫu nhiên).trycloudflare.com"]
+    Remote["Điện thoại, máy tính<br/>ở bất kỳ đâu"]
+    Local["Thiết bị cùng Wi-Fi<br/>(dự phòng)"]
+
+    Remote -- "HTTPS" --> Edge
+    Edge --> Tunnel
+    Local -- "http://(IP laptop):3001" --> Server
+```
+
+### 5.1 Lý do chọn
+
+| Phương án | Ưu điểm | Nhược điểm | Kết luận |
+| --- | --- | --- | --- |
+| **Quick Tunnel** | Miễn phí, không cần tài khoản hay tên miền; mở được từ mọi nơi, có HTTPS | Địa chỉ đổi mỗi lần chạy; không cam kết ổn định; tối đa 200 yêu cầu cùng lúc; không hỗ trợ Server-Sent Events | **Chọn** |
+| Mạng nội bộ (cùng Wi-Fi) | Đơn giản nhất, không cần Internet, không lộ ra ngoài | Chỉ thiết bị cùng Wi-Fi mở được; Wi-Fi trường có thể chặn các máy kết nối với nhau | **Dự phòng** |
+| Tunnel có tên miền riêng | Địa chỉ cố định | Cần tài khoản Cloudflare và mua tên miền, trái với lựa chọn miễn phí | Không chọn |
+| Thuê máy chủ đám mây | Chạy liên tục | Cần GPU để chạy LLM, chi phí cao | Không chọn |
+
+Các giới hạn của Quick Tunnel theo [tài liệu Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
+
+### 5.2 Hệ quả với thiết kế
+
+| # | Hệ quả | Cách xử lý |
+| --- | --- | --- |
+| 1 | Đường hầm chỉ trỏ tới **một cổng** | Khi demo, server Express phục vụ luôn bản build của client (`client/dist`), mọi thứ chạy ở cổng 3001. Khi phát triển vẫn tách client 5173 và server 3001 như hiện nay (CV7.1) |
+| 2 | **Địa chỉ đổi** mỗi lần chạy đường hầm | CSDL chỉ lưu mã chia sẻ (`share_code`), không lưu tên miền; client ghép đường liên kết từ địa chỉ đang mở (`window.location.origin`). Đổi địa chỉ thì gửi lại đường liên kết mới cho học sinh |
+| 3 | Không hỗ trợ **Server-Sent Events** | Thiết kế đã dùng cách client hỏi trạng thái mỗi giây ([docs/03](03-thiet-ke-api.md), mục 2.2), không cần đổi |
+| 4 | Tối đa **200 yêu cầu cùng lúc** | Đủ cho một lớp khoảng 40 học sinh; tệp mô hình và ảnh xem trước được trình duyệt lưu đệm (`maxAge`) để giảm số yêu cầu |
+| 5 | Ứng dụng **lộ ra Internet** khi đường hầm chạy | Chỉ bật đường hầm trong lúc demo hoặc lúc học; `JWT_SECRET` dài và ngẫu nhiên trong `.env`; mật khẩu tài khoản mẫu không dùng lại ở nơi khác |
+| 6 | Laptop là máy chủ duy nhất | Khi học sinh đang xem: laptop cắm sạc, tắt chế độ ngủ, Ollama và PostgreSQL đang chạy |
+| 7 | Dự phòng **mạng nội bộ** | Server nghe trên mọi địa chỉ mạng (mặc định của Express); mở cổng 3001 trong tường lửa Windows cho mạng *Private*; học sinh mở `http://(IP laptop):3001` |
+
+### 5.3 Việc cần làm ở giai đoạn 7
+
+- **CV7.1:** thêm lệnh build client và cho server phục vụ `client/dist`; hướng dẫn chạy bản demo trong README.
+- **CV7.2:** cài `cloudflared`, chạy `cloudflared tunnel --url http://localhost:3001`, thử mở đường liên kết chia sẻ từ điện thoại dùng 4G (khác mạng với laptop) và từ máy khác cùng Wi-Fi.
+- **CV7.3:** chuẩn bị sẵn 3–5 bài giảng mẫu để demo không phụ thuộc thời gian sinh.
+- Nếu cả đường hầm và mạng nội bộ đều không dùng được khi bảo vệ: demo trực tiếp trên laptop và dùng video demo (mốc M6).

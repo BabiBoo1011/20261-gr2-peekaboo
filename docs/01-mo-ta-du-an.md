@@ -382,7 +382,7 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 | CV2.4 | ✅Thiết kế danh sách API | `docs/03-thiet-ke-api.md` |
 | CV2.5 | ✅Phác thảo các màn hình: đăng nhập, đăng ký, danh sách bài giảng, tạo bài giảng, soạn slide, trình chiếu, thư viện, quản lý tài khoản | `docs/09-phac-thao-giao-dien.md` |
 | CV2.6 | ✅Khởi tạo dự án ReactJS và Express; kết nối PostgreSQL và Ollama; hiển thị 1 mô hình `.glb` thật bằng React Three Fiber | Khung dự án chạy được |
-| CV2.7 | **Chốt phương án triển khai** (xem giai đoạn 7) | Ghi chú quyết định |
+| CV2.7 | ✅**Chốt phương án triển khai** (xem giai đoạn 7) | `docs/08-thiet-ke-kien-truc.md`, mục 5 |
 
 **Mốc M2:** thư viện có ít nhất 80 mô hình đã chuẩn hoá, có đủ thông tin; bộ dữ liệu RQ1 đã gán nhãn; khung dự án chạy được, hiển thị được mô hình thật.
 
@@ -445,7 +445,7 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 
 #### Giai đoạn 7 – Triển khai (2 ngày)
 
-Vì mô hình ngôn ngữ chạy trên máy cá nhân, phương án dự kiến là **chạy toàn bộ hệ thống trên máy cá nhân** và dùng một **dịch vụ đường hầm miễn phí** (ví dụ Cloudflare Tunnel) để có địa chỉ công khai khi demo và khi học sinh mở đường liên kết chia sẻ.
+Vì mô hình ngôn ngữ chạy trên máy cá nhân, **đã chốt (CV2.7)**: chạy toàn bộ hệ thống trên máy cá nhân, dùng **Cloudflare Quick Tunnel** (miễn phí, không cần tài khoản) để có địa chỉ công khai khi demo và khi học sinh mở đường liên kết chia sẻ; **mạng nội bộ (cùng Wi-Fi)** làm dự phòng. Chi tiết và hệ quả với thiết kế: [08-thiet-ke-kien-truc.md](08-thiet-ke-kien-truc.md), mục 5.
 
 | Mã | Công việc | Đầu ra |
 | --- | --- | --- |
