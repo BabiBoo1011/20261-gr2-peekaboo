@@ -14,6 +14,12 @@ export async function listModels() {
     tagsEn: item.tagsEn,
     tagsVi: item.tagsVi,
     bbox: item.bbox,
+    // Thuộc tính đặt vật (CV1.4): có mặt đỡ, có gầm, có lòng chứa
+    placement: {
+      ...(item.surface && { surface: item.surface }),
+      ...(item.under && { under: item.under }),
+      ...(item.container && { container: item.container }),
+    },
     credit: item.credit,
     file: `/models/${item.id}.glb`,
     preview: `/previews/${item.id}.png`,

@@ -101,6 +101,11 @@ Các luật sau kiểm tra bằng code ở CV3.3:
 2. Có `object2` khi và chỉ khi giới từ là *between* (schema dàn ý không dùng được `if/then`, vì Ollama không hỗ trợ).
 3. `subject` khác `object` và `object2`.
 4. Câu mẫu phải chứa giới từ của quan hệ.
-5. Vật nên có trong thư viện mô hình (đưa danh sách vật vào prompt ở CV3.1).
+5. ~~Vật nên có trong thư viện mô hình~~: từ CV3.1, bản schema gửi cho Ollama giới hạn tên vật bằng `enum` lấy từ thư viện, nên luật này luôn đúng khi gọi qua Ollama.
+6. `objects` gồm đúng các vật được nhắc trong câu mẫu, không có vật thừa (bộ sắp xếp cảnh không đặt được vật không có quan hệ).
+7. Không có vật trùng: Ollama không áp dụng `uniqueItems` khi sinh, nên phải kiểm tra lại.
+8. Vật làm mốc đúng vai trò đặt vật (CV1.4): *in* cần vật có lòng chứa, *on* cần vật có mặt đỡ, *under* cần vật có gầm.
 
 **Thử với Ollama (27/11/2026, `qwen2.5:7b`, 23 giây):** dàn ý trả về **hợp lệ theo schema** nhưng slide *between* vẫn sai: thiếu `object2`, vật tên `window2` không khớp câu mẫu và không có trong thư viện. Điều này cho thấy schema chỉ bảo đảm **cấu trúc**; các luật trên là bắt buộc.
+
+**Bản schema gửi cho Ollama** (`buildOutlineFormat` trong `server/src/services/llm/outlinePrompt.js`) khác tệp dùng chung ở 2 điểm: tên vật giới hạn bằng `enum`, và `scene` đứng trước `sentence` để LLM chọn vật trước rồi viết câu theo các vật đó (Ollama sinh các trường theo thứ tự trong schema). Kết quả thử: [nhật ký tuần 3](nhat-ky/tuan-03.md).

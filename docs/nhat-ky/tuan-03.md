@@ -1,0 +1,37 @@
+# Nhật ký tuần 3
+
+Ngày: 26/11–2/12/2026 · Liên quan: CV2.1–CV2.7, CV3.1
+
+## 1. Giai đoạn 2 xong (26–29/11)
+
+Mốc M2 đạt ngày 26/11. Thiết kế: JSON Schema ([docs/04](../04-thiet-ke-json.md)), CSDL ([docs/02](../02-thiet-ke-csdl.md)), API ([docs/03](../03-thiet-ke-api.md)), kiến trúc và triển khai ([docs/08](../08-thiet-ke-kien-truc.md)), phác thảo giao diện ([docs/09](../09-phac-thao-giao-dien.md)).
+
+## 2. Thử prompt sinh dàn ý (CV3.1, 29/11)
+
+Prompt: [`outlinePrompt.js`](../../server/src/services/llm/outlinePrompt.js). 4 đề bài (3 tiếng Việt, 1 tiếng Anh) × 2 mô hình, `temperature = 0.2`, chạy bằng `server/tests/try-outline-prompt.js`.
+
+| Lần | Thay đổi | Không lỗi | Lỗi chính |
+| --- | --- | --- | --- |
+| 1 | Prompt có danh sách vật | 6/8 | Bịa vật ngoài thư viện (*tree*, *curtain*, *pillowcase*) |
+| 2 | Giới hạn tên vật bằng `enum` trong schema | 6/8 | Câu nói *tree* nhưng danh sách vật là *table*; vật trùng |
+| 3 | Đặt `scene` trước `sentence` | 5/8 | Thêm vật thừa không có trong câu; *between* thiếu vật thứ hai |
+| 4 | Luật "objects = đúng các vật trong câu"; thêm kiểm tra vai trò đặt vật | 5/8 | *in the bed*, *in the coffee table* (3 lần); 1 vật thừa |
+
+Từ lần 2, kiểm tra chặt hơn (câu phải nhắc đủ vật, vật làm mốc đúng vai trò), nên số liệu các lần không so trực tiếp được.
+
+- Thời gian: `qwen2.5:7b` 5–20 giây, `llama3.1:8b` 10–33 giây mỗi bài.
+- Khi đề không nêu số slide, `llama3.1:8b` sinh 10 slide (luật trong prompt là 5). Ứng dụng luôn gửi số slide nên không ảnh hưởng.
+
+## 3. Quyết định
+
+- Giữ `enum` và thứ tự `scene` trước `sentence`: không còn vật ngoài thư viện, không còn câu lệch vật.
+- Các lỗi còn lại (vật thừa, sai vai trò *in/on/under*) để bộ kiểm tra nội dung (CV3.3) phát hiện và sinh lại (CV3.2, BR03).
+
+## 4. Quyết định cho giai đoạn 3 (29/11)
+
+1. **Câu mẫu một dạng cố định:** *The X is \<giới từ\> the Y.* (*between*: *… between the Y and the Z.*).
+2. **Có luật theo khối lớp:** lớp 1–2 dùng vật quen thuộc, mỗi slide 2 vật, ưu tiên *in, on, under*; lớp 3–5 dùng đủ 7 giới từ, tối đa 3–4 vật.
+3. **Xử lý dàn ý lỗi:** tự sửa lỗi nhỏ (bỏ vật thừa, vật trùng) không cần gọi lại; lỗi lớn thì gọi lại LLM kèm danh sách lỗi; tối đa 3 lần (BR03).
+4. **Mô hình mặc định:** tạm dùng `qwen2.5:7b`; chọn chính thức sau khi có số liệu RQ3; đổi bằng biến môi trường.
+5. **Nghĩa tiếng Việt có "ở":** in = ở trong, on = ở trên, under = ở dưới, behind = ở phía sau, in front of = ở phía trước, next to = ở bên cạnh, between = ở giữa … và … (ví dụ *Con mèo ở dưới cái bàn.*).
+6. **Giới từ không hỗ trợ:** tự đổi từ đồng nghĩa (*beside* → *next to*, *inside* → *in*, *below* → *under*); từ không có tương đương (*at, above, near*) thì vẫn sinh bài bằng giới từ hỗ trợ và hiện cảnh báo cho giáo viên.

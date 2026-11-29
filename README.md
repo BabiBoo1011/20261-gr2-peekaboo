@@ -71,4 +71,4 @@ Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem t
 
 ## Trạng thái
 
-Đang ở **giai đoạn 2 – Thiết kế và khung dự án** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
+Đang ở **giai đoạn 3 – Sinh dàn ý bằng LLM** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).

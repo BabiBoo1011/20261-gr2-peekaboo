@@ -390,7 +390,7 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 
 | Mã | Công việc | Đầu ra |
 | --- | --- | --- |
-| CV3.1 | Viết prompt hệ thống bằng tiếng Anh: vai trò, trình độ học sinh, danh sách giới từ hỗ trợ, **danh sách vật có trong thư viện**, ví dụ mẫu | Tệp prompt |
+| CV3.1 | ✅Viết prompt hệ thống bằng tiếng Anh: vai trò, trình độ học sinh, danh sách giới từ hỗ trợ, **danh sách vật có trong thư viện**, ví dụ mẫu | `server/src/services/llm/outlinePrompt.js` |
 | CV3.2 | Gọi Ollama với JSON Schema (CV2.2) để ép cấu trúc đầu ra; kiểm tra lại định dạng; sinh lại tối đa 3 lần (BR03) | Mô-đun sinh dàn ý |
 | CV3.2a | Ghép nghĩa tiếng Việt từ tên tiếng Việt của vật trong thư viện theo mẫu câu, không dùng bản dịch của LLM (thử nghiệm tuần 1: LLM dịch sai, ví dụ *ruler* thành "Kéo") | Hàm ghép nghĩa |
 | CV3.3 | Kiểm tra nội dung: giới từ hợp lệ (BR02), số slide, số vật mỗi slide (BR01) | Bộ kiểm tra |
