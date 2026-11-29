@@ -391,9 +391,9 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 | Mã | Công việc | Đầu ra |
 | --- | --- | --- |
 | CV3.1 | ✅Viết prompt hệ thống bằng tiếng Anh: vai trò, trình độ học sinh, danh sách giới từ hỗ trợ, **danh sách vật có trong thư viện**, ví dụ mẫu | `server/src/services/llm/outlinePrompt.js` |
-| CV3.2 | Gọi Ollama với JSON Schema (CV2.2) để ép cấu trúc đầu ra; kiểm tra lại định dạng; sinh lại tối đa 3 lần (BR03) | Mô-đun sinh dàn ý |
+| CV3.2 | ✅Gọi Ollama với JSON Schema (CV2.2) để ép cấu trúc đầu ra; kiểm tra lại định dạng; sinh lại tối đa 3 lần (BR03) | `server/src/services/llm/outlineGenerator.js` |
 | CV3.2a | Ghép nghĩa tiếng Việt từ tên tiếng Việt của vật trong thư viện theo mẫu câu, không dùng bản dịch của LLM (thử nghiệm tuần 1: LLM dịch sai, ví dụ *ruler* thành "Kéo") | Hàm ghép nghĩa |
-| CV3.3 | Kiểm tra nội dung: giới từ hợp lệ (BR02), số slide, số vật mỗi slide (BR01) | Bộ kiểm tra |
+| CV3.3 | ✅Kiểm tra nội dung: giới từ hợp lệ (BR02), số slide, số vật mỗi slide (BR01) | `server/src/services/llm/outlineCheck.js` |
 | CV3.4 | Ghi nhật ký mỗi lần sinh (mô hình, số lần thử, thời gian) để phục vụ RQ3 | Bảng lần sinh trong CSDL |
 | CV3.5 | Soạn bộ dữ liệu RQ3: khoảng 20 mô tả bài giảng mẫu đa dạng (tiếng Việt, tiếng Anh, chủ đề, giới từ); soạn thang chấm mức độ phù hợp trình độ | `data/rq3-prompts.json`, thang chấm |
 | CV3.6 | Tách phần gọi LLM thành lớp riêng để đổi mô hình dễ dàng (NFR06) | Mô-đun dùng chung |

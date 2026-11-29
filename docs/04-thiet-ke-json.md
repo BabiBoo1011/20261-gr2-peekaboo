@@ -95,7 +95,7 @@ Ví dụ *The cat is under the table*: gầm bàn cao 0,64 m, con mèo cao 0,3 m
 
 ## 4. Luật JSON Schema không kiểm tra được
 
-Các luật sau kiểm tra bằng code ở CV3.3:
+Các luật sau kiểm tra bằng code ở CV3.3 ([`outlineCheck.js`](../server/src/services/llm/outlineCheck.js)). Lỗi nhỏ (vật trùng, vật thừa, vật thiếu, `object2` thừa, câu lệch với quan hệ, thừa slide) được tự sửa; lỗi lớn (sai vai trò đặt vật, *between* thiếu vật, vật đặt cạnh chính nó, thiếu slide) thì sinh lại kèm danh sách lỗi:
 
 1. `subject`, `object`, `object2` phải nằm trong `objects` của cùng slide.
 2. Có `object2` khi và chỉ khi giới từ là *between* (schema dàn ý không dùng được `if/then`, vì Ollama không hỗ trợ).

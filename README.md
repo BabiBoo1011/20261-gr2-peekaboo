@@ -67,6 +67,18 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
 
 5. Mở <http://localhost:5173>. Đầu trang hiện trạng thái Server, PostgreSQL, Ollama; bên trái là danh sách mô hình, bấm vào để xem mô hình 3D.
 
+Sinh thử dàn ý bài giảng từ dòng lệnh (cần Ollama đang chạy; đổi mô hình bằng `--model llama3.1:8b`):
+
+```bash
+npm --prefix server run outline -- "Bài học về in, on, under cho lớp 3" --grade 3 --slides 3
+```
+
+Chạy kiểm thử tự động:
+
+```bash
+npm --prefix server test
+```
+
 Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem trước) nằm trong `scripts/`, xem chú thích đầu mỗi tệp.
 
 ## Trạng thái

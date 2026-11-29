@@ -1,0 +1,70 @@
+// Sinh dàn ý bài giảng (CV3.2): gọi LLM với JSON Schema, kiểm tra nội dung (CV3.3),
+// tự sửa lỗi nhỏ, còn lỗi lớn thì gửi lại danh sách lỗi cho LLM sửa; tối đa 3 lần (BR03).
+import fs from 'node:fs';
+import path from 'node:path';
+import { OLLAMA_MODEL } from '../../config.js';
+import { chat as ollamaChat } from './ollamaClient.js';
+import { buildSystemPrompt, buildUserPrompt, buildOutlineFormat } from './outlinePrompt.js';
+import { checkOutline, preprocessRequest } from './outlineCheck.js';
+
+export const MAX_ATTEMPTS = 3; // BR03
+const OUTLINE_SCHEMA = JSON.parse(
+  fs.readFileSync(path.resolve(import.meta.dirname, '../../../../shared/schemas/outline.schema.json'), 'utf8'),
+);
+
+// Lỗi khi đã thử đủ số lần mà dàn ý vẫn còn lỗi lớn; log ghi lại từng lần thử (dùng cho RQ3)
+export class OutlineGenerationError extends Error {
+  constructor(message, log) {
+    super(message);
+    this.name = 'OutlineGenerationError';
+    this.log = log;
+  }
+}
+
+function feedback(errors) {
+  return `Your JSON has these problems:\n${errors.map((e) => `- ${e.message}`).join('\n')}\nFix them and reply with the full corrected JSON.`;
+}
+
+/**
+ * input: { request, grade?, slideCount? }
+ * deps:  { models (thư viện, không gồm mô hình bị ẩn), chat? (để thay khi kiểm thử), model?, temperature? }
+ * Trả về { outline, model, attempts, durationMs, warnings, fixes, log }
+ */
+export async function generateOutline(input, { models, chat = ollamaChat, model = OLLAMA_MODEL, temperature = 0.2 }) {
+  const started = Date.now();
+  const pre = preprocessRequest(input.request);
+  const format = buildOutlineFormat(OUTLINE_SCHEMA, models);
+  const messages = [
+    { role: 'system', content: buildSystemPrompt(models) },
+    { role: 'user', content: buildUserPrompt({ ...input, request: pre.request }) },
+  ];
+  const log = [];
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const t0 = Date.now();
+    const content = await chat({ model, messages, format, options: { temperature } });
+    let parsed = null;
+    let result;
+    try {
+      parsed = JSON.parse(content);
+      result = checkOutline(parsed, { models, slideCount: input.slideCount });
+    } catch {
+      result = { outline: null, fixes: [], errors: [{ slide: null, code: 'INVALID_JSON', message: 'Your reply is not valid JSON.' }] };
+    }
+    log.push({ attempt, durationMs: Date.now() - t0, raw: parsed ?? content, fixes: result.fixes, errors: result.errors });
+
+    if (!result.errors.length) {
+      return {
+        outline: result.outline,
+        model,
+        attempts: attempt,
+        durationMs: Date.now() - started,
+        warnings: pre.warnings,
+        fixes: result.fixes,
+        log,
+      };
+    }
+    messages.push({ role: 'assistant', content }, { role: 'user', content: feedback(result.errors) });
+  }
+  throw new OutlineGenerationError(`Không sinh được dàn ý hợp lệ sau ${MAX_ATTEMPTS} lần thử`, log);
+}

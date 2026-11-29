@@ -61,7 +61,15 @@ test('schema gửi cho Ollama đặt "scene" trước "sentence"', () => {
 });
 
 test('prompt người dùng ghi rõ khối lớp và số slide', () => {
-  const user = buildUserPrompt({ request: ' Bài học về in, on, under ', grade: 3, slideCount: 4 });
-  assert.equal(user, 'Teacher request: Bài học về in, on, under\nGrade: 3\nNumber of slides: 4');
+  const user = buildUserPrompt({ request: ' Bài học về in, on, under ', grade: 3, slideCount: 4 }).split('\n');
+  assert.equal(user[0], 'Teacher request: Bài học về in, on, under');
+  assert.equal(user[1], 'Grade: 3');
+  assert.equal(user.at(-1), 'Number of slides: 4');
   assert.equal(buildUserPrompt({ request: 'Animals' }), 'Teacher request: Animals');
+});
+
+test('lớp 1–2 có luật riêng: vật quen thuộc, ưu tiên in, on, under', () => {
+  assert.match(buildUserPrompt({ request: 'x', grade: 1 }), /very common objects.*Prefer in, on and under/s);
+  assert.match(buildUserPrompt({ request: 'x', grade: 2 }), /very common objects/);
+  assert.doesNotMatch(buildUserPrompt({ request: 'x', grade: 4 }), /very common objects/);
 });

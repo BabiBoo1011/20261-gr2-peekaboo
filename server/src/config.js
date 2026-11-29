@@ -7,6 +7,10 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 export const PORT = Number(process.env.PORT ?? 3001);
 export const DATABASE_URL = process.env.DATABASE_URL;
 export const OLLAMA_URL = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
+// Mô hình sinh dàn ý; tạm dùng qwen2.5:7b, chọn chính thức sau khi có kết quả RQ3
+export const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'qwen2.5:7b';
+// Thời gian chờ tối đa cho một lần gọi LLM (mili giây)
+export const OLLAMA_TIMEOUT_MS = Number(process.env.OLLAMA_TIMEOUT_MS ?? 120000);
 
 // Thư viện mô hình 3D dùng chung với scripts/ (giai đoạn 1)
 export const MODELS_DIR = path.join(ROOT, 'assets/models');

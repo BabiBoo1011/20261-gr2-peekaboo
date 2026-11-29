@@ -35,3 +35,19 @@ Từ lần 2, kiểm tra chặt hơn (câu phải nhắc đủ vật, vật làm
 4. **Mô hình mặc định:** tạm dùng `qwen2.5:7b`; chọn chính thức sau khi có số liệu RQ3; đổi bằng biến môi trường.
 5. **Nghĩa tiếng Việt có "ở":** in = ở trong, on = ở trên, under = ở dưới, behind = ở phía sau, in front of = ở phía trước, next to = ở bên cạnh, between = ở giữa … và … (ví dụ *Con mèo ở dưới cái bàn.*).
 6. **Giới từ không hỗ trợ:** tự đổi từ đồng nghĩa (*beside* → *next to*, *inside* → *in*, *below* → *under*); từ không có tương đương (*at, above, near*) thì vẫn sinh bài bằng giới từ hỗ trợ và hiện cảnh báo cho giáo viên.
+
+## 5. Sinh dàn ý có kiểm tra và sinh lại (CV3.2, CV3.3, 29/11)
+
+Mô-đun: [`outlineGenerator.js`](../../server/src/services/llm/outlineGenerator.js), [`outlineCheck.js`](../../server/src/services/llm/outlineCheck.js); chạy bằng `npm --prefix server run outline`. Prompt thêm luật theo khối lớp (lớp 1–2).
+
+Cùng 4 đề bài như mục 2 (đề 4 thêm số slide = 5, giống ứng dụng), 2 mô hình:
+
+| | `qwen2.5:7b` | `llama3.1:8b` |
+| --- | --- | --- |
+| Ra dàn ý hợp lệ | 4/4 | 4/4 |
+| Đúng ngay lần đầu | 3/4 | 3/4 |
+| Thời gian | 5,7–37,8 giây | 9,3–48,3 giây |
+
+- Đề "bedroom" ở cả 2 mô hình cần sinh lại 1 lần; lần 2 đã sửa xong lỗi.
+- Tự sửa: bỏ 1 vật thừa. Đổi *beside* → *next to* kèm cảnh báo.
+- Chưa phải lỗi nhưng cần chấm ở RQ3: lệch chủ đề (*pencil, book* trong bài đồ ăn), cảnh lạ (*tiger behind the bunk bed*).

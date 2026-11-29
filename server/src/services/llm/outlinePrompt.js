@@ -51,7 +51,7 @@ The teacher writes a request, often in Vietnamese. You answer with a lesson outl
 
 RULES
 1. Write "title", "sentence" and "vocabulary" in simple ENGLISH only. Never write Vietnamese.
-2. Each slide teaches ONE preposition with ONE sentence:
+2. Each slide teaches ONE preposition with ONE sentence and exactly ONE relation:
    - "The <thing> is <preposition> the <thing>."
    - for between: "The <thing> is between the <thing> and the <thing>."
 3. Use ONLY these prepositions: ${PREPOSITIONS.join(', ')}. If the teacher asks for other prepositions, use only the supported ones.
@@ -92,10 +92,19 @@ export function buildOutlineFormat(outlineSchema, models) {
   return format;
 }
 
+// Luật theo khối lớp (quyết định 29/11): lớp 1–2 dùng vật quen thuộc, ưu tiên in, on, under
+export function gradeGuidance(grade) {
+  if (!grade) return null;
+  if (grade <= 2) {
+    return `Grade ${grade} (very young learners): use only very common objects that small children know (for example cat, dog, ball, apple, book, table, chair, bed, box). Prefer in, on and under, unless the teacher asks for other prepositions.`;
+  }
+  return `Grade ${grade}: you may use all supported prepositions and any objects in the list.`;
+}
+
 // Yêu cầu của giáo viên; grade, slideCount có thể để trống
 export function buildUserPrompt({ request, grade, slideCount }) {
   const lines = [`Teacher request: ${request.trim()}`];
-  if (grade) lines.push(`Grade: ${grade}`);
+  if (grade) lines.push(`Grade: ${grade}`, gradeGuidance(grade));
   if (slideCount) lines.push(`Number of slides: ${slideCount}`);
   return lines.join('\n');
 }
