@@ -1,0 +1,221 @@
+<mxfile host="65bd71144e">
+    <diagram id="2a. Đang nhập" name="2a. Đang nhập">
+        <mxGraphModel dx="1414" dy="1302" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1366" pageHeight="768" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="768" width="1366" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#BBBBBB;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="56" width="1366" as="geometry"/>
+                </mxCell>
+                <mxCell id="c4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Peekaboo" vertex="1">
+                    <mxGeometry height="32" width="140" x="32" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c5" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;fontStyle=5;" value="Bài giảng" vertex="1">
+                    <mxGeometry height="32" width="90" x="200" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c6" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="Thư viện" vertex="1">
+                    <mxGeometry height="32" width="90" x="300" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D9D9D9;strokeColor=#999999;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="28" width="28" x="1196" y="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="c8" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="Cô Lan ▾" vertex="1">
+                    <mxGeometry height="32" width="110" x="1232" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Menu tài khoản: Đổi mật khẩu (F03), Đăng xuất (F02)" vertex="1">
+                    <mxGeometry height="20" width="360" x="1000" y="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="c10" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;fontColor=#555555;" value="← Bài giảng của tôi" vertex="1">
+                    <mxGeometry height="24" width="200" x="283" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="c11" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Tạo bài giảng" vertex="1">
+                    <mxGeometry height="40" width="600" x="283" y="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="c12" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Mô tả nội dung bài học" vertex="1">
+                    <mxGeometry height="24" width="800" x="283" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="c13" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=12;fontColor=#888888;fontSize=14;fontFamily=Helvetica;verticalAlign=top;spacingTop=10;" value="Ví dụ: Bài học về giới từ in, on, under cho học sinh lớp 3, dùng đồ vật trong lớp học" vertex="1">
+                    <mxGeometry height="150" width="800" x="283" y="178" as="geometry"/>
+                </mxCell>
+                <mxCell id="c14" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;" value="Gợi ý:" vertex="1">
+                    <mxGeometry height="28" width="60" x="283" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="c15" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#777777;fontSize=12;fontColor=#333333;fontFamily=Helvetica;fontSize=13;" value="in, on, under – lớp học" vertex="1">
+                    <mxGeometry height="28" width="220" x="343" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="c16" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#777777;fontSize=12;fontColor=#333333;fontFamily=Helvetica;fontSize=13;" value="Con vật trong sở thú" vertex="1">
+                    <mxGeometry height="28" width="220" x="573" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="c17" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#777777;fontSize=12;fontColor=#333333;fontFamily=Helvetica;fontSize=13;" value="Đồ ăn trên bàn" vertex="1">
+                    <mxGeometry height="28" width="220" x="803" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="c18" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Bấm gợi ý = điền sẵn câu mẫu vào ô mô tả" vertex="1">
+                    <mxGeometry height="18" width="400" x="343" y="372" as="geometry"/>
+                </mxCell>
+                <mxCell id="c19" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Khối lớp" vertex="1">
+                    <mxGeometry height="24" width="180" x="283" y="392" as="geometry"/>
+                </mxCell>
+                <mxCell id="c20" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=12;fontColor=#888888;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" value="Lớp 3   ▾" vertex="1">
+                    <mxGeometry height="40" width="180" x="283" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="c21" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Số slide (1–10)" vertex="1">
+                    <mxGeometry height="24" width="180" x="503" y="392" as="geometry"/>
+                </mxCell>
+                <mxCell id="c22" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=12;fontColor=#888888;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" value="5   ▾" vertex="1">
+                    <mxGeometry height="40" width="180" x="503" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="c23" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;fontFamily=Helvetica;" value="Tạo bài giảng" vertex="1">
+                    <mxGeometry height="44" width="200" x="283" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="c24" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="F10: nhập mô tả, khối lớp, số slide (BR01: tối đa 10)" vertex="1">
+                    <mxGeometry height="20" width="500" x="283" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="c25" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Bấm &quot;Tạo bài giảng&quot; → trang 2b (đang sinh)" vertex="1">
+                    <mxGeometry height="20" width="360" x="493" y="503" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="GWXxoi4BR86yw6unNbwt" name="2b. Đang sinh">
+        <mxGraphModel dx="1414" dy="1302" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1366" pageHeight="768" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="768" width="1366" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#BBBBBB;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="56" width="1366" as="geometry"/>
+                </mxCell>
+                <mxCell id="c4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Peekaboo" vertex="1">
+                    <mxGeometry height="32" width="140" x="32" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c5" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;fontStyle=5;" value="Bài giảng" vertex="1">
+                    <mxGeometry height="32" width="90" x="200" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c6" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="Thư viện" vertex="1">
+                    <mxGeometry height="32" width="90" x="300" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D9D9D9;strokeColor=#999999;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="28" width="28" x="1196" y="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="c8" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="Cô Lan ▾" vertex="1">
+                    <mxGeometry height="32" width="110" x="1232" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Menu tài khoản: Đổi mật khẩu (F03), Đăng xuất (F02)" vertex="1">
+                    <mxGeometry height="20" width="360" x="1000" y="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="c10" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;fontColor=#555555;" value="← Bài giảng của tôi" vertex="1">
+                    <mxGeometry height="24" width="200" x="283" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="c11" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Tạo bài giảng" vertex="1">
+                    <mxGeometry height="40" width="600" x="283" y="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="c12" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAAAAA;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="320" width="600" x="383" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="c13" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Đang tạo bài giảng…" vertex="1">
+                    <mxGeometry height="32" width="540" x="413" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="c14" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#333333;fontFamily=Helvetica;fontColor=#888888;" value="“Bài học về giới từ in, on, under cho học sinh lớp 3” · Lớp 3 · 5 slide" vertex="1">
+                    <mxGeometry height="24" width="540" x="413" y="224" as="geometry"/>
+                </mxCell>
+                <mxCell id="c15" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="✓  Sinh dàn ý" vertex="1">
+                    <mxGeometry height="30" width="300" x="433" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="c16" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="⏳  Tìm mô hình 3D (đang chạy)" vertex="1">
+                    <mxGeometry height="30" width="400" x="433" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="c17" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;fontColor=#999999;" value="○  Dựng cảnh 3D" vertex="1">
+                    <mxGeometry height="30" width="300" x="433" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="c18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=none;fontColor=#999999;fontSize=13;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="10" width="540" x="413" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="c19" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="10" width="300" x="413" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="c20" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#333333;fontFamily=Helvetica;fontColor=#888888;" value="Thường mất khoảng 30–60 giây" vertex="1">
+                    <mxGeometry height="24" width="540" x="413" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="c21" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="F14: 3 bước của công việc sinh, client hỏi trạng thái mỗi giây" vertex="1">
+                    <mxGeometry height="20" width="600" x="383" y="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="c22" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Sinh xong → tự chuyển sang màn hình 3 (soạn slide)" vertex="1">
+                    <mxGeometry height="20" width="600" x="383" y="522" as="geometry"/>
+                </mxCell>
+                <mxCell id="c23" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Lỗi sau 3 lần thử → trang 2c" vertex="1">
+                    <mxGeometry height="20" width="600" x="383" y="544" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="7RVtJxvNVAnbrbrlyUP7" name="2c. Lỗi">
+        <mxGraphModel dx="1414" dy="1302" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1366" pageHeight="768" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="768" width="1366" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#BBBBBB;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="56" width="1366" as="geometry"/>
+                </mxCell>
+                <mxCell id="c4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Peekaboo" vertex="1">
+                    <mxGeometry height="32" width="140" x="32" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c5" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;fontStyle=5;" value="Bài giảng" vertex="1">
+                    <mxGeometry height="32" width="90" x="200" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c6" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="Thư viện" vertex="1">
+                    <mxGeometry height="32" width="90" x="300" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D9D9D9;strokeColor=#999999;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="28" width="28" x="1196" y="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="c8" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;" value="Cô Lan ▾" vertex="1">
+                    <mxGeometry height="32" width="110" x="1232" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;fontColor=#555555;" value="← Bài giảng của tôi" vertex="1">
+                    <mxGeometry height="24" width="200" x="283" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="c10" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;" value="Tạo bài giảng" vertex="1">
+                    <mxGeometry height="40" width="600" x="283" y="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="c11" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AAAAAA;fontFamily=Helvetica;" value="" vertex="1">
+                    <mxGeometry height="320" width="600" x="383" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="c12" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontColor=#333333;fontFamily=Helvetica;fontStyle=1;fontColor=#D0302A;" value="Không tạo được bài giảng" vertex="1">
+                    <mxGeometry height="32" width="540" x="413" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="c13" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#333333;fontFamily=Helvetica;fontColor=#888888;" value="“Bài học về giới từ in, on, at cho học sinh lớp 3” · Lớp 3 · 5 slide" vertex="1">
+                    <mxGeometry height="24" width="540" x="413" y="224" as="geometry"/>
+                </mxCell>
+                <mxCell id="c14" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#333333;fontFamily=Helvetica;fontColor=#D0302A;" value="✗  Sinh dàn ý: không hợp lệ sau 3 lần thử" vertex="1">
+                    <mxGeometry height="30" width="500" x="433" y="266" as="geometry"/>
+                </mxCell>
+                <mxCell id="c15" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;fontFamily=Helvetica;" value="Hãy viết mô tả rõ hơn: nêu giới từ và chủ đề cần dạy. Peekaboo hỗ trợ 7 giới từ: in, on, under, behind, in front of, next to, between." vertex="1">
+                    <mxGeometry height="60" width="540" x="413" y="306" as="geometry"/>
+                </mxCell>
+                <mxCell id="c16" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#555555;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;fontFamily=Helvetica;" value="Sửa mô tả" vertex="1">
+                    <mxGeometry height="44" width="160" x="413" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="c17" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#333333;fontSize=14;fontFamily=Helvetica;" value="Thử lại" vertex="1">
+                    <mxGeometry height="44" width="120" x="589" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="c18" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="BR03: thử tối đa 3 lần. &quot;Sửa mô tả&quot; → trang 2a, giữ nguyên nội dung đã nhập" vertex="1">
+                    <mxGeometry height="20" width="600" x="383" y="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="c19" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="&quot;Thử lại&quot; = gửi lại đúng mô tả cũ" vertex="1">
+                    <mxGeometry height="20" width="600" x="383" y="522" as="geometry"/>
+                </mxCell>
+                <mxCell id="c20" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#D0302A;fontStyle=1;fontFamily=Helvetica;" value="Ví dụ lỗi: &quot;at&quot; không thuộc 7 giới từ hỗ trợ (BR02)" vertex="1">
+                    <mxGeometry height="20" width="600" x="383" y="544" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

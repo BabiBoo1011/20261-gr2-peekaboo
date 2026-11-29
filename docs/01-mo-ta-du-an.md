@@ -259,6 +259,10 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 - **BR10:** Các mô hình trong cảnh không được chồng lấn xuyên qua nhau (kiểm tra bằng hộp bao).
 - **BR11:** Góc camera mặc định phải thấy được toàn bộ các vật thể trong cảnh.
 
+**Tài khoản**
+
+- **BR12:** Mật khẩu có ít nhất 8 ký tự; áp dụng khi đăng ký (F01) và đổi mật khẩu (F03).
+
 ## 8. Câu hỏi nghiên cứu và phương pháp đánh giá
 
 ### 8.1 Câu hỏi nghiên cứu
@@ -376,7 +380,7 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 | CV2.2 | ✅Thiết kế **cấu trúc JSON** của dàn ý và của dữ liệu cảnh 3D; viết bộ kiểm tra định dạng (JSON Schema) | `docs/` + tệp schema |
 | CV2.3 | ✅Thiết kế CSDL (ERD, các bảng, ràng buộc); viết `schema.sql` | `docs/02-thiet-ke-csdl.md`, `database/schema.sql` |
 | CV2.4 | ✅Thiết kế danh sách API | `docs/03-thiet-ke-api.md` |
-| CV2.5 | Phác thảo các màn hình chính: danh sách bài giảng, tạo bài giảng, soạn slide, trình chiếu, thư viện | Bản phác thảo giao diện |
+| CV2.5 | ✅Phác thảo các màn hình: đăng nhập, đăng ký, danh sách bài giảng, tạo bài giảng, soạn slide, trình chiếu, thư viện, quản lý tài khoản | `docs/09-phac-thao-giao-dien.md` |
 | CV2.6 | ✅Khởi tạo dự án ReactJS và Express; kết nối PostgreSQL và Ollama; hiển thị 1 mô hình `.glb` thật bằng React Three Fiber | Khung dự án chạy được |
 | CV2.7 | **Chốt phương án triển khai** (xem giai đoạn 7) | Ghi chú quyết định |
 

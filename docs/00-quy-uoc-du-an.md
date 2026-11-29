@@ -19,10 +19,13 @@ Tài liệu này quy định cấu trúc thư mục, cách đặt tên và cách
 │   ├── 04-thiet-ke-json.md                 Cấu trúc dàn ý và cảnh 3D
 │   ├── 05-khao-sat-nguon-mo-hinh-3d.md     Khảo sát nguồn mô hình 3D
 │   ├── 06-khao-sat-nghien-cuu-lien-quan.md Khảo sát nghiên cứu liên quan
-│   ├── 07-danh-sach-vat.md                 Danh sách vật trong thư viện                 
+│   ├── 07-danh-sach-vat.md                 Danh sách vật trong thư viện
 │   ├── 08-thiet-ke-kien-truc.md            Sơ đồ kiến trúc, luồng xử lý
+│   ├── 09-phac-thao-giao-dien.md           Phác thảo giao diện
 │   ├── images/                             Sơ đồ, ảnh chụp màn hình
-│   └── nhat-ky/
+│   │   ├── drawio/                         Tệp gốc draw.io (sửa được)
+│   │   └── png/                            Ảnh xuất từ tệp gốc
+│   └── nhat-ky/                            Nhật ký kỹ thuật, báo cáo tiến độ hằng tuần
 │
 ├── prototype/                 Bản thử nghiệm nhanh, không dùng cho sản phẩm
 │

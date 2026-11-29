@@ -42,6 +42,8 @@ Cột **Quyền**: K = khách (không cần đăng nhập), GV = giáo viên, QT
 | GET | `/api/auth/me` | GV, QTV | Thông tin tài khoản đang đăng nhập | F02 |
 | PUT | `/api/auth/password` | GV, QTV | Đổi mật khẩu | F03 |
 
+Mật khẩu dưới 8 ký tự khi đăng ký hoặc đổi mật khẩu bị từ chối với mã 400 `VALIDATION_ERROR` (BR12).
+
 ### 2.2 Sinh bài giảng
 
 | Phương thức | Đường dẫn | Quyền | Mô tả | Chức năng |

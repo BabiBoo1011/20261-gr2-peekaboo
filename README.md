@@ -16,6 +16,14 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
 | --- | --- |
 | [Quy ước dự án](docs/00-quy-uoc-du-an.md) | Cấu trúc thư mục, quy ước đặt tên, quy ước commit |
 | [Mô tả dự án](docs/01-mo-ta-du-an.md) | Bối cảnh, mục tiêu, phạm vi, chức năng, câu hỏi nghiên cứu, kế hoạch |
+| [Thiết kế CSDL](docs/02-thiet-ke-csdl.md) | Sơ đồ ERD, các bảng, ràng buộc |
+| [Thiết kế API](docs/03-thiet-ke-api.md) | Danh sách API, quy ước, ví dụ |
+| [Thiết kế JSON](docs/04-thiet-ke-json.md) | Cấu trúc dàn ý và cảnh 3D |
+| [Khảo sát nguồn mô hình 3D](docs/05-khao-sat-nguon-mo-hinh-3d.md) | So sánh các kho mô hình miễn phí |
+| [Khảo sát nghiên cứu liên quan](docs/06-khao-sat-nghien-cuu-lien-quan.md) | Các công trình liên quan, vị trí của đề tài |
+| [Danh sách vật](docs/07-danh-sach-vat.md) | 91 vật trong thư viện, theo 5 chủ đề |
+| [Thiết kế kiến trúc](docs/08-thiet-ke-kien-truc.md) | Sơ đồ thành phần, luồng xử lý |
+| [Phác thảo giao diện](docs/09-phac-thao-giao-dien.md) | Phác thảo các màn hình, sơ đồ chuyển màn hình |
 
 ## Bản thử nghiệm
 
