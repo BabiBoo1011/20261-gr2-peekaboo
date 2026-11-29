@@ -19,7 +19,7 @@ Liên quan: CV1.1 (giai đoạn 1). Nguồn mô hình: [05-khao-sat-nguon-mo-hin
 | 2 | chair | chair | cái ghế | kn-furniture-kit / chair | đỡ, gầm | Cao hơn `table` trước chuẩn hoá |
 | 3 | table | table | cái bàn | kn-furniture-kit / table | đỡ, gầm | |
 | 4 | book | book | quyển sách | kn-furniture-kit / books | nhỏ | Là một chồng sách |
-| 5 | bookcase | bookcase | cái giá sách | kn-furniture-kit / bookcaseOpen | đỡ | Giá mở, đặt đồ lên từng ngăn |
+| 5 | bookcase | bookcase | cái giá sách | kn-furniture-kit / bookcaseOpen | đỡ, chứa | Giá mở, đặt đồ lên từng ngăn; lòng chứa nhập tay là ngăn giữa (đáy 0,757 m, trần 1,186 m), vì đo tự động từ trên xuống bị mặt nóc che |
 | 6 | computer | computer | cái máy tính | kn-furniture-kit / computerScreen | nhỏ | |
 | 7 | laptop | laptop | cái máy tính xách tay | kn-furniture-kit / laptop | nhỏ | |
 | 8 | keyboard | keyboard | cái bàn phím | kn-furniture-kit / computerKeyboard | nhỏ | |

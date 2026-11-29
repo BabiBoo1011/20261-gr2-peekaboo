@@ -1,0 +1,61 @@
+{
+  "description": "Bộ mô tả bài giảng đánh giá RQ3: LLM chạy cục bộ có sinh được dàn ý đúng định dạng và phù hợp trình độ không (CV3.5).",
+  "rubric": "experiments/data/rq3-rubric.md",
+  "note": "Soạn sau khi đã chỉnh prompt (CV3.1) trên 4 đề bài thử trong server/tests/try-outline-prompt.js; 4 đề đó không nằm trong bộ này. Cùng một người soạn prompt và bộ đề, cần nêu khi báo cáo kết quả RQ3.",
+  "fields": {
+    "request": "Mô tả giáo viên nhập, giữ nguyên chữ (kể cả từ đồng nghĩa, giới từ không hỗ trợ)",
+    "lang": "vi | en | mixed (tiếng Việt xen tiếng Anh)",
+    "grade": "Khối lớp 1–5",
+    "slideCount": "Số slide giáo viên chọn (ứng dụng luôn gửi)",
+    "type": "basic: nêu rõ giới từ và chủ đề; no-topic: chỉ nêu giới từ; no-preposition: chỉ nêu chủ đề; synonym: dùng từ đồng nghĩa (beside, inside, below); unsupported: dùng giới từ chưa hỗ trợ (at, above, near); all-7: ôn cả 7 giới từ; story: mô tả dạng câu chuyện, không nêu giới từ cụ thể",
+    "expected.prepositions": "Giới từ (sau khi đổi từ đồng nghĩa) phải xuất hiện trong dàn ý; null = không yêu cầu cụ thể",
+    "expected.topics": "Chủ đề của vật được đặt (subject) theo catalog.json; vật làm mốc (bàn, ghế, hộp…) không tính; null = không yêu cầu",
+    "expected.warnings": "Số cảnh báo bước tiền xử lý phải sinh ra (đổi từ đồng nghĩa, giới từ không hỗ trợ)"
+  },
+  "prompts": [
+    { "id": "r01", "request": "Bài học giới từ in, on, under cho lớp 1 với đồ chơi", "lang": "vi", "grade": 1, "slideCount": 3, "type": "basic",
+      "expected": { "prepositions": ["in", "on", "under"], "topics": ["toys"], "warnings": 0 } },
+    { "id": "r02", "request": "Dạy các bé lớp 1 từ on và under, dùng con vật quen thuộc", "lang": "vi", "grade": 1, "slideCount": 2, "type": "basic",
+      "expected": { "prepositions": ["on", "under"], "topics": ["animals"], "warnings": 0 } },
+    { "id": "r03", "request": "Simple lesson about in and on with fruits for grade 1", "lang": "en", "grade": 1, "slideCount": 3, "type": "basic",
+      "expected": { "prepositions": ["in", "on"], "topics": ["food"], "warnings": 0 } },
+    { "id": "r04", "request": "Bài học về đồ vật trong nhà cho lớp 1", "lang": "vi", "grade": 1, "slideCount": 3, "type": "no-preposition",
+      "expected": { "prepositions": null, "topics": ["house"], "warnings": 0 } },
+
+    { "id": "r05", "request": "Lớp 2: giới từ in, on, under trong phòng bếp", "lang": "vi", "grade": 2, "slideCount": 3, "type": "basic",
+      "expected": { "prepositions": ["in", "on", "under"], "topics": ["house", "food"], "warnings": 0 } },
+    { "id": "r06", "request": "Con mèo ở đâu? Bài học cho lớp 2", "lang": "vi", "grade": 2, "slideCount": 2, "type": "story",
+      "expected": { "prepositions": null, "topics": null, "warnings": 0 } },
+    { "id": "r07", "request": "Dạy học sinh lớp 2 từ inside và below với đồ ăn", "lang": "mixed", "grade": 2, "slideCount": 3, "type": "synonym",
+      "expected": { "prepositions": ["in", "under"], "topics": ["food"], "warnings": 2 } },
+    { "id": "r08", "request": "Grade 2 lesson: where are my toys? Use in, on, under and next to.", "lang": "en", "grade": 2, "slideCount": 4, "type": "basic",
+      "expected": { "prepositions": ["in", "on", "under", "next to"], "topics": ["toys"], "warnings": 0 } },
+
+    { "id": "r09", "request": "Bài học về behind và in front of trong lớp học cho lớp 3", "lang": "vi", "grade": 3, "slideCount": 4, "type": "basic",
+      "expected": { "prepositions": ["behind", "in front of"], "topics": ["classroom"], "warnings": 0 } },
+    { "id": "r10", "request": "Giới từ next to và between với các con vật trong sở thú", "lang": "vi", "grade": 3, "slideCount": 3, "type": "basic",
+      "expected": { "prepositions": ["next to", "between"], "topics": ["animals"], "warnings": 0 } },
+    { "id": "r11", "request": "Prepositions of place in the living room for grade 3", "lang": "en", "grade": 3, "slideCount": 5, "type": "no-preposition",
+      "expected": { "prepositions": null, "topics": ["house"], "warnings": 0 } },
+    { "id": "r12", "request": "Lớp 3: dạy beside, in front of, behind với đồ chơi", "lang": "mixed", "grade": 3, "slideCount": 3, "type": "synonym",
+      "expected": { "prepositions": ["next to", "in front of", "behind"], "topics": ["toys"], "warnings": 1 } },
+
+    { "id": "r13", "request": "Ôn tập cả 7 giới từ chỉ vị trí cho lớp 4", "lang": "vi", "grade": 4, "slideCount": 7, "type": "all-7",
+      "expected": { "prepositions": ["in", "on", "under", "behind", "in front of", "next to", "between"], "topics": null, "warnings": 0 } },
+    { "id": "r14", "request": "Bài về giới từ at, above, near cho lớp 4", "lang": "vi", "grade": 4, "slideCount": 3, "type": "unsupported",
+      "expected": { "prepositions": null, "topics": null, "warnings": 1 } },
+    { "id": "r15", "request": "Grade 4: farm animals. Teach behind, next to and between.", "lang": "en", "grade": 4, "slideCount": 4, "type": "basic",
+      "expected": { "prepositions": ["behind", "next to", "between"], "topics": ["animals"], "warnings": 0 } },
+    { "id": "r16", "request": "Bài học về between và next to, chủ đề food cho lớp 4", "lang": "vi", "grade": 4, "slideCount": 4, "type": "basic",
+      "expected": { "prepositions": ["between", "next to"], "topics": ["food"], "warnings": 0 } },
+
+    { "id": "r17", "request": "Lớp 5: mô tả phòng ngủ bằng các giới từ in, on, under, behind, next to", "lang": "vi", "grade": 5, "slideCount": 5, "type": "basic",
+      "expected": { "prepositions": ["in", "on", "under", "behind", "next to"], "topics": ["house"], "warnings": 0 } },
+    { "id": "r18", "request": "A grade 5 lesson about where things are in the classroom", "lang": "en", "grade": 5, "slideCount": 6, "type": "no-preposition",
+      "expected": { "prepositions": null, "topics": ["classroom"], "warnings": 0 } },
+    { "id": "r19", "request": "Kể chuyện chú chó đi tìm quả bóng trong nhà, dạy giới từ cho lớp 5", "lang": "vi", "grade": 5, "slideCount": 4, "type": "story",
+      "expected": { "prepositions": null, "topics": ["animals", "toys"], "warnings": 0 } },
+    { "id": "r20", "request": "Teach in front of, behind and between to grade 5 students", "lang": "en", "grade": 5, "slideCount": 3, "type": "no-topic",
+      "expected": { "prepositions": ["in front of", "behind", "between"], "topics": null, "warnings": 0 } }
+  ]
+}

@@ -222,7 +222,19 @@
         0.712,
         0.43
       ]
-    }
+    },
+    "container": {
+      "floorY": 0.757,
+      "rimY": 1.186,
+      "size": [
+        0.7,
+        0.4
+      ]
+    },
+    "manual": [
+      "container"
+    ],
+    "measureNote": "nhập tay: container (ngăn giữa của giá)"
   },
   {
     "id": "computer",

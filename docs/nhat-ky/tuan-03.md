@@ -59,3 +59,12 @@ Hàm [`shared/vietnamese.js`](../../shared/vietnamese.js) ghép nghĩa từ tên
 ## 7. Nhật ký lần sinh (CV3.4, 29/11)
 
 Hàm [`generationLog.js`](../../server/src/services/generationLog.js) ghi mỗi lần sinh vào bảng `generations`, cả khi thất bại (sau 3 lần, hoặc Ollama tắt). Bảng thêm 3 cột: `grade`, `slide_count`, `attempt_log` (câu trả lời thô và lỗi từng lần thử, để RQ3 tính tỉ lệ đúng ngay lần đầu). Dòng lệnh: thêm `--save`. Thử trên CSDL tạm: ghi đúng 1 lần thành công (15,2 giây) và 1 lần Ollama tắt.
+
+## 8. Bộ dữ liệu RQ3 (CV3.5, 29/11)
+
+- [`rq3-prompts.json`](../../experiments/data/rq3-prompts.json): 20 đề, mỗi khối lớp 4 đề; 12 tiếng Việt, 6 tiếng Anh, 2 trộn; 7 loại đề (nêu rõ, thiếu chủ đề, thiếu giới từ, từ đồng nghĩa, giới từ chưa hỗ trợ, đủ 7 giới từ, dạng câu chuyện). Không dùng lại 4 đề đã chỉnh prompt.
+- [`rq3-rubric.md`](../../experiments/data/rq3-rubric.md): 8 chỉ số tự động (chính: A1 đúng định dạng ngay lần đầu) và 3 chỉ số chấm tay (cảnh hợp lý, từ vựng hợp khối lớp, bài liền mạch); chấm ẩn tên mô hình.
+- Chạy thử 3 đề với `qwen2.5:7b`:
+  - r06 (câu chuyện con mèo): hợp lệ, nhưng slide 2 bỏ con mèo (*book on the chair*), sẽ bị trừ điểm M3.
+  - r13 (đủ 7 giới từ): **thất bại sau 3 lần**, cả 3 lần đều *in the bookcase*. Giá sách trong thư viện chỉ có mặt đỡ, chưa có lòng chứa. **Đã sửa:** thêm vai trò chứa cho giá sách, nhập tay ngăn giữa (đáy 0,757 m, trần 1,186 m, rộng 0,7 × sâu 0,4 m) vì đo tự động từ trên xuống bị mặt nóc che. Chạy lại: cả `qwen2.5:7b` (38,9 giây) và `llama3.1:8b` (58,1 giây) đều hợp lệ ngay lần đầu.
+  - r14 (*at, above, near*): hợp lệ sau 3 lần, có cảnh báo.
