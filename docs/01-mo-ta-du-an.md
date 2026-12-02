@@ -402,6 +402,7 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 
 | Mã | Công việc | Đầu ra |
 | --- | --- | --- |
+| CV4.0 | ✅Nạp thư viện từ `catalog.json` vào bảng `models` (chạy lại được nhiều lần), để lưu vector ở CV4.2 | `npm run import-models` (`server/src/services/modelImport.js`) |
 | CV4.1 | Tìm theo từ khoá: so khớp tên, thẻ (có xử lý số nhiều, viết hoa, tiếng Việt không dấu) | Hàm tìm theo từ khoá |
 | CV4.2 | Tạo vector ngữ nghĩa cho toàn bộ thư viện từ **mô tả đầy đủ** (tên, thẻ tiếng Anh, thẻ tiếng Việt) và từ tên đơn lẻ (để so sánh ở RQ1); lưu vào CSDL | Vector của ~100 mô hình |
 | CV4.3 | Tìm theo ngữ nghĩa bằng độ tương đồng cosin | Hàm tìm theo ngữ nghĩa |

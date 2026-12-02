@@ -47,7 +47,7 @@ Tài liệu này quy định cấu trúc thư mục, cách đặt tên và cách
 │   │   │   └── layout/                Bộ sắp xếp cảnh
 │   │   ├── db/                    Kết nối PostgreSQL, câu truy vấn
 │   │   ├── middlewares/           Xác thực, phân quyền, xử lý lỗi
-│   │   └── cli/                   Lệnh chạy từ dòng lệnh (sinh dàn ý, thực nghiệm)
+│   │   └── cli/                   Lệnh chạy từ dòng lệnh (sinh dàn ý, nạp thư viện, thực nghiệm)
 │   └── tests/                 Kiểm thử tự động
 │
 ├── shared/                    Dùng chung cho client và server

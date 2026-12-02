@@ -74,3 +74,14 @@ Hàm [`generationLog.js`](../../server/src/services/generationLog.js) ghi mỗi 
 [`provider.js`](../../server/src/services/llm/provider.js) định nghĩa giao diện chung (`name`, `defaultModel`, `chat`, `check`); Ollama là nhà cung cấp duy nhất hiện có. Bộ sinh dàn ý, trang trạng thái và dòng lệnh chỉ gọi qua lớp này. Đổi mô hình: `OLLAMA_MODEL` hoặc `--model`; đổi nhà cung cấp: `LLM_PROVIDER` hoặc `--provider`. Mô hình trên mạng (để so sánh ở RQ3, nếu kịp) chỉ cần thêm một nhà cung cấp mới.
 
 **Giai đoạn 3 xong** (CV3.1–CV3.6). Mốc M3 còn chờ giai đoạn 4 (gắn vật với mô hình, RQ1 sơ bộ).
+
+## 10. Quyết định cho giai đoạn 4 (29/11)
+
+1. **Nạp thư viện vào CSDL:** viết script đọc `catalog.json` rồi ghi vào bảng `models`, chạy lại được nhiều lần; `catalog.json` vẫn là nguồn gốc (thêm việc CV4.0).
+2. **Tìm theo vector:** tính độ tương đồng cosin trong Node; vector của 91 mô hình được nạp vào bộ nhớ, không cài pgvector.
+3. **Gắn vật với mô hình khi dựng bài:** tên vật trong dàn ý đã là tên trong thư viện (nhờ `enum`), nên tra thẳng; bộ tìm kết hợp dùng cho ô tìm mô hình của giáo viên (F12, F23) và khi tên không khớp. RQ1 đo bộ tìm trên các từ giáo viên có thể gõ.
+4. **Chọn trọng số và ngưỡng (CV4.5):** tối đa trung bình của top-1 đúng (khái niệm có trong thư viện) và tỉ lệ nhận ra khái niệm không có.
+
+## 11. Nạp thư viện vào CSDL (CV4.0, 2/12)
+
+Lệnh `npm --prefix server run import-models` ([`modelImport.js`](../../server/src/services/modelImport.js)) ghi 91 mô hình vào bảng `models` trong một giao dịch. Chạy lại thì cập nhật theo `catalog.json`, giữ nguyên `is_hidden` do quản trị viên đặt; mô hình có trong CSDL mà không còn trong catalog chỉ được báo ra, không xoá (BR08). Thử trên CSDL tạm: lần 1 nạp 91 mới, lần 2 cập nhật 91, giữ mô hình bị ẩn. Server vẫn đọc danh sách mô hình từ `catalog.json`; chuyển sang đọc từ CSDL khi làm phần quản trị thư viện.

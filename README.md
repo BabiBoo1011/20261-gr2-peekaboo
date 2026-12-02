@@ -58,6 +58,12 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    npm --prefix client install
    ```
 
+   Nạp thư viện mô hình từ `catalog.json` vào bảng `models` (chạy lại mỗi khi `catalog.json` thay đổi):
+
+   ```bash
+   npm --prefix server run import-models
+   ```
+
 4. Chạy server (cổng 3001) và client (cổng 5173), mỗi lệnh ở một cửa sổ terminal:
 
    ```bash
