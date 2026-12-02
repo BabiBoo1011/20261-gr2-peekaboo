@@ -11,6 +11,8 @@ test('mọi nhà cung cấp đủ giao diện chung', () => {
     assert.equal(p.name, key);
     assert.equal(typeof p.defaultModel, 'string');
     assert.equal(typeof p.chat, 'function');
+    assert.equal(typeof p.embed, 'function');
+    assert.equal(typeof p.defaultEmbeddingModel, 'string');
     assert.equal(typeof p.check, 'function');
   }
 });

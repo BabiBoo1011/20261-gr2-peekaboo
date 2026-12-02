@@ -7,7 +7,11 @@
     "start": "node src/index.js",
     "test": "node --test",
     "outline": "node src/cli/generateOutline.js",
-    "import-models": "node src/cli/importModels.js"
+    "import-models": "node src/cli/importModels.js",
+    "search": "node src/cli/searchModels.js",
+    "embed-models": "node src/cli/embedModels.js",
+    "rq1-tune": "node ../experiments/run/rq1-tune.js",
+    "rq1-eval": "node ../experiments/run/rq1-eval.js"
   },
   "description": "Backend Peekaboo: Express + PostgreSQL + Ollama",
   "dependencies": {

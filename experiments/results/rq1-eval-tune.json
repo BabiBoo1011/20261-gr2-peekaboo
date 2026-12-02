@@ -1,0 +1,1507 @@
+{
+  "description": "RQ1 trên phần tune của bộ khái niệm (CV4.6).",
+  "createdAt": "2026-12-02T05:32:07.358Z",
+  "setup": {
+    "split": "tune",
+    "concepts": 46,
+    "present": 34,
+    "absent": 12,
+    "embeddingModel": "bge-m3",
+    "tuneFile": "experiments/results/rq1-tune.json"
+  },
+  "results": [
+    {
+      "key": "keyword",
+      "name": "Chỉ từ khoá",
+      "vector": "full",
+      "weight": 1,
+      "threshold": 0.29,
+      "metrics": {
+        "weight": 1,
+        "threshold": 0.29,
+        "present": 34,
+        "absent": 12,
+        "top1": 0.7941176470588235,
+        "top3": 0.9117647058823529,
+        "accepted": 0.7941176470588235,
+        "absentRejected": 1,
+        "objective": 0.8970588235294117
+      },
+      "byType": {
+        "exact": {
+          "n": 6,
+          "top1": 6,
+          "correct": 6
+        },
+        "synonym": {
+          "n": 9,
+          "top1": 7,
+          "correct": 7
+        },
+        "vietnamese": {
+          "n": 9,
+          "top1": 8,
+          "correct": 8
+        },
+        "description": {
+          "n": 5,
+          "top1": 1,
+          "correct": 1
+        },
+        "ambiguous": {
+          "n": 5,
+          "top1": 5,
+          "correct": 5
+        },
+        "absent": {
+          "n": 12,
+          "top1": 0,
+          "correct": 12
+        }
+      },
+      "errors": [
+        {
+          "id": "c041",
+          "query": "laptop computer",
+          "type": "synonym",
+          "expected": [
+            "laptop"
+          ],
+          "pick": "computer",
+          "top": [
+            [
+              "computer",
+              0.3
+            ],
+            [
+              "laptop",
+              0.3
+            ],
+            [
+              "keyboard",
+              0.18
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c044",
+          "query": "piglet",
+          "type": "synonym",
+          "expected": [
+            "pig"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "apple",
+              0
+            ],
+            [
+              "armchair",
+              0
+            ],
+            [
+              "ball",
+              0
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c071",
+          "query": "tủ chén",
+          "type": "vietnamese",
+          "expected": [
+            "cupboard"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bowl",
+              0.27
+            ],
+            [
+              "cupboard",
+              0.27
+            ],
+            [
+              "fridge",
+              0.2
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c081",
+          "query": "a big grey animal with a long trunk",
+          "type": "description",
+          "expected": [
+            "elephant"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bee",
+              0.108
+            ],
+            [
+              "bird",
+              0.108
+            ],
+            [
+              "cat",
+              0.108
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c087",
+          "query": "the farm animal that gives us milk",
+          "type": "description",
+          "expected": [
+            "cow"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "chick",
+              0.216
+            ],
+            [
+              "cow",
+              0.216
+            ],
+            [
+              "pig",
+              0.216
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c091",
+          "query": "đồ dùng để đựng sách vở khi đi học",
+          "type": "description",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "book",
+              0.203
+            ],
+            [
+              "pencil",
+              0.203
+            ],
+            [
+              "school-bag",
+              0.203
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c094",
+          "query": "đồ dùng để soi mặt",
+          "type": "description",
+          "expected": [
+            "mirror"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "book",
+              0.18
+            ],
+            [
+              "bowl",
+              0.18
+            ],
+            [
+              "cup",
+              0.18
+            ]
+          ],
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "semantic-full",
+      "name": "Chỉ ngữ nghĩa (mô tả đầy đủ)",
+      "vector": "full",
+      "weight": 0,
+      "threshold": 0.57,
+      "metrics": {
+        "weight": 0,
+        "threshold": 0.57,
+        "present": 34,
+        "absent": 12,
+        "top1": 0.7941176470588235,
+        "top3": 0.9411764705882353,
+        "accepted": 0.5588235294117647,
+        "absentRejected": 1,
+        "objective": 0.7794117647058824
+      },
+      "byType": {
+        "exact": {
+          "n": 6,
+          "top1": 5,
+          "correct": 5
+        },
+        "synonym": {
+          "n": 9,
+          "top1": 8,
+          "correct": 7
+        },
+        "vietnamese": {
+          "n": 9,
+          "top1": 6,
+          "correct": 1
+        },
+        "description": {
+          "n": 5,
+          "top1": 4,
+          "correct": 3
+        },
+        "ambiguous": {
+          "n": 5,
+          "top1": 4,
+          "correct": 3
+        },
+        "absent": {
+          "n": 12,
+          "top1": 0,
+          "correct": 12
+        }
+      },
+      "errors": [
+        {
+          "id": "c014",
+          "query": "cái cặp sách",
+          "type": "exact",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": "book",
+          "top": [
+            [
+              "book",
+              0.623
+            ],
+            [
+              "bookcase",
+              0.59
+            ],
+            [
+              "school-bag",
+              0.58
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c034",
+          "query": "lorry",
+          "type": "synonym",
+          "expected": [
+            "truck"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "truck",
+              0.507
+            ],
+            [
+              "robot",
+              0.421
+            ],
+            [
+              "fridge",
+              0.419
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c044",
+          "query": "piglet",
+          "type": "synonym",
+          "expected": [
+            "pig"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bird",
+              0.492
+            ],
+            [
+              "pig",
+              0.47
+            ],
+            [
+              "bee",
+              0.456
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c051",
+          "query": "con heo",
+          "type": "vietnamese",
+          "expected": [
+            "pig"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "pig",
+              0.448
+            ],
+            [
+              "bee",
+              0.442
+            ],
+            [
+              "cat",
+              0.439
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c057",
+          "query": "ba lô",
+          "type": "vietnamese",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "school-bag",
+              0.513
+            ],
+            [
+              "laptop",
+              0.473
+            ],
+            [
+              "bin",
+              0.46
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c061",
+          "query": "cái chén",
+          "type": "vietnamese",
+          "expected": [
+            "bowl"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "table",
+              0.498
+            ],
+            [
+              "bench",
+              0.481
+            ],
+            [
+              "cooker",
+              0.478
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c064",
+          "query": "tàu bay",
+          "type": "vietnamese",
+          "expected": [
+            "plane"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "plane",
+              0.555
+            ],
+            [
+              "ship",
+              0.502
+            ],
+            [
+              "bath",
+              0.423
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c067",
+          "query": "cà rem",
+          "type": "vietnamese",
+          "expected": [
+            "ice-cream"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "ice-cream",
+              0.481
+            ],
+            [
+              "tomato",
+              0.422
+            ],
+            [
+              "carrot",
+              0.394
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c071",
+          "query": "tủ chén",
+          "type": "vietnamese",
+          "expected": [
+            "cupboard"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cupboard",
+              0.503
+            ],
+            [
+              "fridge",
+              0.48
+            ],
+            [
+              "bowl",
+              0.46
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c074",
+          "query": "ban hoc",
+          "type": "vietnamese",
+          "expected": [
+            "desk"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "elephant",
+              0.333
+            ],
+            [
+              "bath",
+              0.325
+            ],
+            [
+              "bee",
+              0.325
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c077",
+          "query": "may giat",
+          "type": "vietnamese",
+          "expected": [
+            "washing-machine"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "coat-rack",
+              0.42
+            ],
+            [
+              "washing-machine",
+              0.418
+            ],
+            [
+              "cat",
+              0.416
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c091",
+          "query": "đồ dùng để đựng sách vở khi đi học",
+          "type": "description",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": "book",
+          "top": [
+            [
+              "book",
+              0.665
+            ],
+            [
+              "school-bag",
+              0.651
+            ],
+            [
+              "pencil",
+              0.623
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c094",
+          "query": "đồ dùng để soi mặt",
+          "type": "description",
+          "expected": [
+            "mirror"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "mirror",
+              0.489
+            ],
+            [
+              "pencil",
+              0.475
+            ],
+            [
+              "cup",
+              0.459
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c096",
+          "query": "bear",
+          "type": "ambiguous",
+          "expected": [
+            "teddy-bear",
+            "panda",
+            "polar-bear"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "teddy-bear",
+              0.555
+            ],
+            [
+              "polar-bear",
+              0.533
+            ],
+            [
+              "tiger",
+              0.512
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c109",
+          "query": "cam",
+          "type": "ambiguous",
+          "expected": [
+            "orange"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "ice-cream",
+              0.559
+            ],
+            [
+              "orange",
+              0.544
+            ],
+            [
+              "cup",
+              0.532
+            ]
+          ],
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hybrid-full",
+      "name": "Kết hợp (mô tả đầy đủ)",
+      "vector": "full",
+      "weight": 0.3,
+      "threshold": 0.47,
+      "metrics": {
+        "weight": 0.3,
+        "threshold": 0.47,
+        "present": 34,
+        "absent": 12,
+        "top1": 0.9117647058823529,
+        "top3": 1,
+        "accepted": 0.8529411764705882,
+        "absentRejected": 1,
+        "objective": 0.9264705882352942
+      },
+      "byType": {
+        "exact": {
+          "n": 6,
+          "top1": 6,
+          "correct": 6
+        },
+        "synonym": {
+          "n": 9,
+          "top1": 8,
+          "correct": 8
+        },
+        "vietnamese": {
+          "n": 9,
+          "top1": 9,
+          "correct": 8
+        },
+        "description": {
+          "n": 5,
+          "top1": 3,
+          "correct": 2
+        },
+        "ambiguous": {
+          "n": 5,
+          "top1": 5,
+          "correct": 5
+        },
+        "absent": {
+          "n": 12,
+          "top1": 0,
+          "correct": 12
+        }
+      },
+      "errors": [
+        {
+          "id": "c044",
+          "query": "piglet",
+          "type": "synonym",
+          "expected": [
+            "pig"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bird",
+              0.344
+            ],
+            [
+              "pig",
+              0.329
+            ],
+            [
+              "bee",
+              0.319
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c071",
+          "query": "tủ chén",
+          "type": "vietnamese",
+          "expected": [
+            "cupboard"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cupboard",
+              0.433
+            ],
+            [
+              "bowl",
+              0.403
+            ],
+            [
+              "fridge",
+              0.396
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c081",
+          "query": "a big grey animal with a long trunk",
+          "type": "description",
+          "expected": [
+            "elephant"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "elephant",
+              0.445
+            ],
+            [
+              "tiger",
+              0.443
+            ],
+            [
+              "giraffe",
+              0.422
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c091",
+          "query": "đồ dùng để đựng sách vở khi đi học",
+          "type": "description",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": "book",
+          "top": [
+            [
+              "book",
+              0.526
+            ],
+            [
+              "school-bag",
+              0.517
+            ],
+            [
+              "pencil",
+              0.497
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c094",
+          "query": "đồ dùng để soi mặt",
+          "type": "description",
+          "expected": [
+            "mirror"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "pencil",
+              0.386
+            ],
+            [
+              "cup",
+              0.375
+            ],
+            [
+              "mirror",
+              0.375
+            ]
+          ],
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "semantic-name",
+      "name": "Chỉ ngữ nghĩa (tên đơn lẻ)",
+      "vector": "name",
+      "weight": 0,
+      "threshold": 0.74,
+      "metrics": {
+        "weight": 0,
+        "threshold": 0.74,
+        "present": 34,
+        "absent": 12,
+        "top1": 0.5588235294117647,
+        "top3": 0.7058823529411765,
+        "accepted": 0.4411764705882353,
+        "absentRejected": 1,
+        "objective": 0.7205882352941176
+      },
+      "byType": {
+        "exact": {
+          "n": 6,
+          "top1": 5,
+          "correct": 5
+        },
+        "synonym": {
+          "n": 9,
+          "top1": 7,
+          "correct": 5
+        },
+        "vietnamese": {
+          "n": 9,
+          "top1": 2,
+          "correct": 1
+        },
+        "description": {
+          "n": 5,
+          "top1": 2,
+          "correct": 1
+        },
+        "ambiguous": {
+          "n": 5,
+          "top1": 3,
+          "correct": 3
+        },
+        "absent": {
+          "n": 12,
+          "top1": 0,
+          "correct": 12
+        }
+      },
+      "errors": [
+        {
+          "id": "c014",
+          "query": "cái cặp sách",
+          "type": "exact",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": "book",
+          "top": [
+            [
+              "book",
+              0.745
+            ],
+            [
+              "bookcase",
+              0.711
+            ],
+            [
+              "coffee-table",
+              0.626
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c027",
+          "query": "backpack",
+          "type": "synonym",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "school-bag",
+              0.704
+            ],
+            [
+              "box",
+              0.658
+            ],
+            [
+              "bookcase",
+              0.65
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c034",
+          "query": "lorry",
+          "type": "synonym",
+          "expected": [
+            "truck"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "lion",
+              0.645
+            ],
+            [
+              "lemon",
+              0.601
+            ],
+            [
+              "truck",
+              0.584
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c037",
+          "query": "stove",
+          "type": "synonym",
+          "expected": [
+            "cooker"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "stool",
+              0.736
+            ],
+            [
+              "microwave",
+              0.689
+            ],
+            [
+              "cooker",
+              0.685
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c047",
+          "query": "kitchen cabinet",
+          "type": "synonym",
+          "expected": [
+            "cupboard"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cupboard",
+              0.719
+            ],
+            [
+              "cooker",
+              0.708
+            ],
+            [
+              "fridge",
+              0.701
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c051",
+          "query": "con heo",
+          "type": "vietnamese",
+          "expected": [
+            "pig"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bee",
+              0.564
+            ],
+            [
+              "orange",
+              0.512
+            ],
+            [
+              "egg",
+              0.509
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c057",
+          "query": "ba lô",
+          "type": "vietnamese",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "school-bag",
+              0.65
+            ],
+            [
+              "ball",
+              0.615
+            ],
+            [
+              "box",
+              0.614
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c061",
+          "query": "cái chén",
+          "type": "vietnamese",
+          "expected": [
+            "bowl"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bench",
+              0.63
+            ],
+            [
+              "chair",
+              0.615
+            ],
+            [
+              "chick",
+              0.611
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c064",
+          "query": "tàu bay",
+          "type": "vietnamese",
+          "expected": [
+            "plane"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "ship",
+              0.687
+            ],
+            [
+              "plane",
+              0.651
+            ],
+            [
+              "bird",
+              0.607
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c067",
+          "query": "cà rem",
+          "type": "vietnamese",
+          "expected": [
+            "ice-cream"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "crab",
+              0.559
+            ],
+            [
+              "cup",
+              0.524
+            ],
+            [
+              "computer",
+              0.518
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c071",
+          "query": "tủ chén",
+          "type": "vietnamese",
+          "expected": [
+            "cupboard"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cooker",
+              0.593
+            ],
+            [
+              "bench",
+              0.588
+            ],
+            [
+              "fridge",
+              0.587
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c074",
+          "query": "ban hoc",
+          "type": "vietnamese",
+          "expected": [
+            "desk"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "bin",
+              0.508
+            ],
+            [
+              "bunk-bed",
+              0.498
+            ],
+            [
+              "banana",
+              0.496
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c077",
+          "query": "may giat",
+          "type": "vietnamese",
+          "expected": [
+            "washing-machine"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "milk",
+              0.517
+            ],
+            [
+              "toilet",
+              0.515
+            ],
+            [
+              "bath",
+              0.509
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c081",
+          "query": "a big grey animal with a long trunk",
+          "type": "description",
+          "expected": [
+            "elephant"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "dog",
+              0.675
+            ],
+            [
+              "bird",
+              0.638
+            ],
+            [
+              "tiger",
+              0.576
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c087",
+          "query": "the farm animal that gives us milk",
+          "type": "description",
+          "expected": [
+            "cow"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "milk",
+              0.666
+            ],
+            [
+              "cow",
+              0.628
+            ],
+            [
+              "bird",
+              0.58
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c091",
+          "query": "đồ dùng để đựng sách vở khi đi học",
+          "type": "description",
+          "expected": [
+            "school-bag"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "school-bag",
+              0.728
+            ],
+            [
+              "bookcase",
+              0.588
+            ],
+            [
+              "pencil",
+              0.568
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c094",
+          "query": "đồ dùng để soi mặt",
+          "type": "description",
+          "expected": [
+            "mirror"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "computer",
+              0.517
+            ],
+            [
+              "pencil",
+              0.516
+            ],
+            [
+              "toilet",
+              0.514
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c102",
+          "query": "fruit",
+          "type": "ambiguous",
+          "expected": [
+            "apple",
+            "banana",
+            "orange",
+            "pear",
+            "lemon",
+            "strawberry",
+            "grapes",
+            "watermelon"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "tomato",
+              0.664
+            ],
+            [
+              "fish",
+              0.661
+            ],
+            [
+              "watermelon",
+              0.655
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c109",
+          "query": "cam",
+          "type": "ambiguous",
+          "expected": [
+            "orange"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cup",
+              0.691
+            ],
+            [
+              "cake",
+              0.659
+            ],
+            [
+              "cooker",
+              0.656
+            ]
+          ],
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hybrid-name",
+      "name": "Kết hợp (tên đơn lẻ)",
+      "vector": "name",
+      "weight": 0.3,
+      "threshold": 0.57,
+      "metrics": {
+        "weight": 0.3,
+        "threshold": 0.57,
+        "present": 34,
+        "absent": 12,
+        "top1": 0.9411764705882353,
+        "top3": 0.9705882352941176,
+        "accepted": 0.8529411764705882,
+        "absentRejected": 1,
+        "objective": 0.9264705882352942
+      },
+      "byType": {
+        "exact": {
+          "n": 6,
+          "top1": 6,
+          "correct": 6
+        },
+        "synonym": {
+          "n": 9,
+          "top1": 9,
+          "correct": 8
+        },
+        "vietnamese": {
+          "n": 9,
+          "top1": 9,
+          "correct": 8
+        },
+        "description": {
+          "n": 5,
+          "top1": 3,
+          "correct": 2
+        },
+        "ambiguous": {
+          "n": 5,
+          "top1": 5,
+          "correct": 5
+        },
+        "absent": {
+          "n": 12,
+          "top1": 0,
+          "correct": 12
+        }
+      },
+      "errors": [
+        {
+          "id": "c044",
+          "query": "piglet",
+          "type": "synonym",
+          "expected": [
+            "pig"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "pig",
+              0.545
+            ],
+            [
+              "bird",
+              0.433
+            ],
+            [
+              "penguin",
+              0.423
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c071",
+          "query": "tủ chén",
+          "type": "vietnamese",
+          "expected": [
+            "cupboard"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cupboard",
+              0.491
+            ],
+            [
+              "fridge",
+              0.471
+            ],
+            [
+              "cooker",
+              0.415
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c081",
+          "query": "a big grey animal with a long trunk",
+          "type": "description",
+          "expected": [
+            "elephant"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "dog",
+              0.505
+            ],
+            [
+              "bird",
+              0.479
+            ],
+            [
+              "tiger",
+              0.436
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c087",
+          "query": "the farm animal that gives us milk",
+          "type": "description",
+          "expected": [
+            "cow"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "cow",
+              0.504
+            ],
+            [
+              "milk",
+              0.502
+            ],
+            [
+              "bird",
+              0.438
+            ]
+          ],
+          "correct": false
+        },
+        {
+          "id": "c094",
+          "query": "đồ dùng để soi mặt",
+          "type": "description",
+          "expected": [
+            "mirror"
+          ],
+          "pick": null,
+          "top": [
+            [
+              "pencil",
+              0.415
+            ],
+            [
+              "mirror",
+              0.391
+            ],
+            [
+              "computer",
+              0.389
+            ]
+          ],
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

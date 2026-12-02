@@ -1,4 +1,4 @@
-// Sinh dàn ý bài giảng từ dòng lệnh (CV3.2, phục vụ mốc M3).
+// Sinh dàn ý bài giảng từ dòng lệnh rồi gắn mỗi vật với một mô hình trong thư viện (mốc M3).
 // Cách dùng (trong thư mục server):
 //   npm run outline -- "Bài học về in, on, under cho lớp 3" --grade 3 --slides 3
 //   thêm --model llama3.1:8b để đổi mô hình, --provider để đổi nhà cung cấp LLM (mặc định LLM_PROVIDER),
@@ -11,6 +11,10 @@ import { saveGeneration } from '../services/generationLog.js';
 import { pool } from '../db/pool.js';
 import { getProvider } from '../services/llm/provider.js';
 import { LLM_PROVIDER } from '../config.js';
+import { createObjectResolver, resolveOutline } from '../services/retrieval/objectResolver.js';
+import { createHybridSearcher } from '../services/retrieval/hybridSearch.js';
+import { buildKeywordIndex } from '../services/retrieval/keywordSearch.js';
+import { createSemanticSearcher } from '../services/retrieval/semanticSearch.js';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -57,14 +61,25 @@ async function save(entry) {
 
 let exitCode = 0;
 try {
-  const result = await generateOutline(input, { models: await listModels(), provider, model });
+  const models = await listModels();
+  const result = await generateOutline(input, { models, provider, model });
+  // Mốc M3: gắn mỗi vật với một mô hình; chỉ tạo bộ tìm kết hợp khi có vật không trùng tên
+  const resolve = createObjectResolver({
+    models,
+    getSearcher: async () => createHybridSearcher({
+      keywordIndex: buildKeywordIndex(models),
+      semanticSearcher: await createSemanticSearcher({ db: pool, provider, models }),
+    }),
+  });
+  result.objects = await resolveOutline(result.outline, resolve);
   if (values.json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
     console.log(`${result.outline.title}  (${result.provider}/${result.model}, ${result.attempts} lần thử, ${(result.durationMs / 1000).toFixed(1)} giây)`);
     result.outline.slides.forEach((s, i) => {
       const vi = result.vietnamese[i];
-      console.log(`  ${i + 1}. ${s.sentence}   [${s.scene.objects.join(', ')}]`);
+      const objects = result.objects[i].map((o) => (o.how === 'name' ? `${o.name} → ${o.modelId}` : `${o.name} → ${o.modelId ?? '∅ thẻ chữ'} (tìm, ${o.score})`));
+      console.log(`  ${i + 1}. ${s.sentence}   [${objects.join(', ')}]`);
       console.log(`     ${vi.sentenceVi ?? '(chưa có nghĩa)'}   ${vi.vocabulary.map((w) => `${w.en} = ${w.vi ?? '?'}`).join(', ')}`);
     });
     for (const w of result.warnings) console.log(`  ⚠ ${w}`);

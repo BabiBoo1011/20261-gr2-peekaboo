@@ -11,6 +11,8 @@ export const LLM_PROVIDER = process.env.LLM_PROVIDER ?? 'ollama';
 export const OLLAMA_URL = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
 // Mô hình sinh dàn ý; tạm dùng qwen2.5:7b, chọn chính thức sau khi có kết quả RQ3
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'qwen2.5:7b';
+// Mô hình tạo vector ngữ nghĩa cho tìm mô hình 3D (CV4.2): đa ngôn ngữ, hiểu cả tiếng Việt
+export const EMBEDDING_MODEL = process.env.EMBEDDING_MODEL ?? 'bge-m3';
 // Thời gian chờ tối đa cho một lần gọi LLM (mili giây)
 export const OLLAMA_TIMEOUT_MS = Number(process.env.OLLAMA_TIMEOUT_MS ?? 120000);
 

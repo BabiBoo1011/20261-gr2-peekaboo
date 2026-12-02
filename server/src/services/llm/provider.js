@@ -9,6 +9,8 @@
 //                 messages: [{ role: 'system' | 'user' | 'assistant', content }]
 //                 format:   JSON Schema ép cấu trúc đầu ra; options.temperature
 //                 trả về nội dung trả lời (chuỗi JSON), lỗi kết nối thì ném Error có thông báo tiếng Việt
+//   defaultEmbeddingModel, embed({ texts, model }) → Promise<number[][]>
+//                 tạo vector ngữ nghĩa (độ dài 1) cho nhiều đoạn chữ, cùng thứ tự (CV4.2)
 //   check() → Promise<{ version, models }>  kiểm tra dịch vụ đang chạy (trang trạng thái)
 //
 // Thêm nhà cung cấp mới (ví dụ mô hình trên mạng để so sánh ở RQ3): viết một đối tượng

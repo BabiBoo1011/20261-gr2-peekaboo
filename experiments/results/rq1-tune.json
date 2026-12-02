@@ -1,0 +1,543 @@
+{
+  "description": "CV4.5: chọn trọng số và ngưỡng tìm kết hợp trên phần chỉnh tham số của bộ RQ1 (không dùng phần đánh giá).",
+  "createdAt": "2026-12-02T05:31:10.523Z",
+  "setup": {
+    "split": "tune",
+    "concepts": 46,
+    "embeddingModel": "bge-m3",
+    "vectorKind": "full",
+    "weights": [
+      0,
+      1,
+      0.05
+    ],
+    "thresholds": [
+      0.2,
+      0.9,
+      0.01
+    ]
+  },
+  "chosen": {
+    "weight": 0.3,
+    "threshold": 0.47,
+    "present": 34,
+    "absent": 12,
+    "top1": 0.9117647058823529,
+    "top3": 1,
+    "accepted": 0.8529411764705882,
+    "absentRejected": 1,
+    "objective": 0.9264705882352942
+  },
+  "tied": 1,
+  "thresholdRange": [
+    0.47,
+    0.47
+  ],
+  "sensitivity": [
+    {
+      "threshold": 0.37,
+      "objective": 0.7892156862745098,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.6666666666666666
+    },
+    {
+      "threshold": 0.38,
+      "objective": 0.8308823529411764,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.75
+    },
+    {
+      "threshold": 0.39,
+      "objective": 0.8308823529411764,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.75
+    },
+    {
+      "threshold": 0.4,
+      "objective": 0.8308823529411764,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.75
+    },
+    {
+      "threshold": 0.41,
+      "objective": 0.8308823529411764,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.75
+    },
+    {
+      "threshold": 0.42,
+      "objective": 0.9142156862745098,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.9166666666666666
+    },
+    {
+      "threshold": 0.43,
+      "objective": 0.9142156862745098,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.9166666666666666
+    },
+    {
+      "threshold": 0.44,
+      "objective": 0.8995098039215685,
+      "accepted": 0.8823529411764706,
+      "absentRejected": 0.9166666666666666
+    },
+    {
+      "threshold": 0.45,
+      "objective": 0.8848039215686274,
+      "accepted": 0.8529411764705882,
+      "absentRejected": 0.9166666666666666
+    },
+    {
+      "threshold": 0.46,
+      "objective": 0.8848039215686274,
+      "accepted": 0.8529411764705882,
+      "absentRejected": 0.9166666666666666
+    },
+    {
+      "threshold": 0.47,
+      "objective": 0.9264705882352942,
+      "accepted": 0.8529411764705882,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.48,
+      "objective": 0.8970588235294117,
+      "accepted": 0.7941176470588235,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.49,
+      "objective": 0.8970588235294117,
+      "accepted": 0.7941176470588235,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.5,
+      "objective": 0.8823529411764706,
+      "accepted": 0.7647058823529411,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.51,
+      "objective": 0.8823529411764706,
+      "accepted": 0.7647058823529411,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.52,
+      "objective": 0.8823529411764706,
+      "accepted": 0.7647058823529411,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.53,
+      "objective": 0.8823529411764706,
+      "accepted": 0.7647058823529411,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.54,
+      "objective": 0.8823529411764706,
+      "accepted": 0.7647058823529411,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.55,
+      "objective": 0.8676470588235294,
+      "accepted": 0.7352941176470589,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.56,
+      "objective": 0.8676470588235294,
+      "accepted": 0.7352941176470589,
+      "absentRejected": 1
+    },
+    {
+      "threshold": 0.57,
+      "objective": 0.8529411764705883,
+      "accepted": 0.7058823529411765,
+      "absentRejected": 1
+    }
+  ],
+  "baselines": {
+    "semanticOnly": {
+      "weight": 0,
+      "threshold": 0.57,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.7941176470588235,
+      "top3": 0.9411764705882353,
+      "accepted": 0.5588235294117647,
+      "absentRejected": 1,
+      "objective": 0.7794117647058824
+    },
+    "keywordOnly": {
+      "weight": 1,
+      "threshold": 0.29,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.7941176470588235,
+      "top3": 0.9117647058823529,
+      "accepted": 0.7941176470588235,
+      "absentRejected": 1,
+      "objective": 0.8970588235294117
+    }
+  },
+  "byWeight": [
+    {
+      "weight": 0,
+      "threshold": 0.57,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.7941176470588235,
+      "top3": 0.9411764705882353,
+      "accepted": 0.5588235294117647,
+      "absentRejected": 1,
+      "objective": 0.7794117647058824
+    },
+    {
+      "weight": 0.05,
+      "threshold": 0.51,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 1,
+      "accepted": 0.7058823529411765,
+      "absentRejected": 0.9166666666666666,
+      "objective": 0.8112745098039216
+    },
+    {
+      "weight": 0.1,
+      "threshold": 0.49,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9411764705882353,
+      "top3": 1,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 0.9166666666666666,
+      "objective": 0.8700980392156863
+    },
+    {
+      "weight": 0.15,
+      "threshold": 0.48,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9411764705882353,
+      "top3": 1,
+      "accepted": 0.8529411764705882,
+      "absentRejected": 0.9166666666666666,
+      "objective": 0.8848039215686274
+    },
+    {
+      "weight": 0.2,
+      "threshold": 0.5,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 1,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.25,
+      "threshold": 0.44,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 1,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.9166666666666666,
+      "objective": 0.9142156862745098
+    },
+    {
+      "weight": 0.3,
+      "threshold": 0.47,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 1,
+      "accepted": 0.8529411764705882,
+      "absentRejected": 1,
+      "objective": 0.9264705882352942
+    },
+    {
+      "weight": 0.35,
+      "threshold": 0.41,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.9117647058823529,
+      "absentRejected": 0.9166666666666666,
+      "objective": 0.9142156862745098
+    },
+    {
+      "weight": 0.4,
+      "threshold": 0.45,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.45,
+      "threshold": 0.43,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.5,
+      "threshold": 0.42,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.55,
+      "threshold": 0.4,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.6,
+      "threshold": 0.39,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.65,
+      "threshold": 0.37,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.7,
+      "threshold": 0.36,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.75,
+      "threshold": 0.35,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.8,
+      "threshold": 0.34,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.85,
+      "threshold": 0.32,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.9,
+      "threshold": 0.31,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 0.95,
+      "threshold": 0.3,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.9117647058823529,
+      "top3": 0.9705882352941176,
+      "accepted": 0.8235294117647058,
+      "absentRejected": 1,
+      "objective": 0.9117647058823529
+    },
+    {
+      "weight": 1,
+      "threshold": 0.29,
+      "present": 34,
+      "absent": 12,
+      "top1": 0.7941176470588235,
+      "top3": 0.9117647058823529,
+      "accepted": 0.7941176470588235,
+      "absentRejected": 1,
+      "objective": 0.8970588235294117
+    }
+  ],
+  "errors": [
+    {
+      "id": "c044",
+      "query": "piglet",
+      "type": "synonym",
+      "expected": [
+        "pig"
+      ],
+      "pick": null,
+      "top": [
+        [
+          "bird",
+          0.344
+        ],
+        [
+          "pig",
+          0.329
+        ],
+        [
+          "bee",
+          0.319
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "id": "c071",
+      "query": "tủ chén",
+      "type": "vietnamese",
+      "expected": [
+        "cupboard"
+      ],
+      "pick": null,
+      "top": [
+        [
+          "cupboard",
+          0.433
+        ],
+        [
+          "bowl",
+          0.403
+        ],
+        [
+          "fridge",
+          0.396
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "id": "c081",
+      "query": "a big grey animal with a long trunk",
+      "type": "description",
+      "expected": [
+        "elephant"
+      ],
+      "pick": null,
+      "top": [
+        [
+          "elephant",
+          0.445
+        ],
+        [
+          "tiger",
+          0.443
+        ],
+        [
+          "giraffe",
+          0.422
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "id": "c091",
+      "query": "đồ dùng để đựng sách vở khi đi học",
+      "type": "description",
+      "expected": [
+        "school-bag"
+      ],
+      "pick": "book",
+      "top": [
+        [
+          "book",
+          0.526
+        ],
+        [
+          "school-bag",
+          0.517
+        ],
+        [
+          "pencil",
+          0.497
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "id": "c094",
+      "query": "đồ dùng để soi mặt",
+      "type": "description",
+      "expected": [
+        "mirror"
+      ],
+      "pick": null,
+      "top": [
+        [
+          "pencil",
+          0.386
+        ],
+        [
+          "cup",
+          0.375
+        ],
+        [
+          "mirror",
+          0.375
+        ]
+      ],
+      "correct": false
+    }
+  ]
+}

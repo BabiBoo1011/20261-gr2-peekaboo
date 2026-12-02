@@ -64,6 +64,12 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    npm --prefix server run import-models
    ```
 
+   Tạo vector ngữ nghĩa cho thư viện (cần Ollama có mô hình `bge-m3`; chạy lại sau mỗi lần `import-models`):
+
+   ```bash
+   npm --prefix server run embed-models
+   ```
+
 4. Chạy server (cổng 3001) và client (cổng 5173), mỗi lệnh ở một cửa sổ terminal:
 
    ```bash
@@ -79,6 +85,24 @@ Sinh thử dàn ý bài giảng từ dòng lệnh (cần Ollama đang chạy; đ
 npm --prefix server run outline -- "Bài học về in, on, under cho lớp 3" --grade 3 --slides 3
 ```
 
+Tìm mô hình trong thư viện từ dòng lệnh (mặc định tìm kết hợp, cần Ollama và đã chạy `embed-models`; thêm `--mode keyword` hoặc `--mode semantic` để chỉ dùng một cách):
+
+```bash
+npm --prefix server run search -- "con meo"
+```
+
+Chọn lại trọng số và ngưỡng tìm kết hợp trên phần chỉnh tham số của bộ RQ1 (khi đổi thư viện hoặc mô hình embedding; thêm `-- --kind name` để dò cho vector tên đơn lẻ):
+
+```bash
+npm --prefix server run rq1-tune
+```
+
+Đánh giá RQ1 (so sánh từ khoá, ngữ nghĩa, kết hợp; mặc định trên phần chỉnh tham số, phần đánh giá chỉ chạy ở CV8.1 bằng `--split test --final`):
+
+```bash
+npm --prefix server run rq1-eval
+```
+
 Chạy kiểm thử tự động:
 
 ```bash
@@ -89,4 +113,4 @@ Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem t
 
 ## Trạng thái
 
-Đã xong **giai đoạn 3 – Sinh dàn ý bằng LLM**; tiếp theo là **giai đoạn 4 – Tìm mô hình 3D** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
+Đã xong **giai đoạn 4 – Tìm mô hình 3D** (mốc M3: mô tả → dàn ý → mô hình chạy bằng dòng lệnh); tiếp theo là **giai đoạn 5 – Bộ sắp xếp cảnh 3D** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
