@@ -66,7 +66,7 @@ Ví dụ:
 
 ## 3. Cảnh 3D
 
-Quy ước toạ độ khớp với bước chuẩn hoá mô hình (CV1.3): đơn vị **mét**, trục **+Y hướng lên**, mặt trước của vật nhìn về **+Z**, gốc toạ độ của mỗi mô hình ở **giữa đáy**.
+Quy ước toạ độ khớp với bước chuẩn hoá mô hình (CV1.3): đơn vị **mét**, trục **+Y hướng lên**, mặt trước của vật nhìn về **+Z**, gốc toạ độ của mỗi mô hình ở **giữa đáy**. Hướng nhìn và cách đặt vật cho từng giới từ: [docs/10](10-thiet-ke-sap-xep-canh.md).
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |

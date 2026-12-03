@@ -24,6 +24,7 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
 | [Danh sách vật](docs/07-danh-sach-vat.md) | 91 vật trong thư viện, theo 5 chủ đề |
 | [Thiết kế kiến trúc](docs/08-thiet-ke-kien-truc.md) | Sơ đồ thành phần, luồng xử lý |
 | [Phác thảo giao diện](docs/09-phac-thao-giao-dien.md) | Phác thảo các màn hình, sơ đồ chuyển màn hình |
+| [Thiết kế sắp xếp cảnh](docs/10-thiet-ke-sap-xep-canh.md) | Hệ toạ độ, hướng nhìn, luật đặt vật cho 7 giới từ |
 
 ## Bản thử nghiệm
 
@@ -77,7 +78,7 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    npm --prefix client run dev
    ```
 
-5. Mở <http://localhost:5173>. Đầu trang hiện trạng thái Server, PostgreSQL, Ollama; bên trái là danh sách mô hình, bấm vào để xem mô hình 3D.
+5. Mở <http://localhost:5173>. Trang **Thử sinh bài**: nhập mô tả (ví dụ *Bài học về in, on, under cho lớp 3*), chọn khối lớp, số slide, bấm *Sinh bài giảng* rồi xem từng slide có cảnh 3D (cần Ollama đang chạy). Trang **Thư viện mô hình**: trạng thái Server, PostgreSQL, Ollama và danh sách mô hình, bấm vào để xem mô hình 3D.
 
 Sinh thử dàn ý bài giảng từ dòng lệnh (cần Ollama đang chạy; đổi mô hình bằng `--model llama3.1:8b`, đổi nhà cung cấp LLM bằng `--provider`; thêm `--save` để ghi nhật ký vào bảng `generations`):
 
@@ -103,7 +104,7 @@ npm --prefix server run rq1-tune
 npm --prefix server run rq1-eval
 ```
 
-Chạy kiểm thử tự động:
+Chạy kiểm thử tự động (thêm `run test:layout` thay cho `test` để chỉ chạy kiểm thử của bộ sắp xếp cảnh):
 
 ```bash
 npm --prefix server test
@@ -113,4 +114,4 @@ Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem t
 
 ## Trạng thái
 
-Đã xong **giai đoạn 4 – Tìm mô hình 3D** (mốc M3: mô tả → dàn ý → mô hình chạy bằng dòng lệnh); tiếp theo là **giai đoạn 5 – Bộ sắp xếp cảnh 3D** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
+Đã xong **giai đoạn 5 – Bộ sắp xếp cảnh 3D** (mốc M4: mô tả → bài giảng nhiều slide có cảnh 3D trên trình duyệt); tiếp theo là **giai đoạn 6 – Ứng dụng web** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).

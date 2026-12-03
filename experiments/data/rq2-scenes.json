@@ -1,0 +1,432 @@
+{
+  "description": "Bộ cảnh đánh giá RQ2: bộ sắp xếp cảnh dựa trên quy tắc có đặt các vật đúng quan hệ không gian của giới từ không (CV5.8).",
+  "rubric": "experiments/data/rq2-rubric.md",
+  "note": "Soạn sau khi đã viết luật đặt vật (CV5.2–CV5.7), cùng một người soạn luật và bộ cảnh; mọi vật đều có trong thư viện và mọi vật mốc của in, on, under đều có vùng đặt vật cần thiết (không có cảnh tạm đặt bên cạnh). Cần nêu khi báo cáo kết quả RQ2.",
+  "fields": {
+    "sentence": "Câu mẫu theo dạng cố định của dàn ý (CV3.3)",
+    "relation": "Quan hệ như trong dàn ý: subject, relation, object, object2 (chỉ với between); tên vật là tên tiếng Anh trong thư viện",
+    "category": "common: cặp vật quen thuộc, cỡ hợp lý; size: chênh lệch kích thước lớn, bộ sắp xếp phải phóng to hoặc thu nhỏ vật"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "sentence": "The pencil is in the school bag.",
+      "relation": { "subject": "pencil", "relation": "in", "object": "school bag" },
+      "category": "common"
+    },
+    {
+      "id": "s02",
+      "sentence": "The book is in the school bag.",
+      "relation": { "subject": "book", "relation": "in", "object": "school bag" },
+      "category": "common"
+    },
+    {
+      "id": "s03",
+      "sentence": "The apple is in the bowl.",
+      "relation": { "subject": "apple", "relation": "in", "object": "bowl" },
+      "category": "common"
+    },
+    {
+      "id": "s04",
+      "sentence": "The strawberry is in the cup.",
+      "relation": { "subject": "strawberry", "relation": "in", "object": "cup" },
+      "category": "common"
+    },
+    {
+      "id": "s05",
+      "sentence": "The fish is in the bath.",
+      "relation": { "subject": "fish", "relation": "in", "object": "bath" },
+      "category": "common"
+    },
+    {
+      "id": "s06",
+      "sentence": "The ball is in the box.",
+      "relation": { "subject": "ball", "relation": "in", "object": "box" },
+      "category": "common"
+    },
+    {
+      "id": "s07",
+      "sentence": "The book is in the bookcase.",
+      "relation": { "subject": "book", "relation": "in", "object": "bookcase" },
+      "category": "common"
+    },
+    {
+      "id": "s08",
+      "sentence": "The teddy bear is in the cup.",
+      "relation": { "subject": "teddy bear", "relation": "in", "object": "cup" },
+      "category": "size"
+    },
+    {
+      "id": "s09",
+      "sentence": "The cat is in the box.",
+      "relation": { "subject": "cat", "relation": "in", "object": "box" },
+      "category": "size"
+    },
+    {
+      "id": "s10",
+      "sentence": "The banana is in the bowl.",
+      "relation": { "subject": "banana", "relation": "in", "object": "bowl" },
+      "category": "size"
+    },
+    {
+      "id": "s11",
+      "sentence": "The apple is on the table.",
+      "relation": { "subject": "apple", "relation": "on", "object": "table" },
+      "category": "common"
+    },
+    {
+      "id": "s12",
+      "sentence": "The book is on the desk.",
+      "relation": { "subject": "book", "relation": "on", "object": "desk" },
+      "category": "common"
+    },
+    {
+      "id": "s13",
+      "sentence": "The cat is on the sofa.",
+      "relation": { "subject": "cat", "relation": "on", "object": "sofa" },
+      "category": "common"
+    },
+    {
+      "id": "s14",
+      "sentence": "The laptop is on the desk.",
+      "relation": { "subject": "laptop", "relation": "on", "object": "desk" },
+      "category": "common"
+    },
+    {
+      "id": "s15",
+      "sentence": "The cake is on the plate.",
+      "relation": { "subject": "cake", "relation": "on", "object": "plate" },
+      "category": "common"
+    },
+    {
+      "id": "s16",
+      "sentence": "The teddy bear is on the bed.",
+      "relation": { "subject": "teddy bear", "relation": "on", "object": "bed" },
+      "category": "common"
+    },
+    {
+      "id": "s17",
+      "sentence": "The cup is on the coffee table.",
+      "relation": { "subject": "cup", "relation": "on", "object": "coffee table" },
+      "category": "common"
+    },
+    {
+      "id": "s18",
+      "sentence": "The elephant is on the rug.",
+      "relation": { "subject": "elephant", "relation": "on", "object": "rug" },
+      "category": "size"
+    },
+    {
+      "id": "s19",
+      "sentence": "The watermelon is on the plate.",
+      "relation": { "subject": "watermelon", "relation": "on", "object": "plate" },
+      "category": "size"
+    },
+    {
+      "id": "s20",
+      "sentence": "The television is on the cupboard.",
+      "relation": { "subject": "television", "relation": "on", "object": "cupboard" },
+      "category": "size"
+    },
+    {
+      "id": "s21",
+      "sentence": "The cat is under the table.",
+      "relation": { "subject": "cat", "relation": "under", "object": "table" },
+      "category": "common"
+    },
+    {
+      "id": "s22",
+      "sentence": "The ball is under the chair.",
+      "relation": { "subject": "ball", "relation": "under", "object": "chair" },
+      "category": "common"
+    },
+    {
+      "id": "s23",
+      "sentence": "The dog is under the desk.",
+      "relation": { "subject": "dog", "relation": "under", "object": "desk" },
+      "category": "common"
+    },
+    {
+      "id": "s24",
+      "sentence": "The book is under the coffee table.",
+      "relation": { "subject": "book", "relation": "under", "object": "coffee table" },
+      "category": "common"
+    },
+    {
+      "id": "s25",
+      "sentence": "The school bag is under the desk.",
+      "relation": { "subject": "school bag", "relation": "under", "object": "desk" },
+      "category": "common"
+    },
+    {
+      "id": "s26",
+      "sentence": "The rabbit is under the bench.",
+      "relation": { "subject": "rabbit", "relation": "under", "object": "bench" },
+      "category": "common"
+    },
+    {
+      "id": "s27",
+      "sentence": "The box is under the table.",
+      "relation": { "subject": "box", "relation": "under", "object": "table" },
+      "category": "common"
+    },
+    {
+      "id": "s28",
+      "sentence": "The dog is under the bed.",
+      "relation": { "subject": "dog", "relation": "under", "object": "bed" },
+      "category": "size"
+    },
+    {
+      "id": "s29",
+      "sentence": "The teddy bear is under the side table.",
+      "relation": { "subject": "teddy bear", "relation": "under", "object": "side table" },
+      "category": "size"
+    },
+    {
+      "id": "s30",
+      "sentence": "The cat is under the bunk bed.",
+      "relation": { "subject": "cat", "relation": "under", "object": "bunk bed" },
+      "category": "size"
+    },
+    {
+      "id": "s31",
+      "sentence": "The dog is in front of the sofa.",
+      "relation": { "subject": "dog", "relation": "in front of", "object": "sofa" },
+      "category": "common"
+    },
+    {
+      "id": "s32",
+      "sentence": "The ball is in front of the chair.",
+      "relation": { "subject": "ball", "relation": "in front of", "object": "chair" },
+      "category": "common"
+    },
+    {
+      "id": "s33",
+      "sentence": "The cat is in front of the television.",
+      "relation": { "subject": "cat", "relation": "in front of", "object": "television" },
+      "category": "common"
+    },
+    {
+      "id": "s34",
+      "sentence": "The chair is in front of the desk.",
+      "relation": { "subject": "chair", "relation": "in front of", "object": "desk" },
+      "category": "common"
+    },
+    {
+      "id": "s35",
+      "sentence": "The giraffe is in front of the box.",
+      "relation": { "subject": "giraffe", "relation": "in front of", "object": "box" },
+      "category": "size"
+    },
+    {
+      "id": "s36",
+      "sentence": "The car is in front of the truck.",
+      "relation": { "subject": "car", "relation": "in front of", "object": "truck" },
+      "category": "common"
+    },
+    {
+      "id": "s37",
+      "sentence": "The penguin is in front of the polar bear.",
+      "relation": { "subject": "penguin", "relation": "in front of", "object": "polar bear" },
+      "category": "common"
+    },
+    {
+      "id": "s38",
+      "sentence": "The robot is in front of the bookcase.",
+      "relation": { "subject": "robot", "relation": "in front of", "object": "bookcase" },
+      "category": "common"
+    },
+    {
+      "id": "s39",
+      "sentence": "The chick is in front of the elephant.",
+      "relation": { "subject": "chick", "relation": "in front of", "object": "elephant" },
+      "category": "size"
+    },
+    {
+      "id": "s40",
+      "sentence": "The pencil is in front of the fridge.",
+      "relation": { "subject": "pencil", "relation": "in front of", "object": "fridge" },
+      "category": "size"
+    },
+    {
+      "id": "s41",
+      "sentence": "The cat is behind the fridge.",
+      "relation": { "subject": "cat", "relation": "behind", "object": "fridge" },
+      "category": "common"
+    },
+    {
+      "id": "s42",
+      "sentence": "The ball is behind the sofa.",
+      "relation": { "subject": "ball", "relation": "behind", "object": "sofa" },
+      "category": "common"
+    },
+    {
+      "id": "s43",
+      "sentence": "The dog is behind the armchair.",
+      "relation": { "subject": "dog", "relation": "behind", "object": "armchair" },
+      "category": "common"
+    },
+    {
+      "id": "s44",
+      "sentence": "The bin is behind the desk.",
+      "relation": { "subject": "bin", "relation": "behind", "object": "desk" },
+      "category": "common"
+    },
+    {
+      "id": "s45",
+      "sentence": "The pencil is behind the sofa.",
+      "relation": { "subject": "pencil", "relation": "behind", "object": "sofa" },
+      "category": "size"
+    },
+    {
+      "id": "s46",
+      "sentence": "The rabbit is behind the plant.",
+      "relation": { "subject": "rabbit", "relation": "behind", "object": "plant" },
+      "category": "common"
+    },
+    {
+      "id": "s47",
+      "sentence": "The doll is behind the bed.",
+      "relation": { "subject": "doll", "relation": "behind", "object": "bed" },
+      "category": "common"
+    },
+    {
+      "id": "s48",
+      "sentence": "The teddy bear is behind the box.",
+      "relation": { "subject": "teddy bear", "relation": "behind", "object": "box" },
+      "category": "common"
+    },
+    {
+      "id": "s49",
+      "sentence": "The chick is behind the giraffe.",
+      "relation": { "subject": "chick", "relation": "behind", "object": "giraffe" },
+      "category": "size"
+    },
+    {
+      "id": "s50",
+      "sentence": "The elephant is behind the table.",
+      "relation": { "subject": "elephant", "relation": "behind", "object": "table" },
+      "category": "size"
+    },
+    {
+      "id": "s51",
+      "sentence": "The cat is next to the dog.",
+      "relation": { "subject": "cat", "relation": "next to", "object": "dog" },
+      "category": "common"
+    },
+    {
+      "id": "s52",
+      "sentence": "The chair is next to the table.",
+      "relation": { "subject": "chair", "relation": "next to", "object": "table" },
+      "category": "common"
+    },
+    {
+      "id": "s53",
+      "sentence": "The floor lamp is next to the sofa.",
+      "relation": { "subject": "floor lamp", "relation": "next to", "object": "sofa" },
+      "category": "common"
+    },
+    {
+      "id": "s54",
+      "sentence": "The apple is next to the banana.",
+      "relation": { "subject": "apple", "relation": "next to", "object": "banana" },
+      "category": "common"
+    },
+    {
+      "id": "s55",
+      "sentence": "The lion is next to the tiger.",
+      "relation": { "subject": "lion", "relation": "next to", "object": "tiger" },
+      "category": "common"
+    },
+    {
+      "id": "s56",
+      "sentence": "The cookie is next to the fridge.",
+      "relation": { "subject": "cookie", "relation": "next to", "object": "fridge" },
+      "category": "size"
+    },
+    {
+      "id": "s57",
+      "sentence": "The pig is next to the cow.",
+      "relation": { "subject": "pig", "relation": "next to", "object": "cow" },
+      "category": "common"
+    },
+    {
+      "id": "s58",
+      "sentence": "The ship is next to the plane.",
+      "relation": { "subject": "ship", "relation": "next to", "object": "plane" },
+      "category": "common"
+    },
+    {
+      "id": "s59",
+      "sentence": "The pencil is next to the giraffe.",
+      "relation": { "subject": "pencil", "relation": "next to", "object": "giraffe" },
+      "category": "size"
+    },
+    {
+      "id": "s60",
+      "sentence": "The elephant is next to the ball.",
+      "relation": { "subject": "elephant", "relation": "next to", "object": "ball" },
+      "category": "size"
+    },
+    {
+      "id": "s61",
+      "sentence": "The ball is between the chair and the box.",
+      "relation": { "subject": "ball", "relation": "between", "object": "chair", "object2": "box" },
+      "category": "common"
+    },
+    {
+      "id": "s62",
+      "sentence": "The cat is between the dog and the rabbit.",
+      "relation": { "subject": "cat", "relation": "between", "object": "dog", "object2": "rabbit" },
+      "category": "common"
+    },
+    {
+      "id": "s63",
+      "sentence": "The apple is between the banana and the orange.",
+      "relation": { "subject": "apple", "relation": "between", "object": "banana", "object2": "orange" },
+      "category": "common"
+    },
+    {
+      "id": "s64",
+      "sentence": "The bin is between the desk and the bookcase.",
+      "relation": { "subject": "bin", "relation": "between", "object": "desk", "object2": "bookcase" },
+      "category": "common"
+    },
+    {
+      "id": "s65",
+      "sentence": "The car is between the truck and the plane.",
+      "relation": { "subject": "car", "relation": "between", "object": "truck", "object2": "plane" },
+      "category": "common"
+    },
+    {
+      "id": "s66",
+      "sentence": "The elephant is between the lion and the ball.",
+      "relation": { "subject": "elephant", "relation": "between", "object": "lion", "object2": "ball" },
+      "category": "size"
+    },
+    {
+      "id": "s67",
+      "sentence": "The penguin is between the polar bear and the fish.",
+      "relation": { "subject": "penguin", "relation": "between", "object": "polar bear", "object2": "fish" },
+      "category": "common"
+    },
+    {
+      "id": "s68",
+      "sentence": "The teddy bear is between the doll and the robot.",
+      "relation": { "subject": "teddy bear", "relation": "between", "object": "doll", "object2": "robot" },
+      "category": "common"
+    },
+    {
+      "id": "s69",
+      "sentence": "The chick is between the cow and the pig.",
+      "relation": { "subject": "chick", "relation": "between", "object": "cow", "object2": "pig" },
+      "category": "size"
+    },
+    {
+      "id": "s70",
+      "sentence": "The pencil is between the book and the laptop.",
+      "relation": { "subject": "pencil", "relation": "between", "object": "book", "object2": "laptop" },
+      "category": "size"
+    }
+  ]
+}

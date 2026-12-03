@@ -53,6 +53,8 @@ Mật khẩu dưới 8 ký tự khi đăng ký hoặc đổi mật khẩu bị t
 
 Các bước của công việc sinh: `outline` (sinh dàn ý) → `retrieval` (tìm mô hình) → `layout` (dựng cảnh) → `done`; lỗi thì `failed`. Trạng thái công việc chỉ giữ trong bộ nhớ server; kết quả lưu vào bảng `lessons`, `slides`, còn nhật ký lưu vào `generations`.
 
+> **Bản hiện tại (mốc M4, CV5.10):** hai API này đã chạy nhưng **chưa cần đăng nhập** và **chưa lưu bài** vào `lessons`, `slides`; khi xong, công việc trả luôn bài giảng trong `result.lesson` (tiêu đề, các slide gồm câu mẫu, nghĩa, từ vựng, `scene`) thay cho `lessonId`. Nhật ký vẫn ghi vào `generations`. Giai đoạn 6 thêm đăng nhập, lưu bài và trả `lessonId` như mô tả dưới đây.
+
 ### 2.3 Bài giảng và slide
 
 | Phương thức | Đường dẫn | Quyền | Mô tả | Chức năng |

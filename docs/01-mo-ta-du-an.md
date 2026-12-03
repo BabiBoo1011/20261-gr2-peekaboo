@@ -416,16 +416,16 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 
 | Mã | Công việc | Đầu ra |
 | --- | --- | --- |
-| CV5.1 | Quy ước hệ toạ độ, đơn vị, hướng nhìn của cảnh | Ghi chú thiết kế |
-| CV5.2 | Viết quy tắc đặt vị trí cho 6 giới từ hai vật: *in, on, under, behind, in front of, next to* (dùng hộp bao và thuộc tính ở CV1.4) | Mô-đun sắp xếp cảnh |
-| CV5.3 | Viết quy tắc cho *between* (ba vật) | Mô-đun sắp xếp cảnh |
-| CV5.4 | Xử lý trường hợp không đặt được (ví dụ vật to hơn gầm bàn, vật không chứa đồ được với *in*): thu nhỏ vật hoặc báo cảnh không hợp lệ | Quy tắc xử lý ngoại lệ |
-| CV5.5 | Kiểm tra chồng lấn giữa các vật (BR10) | Hàm kiểm tra |
-| CV5.6 | **Hàm kiểm tra quan hệ không gian**: cho vị trí hai vật, xác định có thoả giới từ không. Dùng cho RQ2 (chấm tự động) và cho F37 (kéo thả) | Hàm kiểm tra |
-| CV5.7 | Tự chọn góc camera thấy rõ quan hệ và toàn bộ vật (BR11) | Mô-đun camera |
-| CV5.8 | Soạn bộ dữ liệu RQ2: khoảng 70 câu mô tả cảnh (7 giới từ × khoảng 10 cặp vật) | `data/rq2-scenes.json` |
-| CV5.9 | Viết kiểm thử tự động cho từng giới từ | Bộ kiểm thử |
-| CV5.10 | Ghép nối toàn bộ luồng: mô tả → dàn ý → mô hình → cảnh 3D hiển thị trên trình duyệt | Luồng sinh hoàn chỉnh |
+| CV5.1 | ✅Quy ước hệ toạ độ, đơn vị, hướng nhìn của cảnh | [docs/10](10-thiet-ke-sap-xep-canh.md), `shared/layout/frame.js` |
+| CV5.2 | ✅Viết quy tắc đặt vị trí cho 6 giới từ hai vật: *in, on, under, behind, in front of, next to* (dùng hộp bao và thuộc tính ở CV1.4) | `shared/layout/place.js` |
+| CV5.3 | ✅Viết quy tắc cho *between* (ba vật) | `shared/layout/place.js` (`placeBetween`) |
+| CV5.4 | ✅Xử lý trường hợp không đặt được (ví dụ vật to hơn gầm bàn, vật không chứa đồ được với *in*): thu nhỏ vật hoặc báo cảnh không hợp lệ | `shared/layout/place.js`, [docs/10](10-thiet-ke-sap-xep-canh.md) mục 6 |
+| CV5.5 | ✅Kiểm tra chồng lấn giữa các vật (BR10) | `shared/layout/overlap.js` |
+| CV5.6 | ✅**Hàm kiểm tra quan hệ không gian**: cho vị trí hai vật, xác định có thoả giới từ không. Dùng cho RQ2 (chấm tự động) và cho F37 (kéo thả) | `shared/layout/relations.js` |
+| CV5.7 | ✅Tự chọn góc camera thấy rõ quan hệ và toàn bộ vật (BR11) | `shared/layout/camera.js` |
+| CV5.8 | ✅Soạn bộ dữ liệu RQ2: khoảng 70 câu mô tả cảnh (7 giới từ × khoảng 10 cặp vật) | `experiments/data/rq2-scenes.json`, `experiments/data/rq2-rubric.md` |
+| CV5.9 | ✅Viết kiểm thử tự động cho từng giới từ | `server/tests/layoutPrepositions.test.js`; `npm run test:layout` |
+| CV5.10 | ✅Ghép nối toàn bộ luồng: mô tả → dàn ý → mô hình → cảnh 3D hiển thị trên trình duyệt | `server/src/services/lessonGenerator.js`, `POST /api/lessons/generate`, trang "Thử sinh bài" (`client/src/pages/GeneratePage.jsx`) |
 
 **Mốc M4 (mốc quan trọng nhất):** nhập *"Bài học về in, on, under cho lớp 3"* → trong khoảng 60 giây hiển thị được bài giảng nhiều slide có cảnh 3D đúng quan hệ không gian; đúng với ít nhất 6/7 giới từ. **Nên báo cáo thầy tại mốc này.**
 

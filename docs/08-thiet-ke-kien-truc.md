@@ -48,7 +48,7 @@ flowchart LR
 | Công việc sinh chạy nền | `server/src/services` | Điều phối 3 bước sinh, lưu trạng thái để client hỏi (F14) | 6 |
 | Sinh dàn ý | `server/src/services/llm` | Gọi LLM qua lớp nhà cung cấp (`provider.js`; hiện có Ollama) kèm `outline.schema.json`, kiểm tra, thử lại tối đa 3 lần | 3 |
 | Tìm mô hình | `server/src/services/retrieval` | Kết hợp từ khoá và vector ngữ nghĩa, so với ngưỡng (BR09) | 4 |
-| Sắp xếp cảnh | `server/src/services/layout` | Quy tắc cho 7 giới từ, chống chồng lấn, chọn camera | 5 |
+| Sắp xếp cảnh | `shared/layout` (lõi, hàm thuần), `server/src/services/layout` | Quy tắc cho 7 giới từ, chống chồng lấn, chọn camera; lõi đặt ở `shared/` để client dùng lại khi đổi giới từ, kéo vật ([docs/10](10-thiet-ke-sap-xep-canh.md)) | 5 |
 | Truy cập CSDL | `server/src/db` | Mọi câu SQL có tham số (NFR03) | 2 (kết nối), 6 |
 | Dùng chung | `shared/` | JSON Schema, danh sách giới từ và chủ đề | 2 |
 

@@ -190,3 +190,80 @@ Script [`rq1-eval.js`](../../experiments/run/rq1-eval.js) (`npm --prefix server 
 - Lỗi của mình khi viết script: tệp kết quả ban đầu trùng tên `rq1-tune.json` và ghi đè kết quả CV4.5; đã đổi thành `rq1-eval-<phần>.json` và chạy lại cả hai.
 
 **Mốc M3 đạt (2/12):** `npm --prefix server run outline -- "Bài học về in, on, under cho lớp 3" --grade 3 --slides 3` sinh dàn ý (22 giây, 1 lần thử) rồi gắn mỗi vật với một mô hình ([`objectResolver.js`](../../server/src/services/retrieval/objectResolver.js)): trùng tên thì lấy luôn, không trùng mới dùng tìm kết hợp, dưới ngưỡng thì để thẻ chữ (BR09). **Giai đoạn 4 xong.**
+
+## 18. Quyết định cho giai đoạn 5 (2/12)
+
+Người dùng chốt:
+
+1. **Tỉ lệ vật:** giữ kích thước thật; vật được đặt quá nhỏ so với vật mốc thì phóng to tới mức tối thiểu (khoảng 25% chiều lớn nhất của vật mốc) để học sinh nhìn rõ, miễn vẫn vừa chỗ đặt.
+2. **Vật bị che với *behind*:** đặt lệch sang bên để ló ra một phần sau vật mốc, camera nhìn chéo từ trên xuống.
+3. **Không vừa chỗ đặt (CV5.4):** thu nhỏ vật được đặt cho vừa và ghi cảnh báo; phải thu nhỏ hơn 4 lần thì vẫn dựng cảnh nhưng báo "cảnh không hợp lý", gợi ý giáo viên đổi vật.
+
+Mặc định Claude đề xuất (chưa hỏi, đổi được):
+
+- **Hệ quy chiếu theo người xem** (docs/06, mục 4.3): camera đặt phía +Z nhìn về −Z; *in front of* = phía +Z của vật mốc, *behind* = phía −Z, *next to* = trái hoặc phải (trục X), *between* = ba vật xếp theo trục X. Quy ước toạ độ đã có ở [docs/04](../04-thiet-ke-json.md), mục 3, nên CV5.1 chỉ cần bổ sung phần này.
+- **Mô-đun sắp xếp cảnh đặt ở `shared/`** để server dùng khi sinh bài và chấm RQ2, client dùng lại khi đổi giới từ (F35) hoặc kéo vật (F37) mà không phải gọi server.
+- **Hiển thị cho mốc M4:** thêm một trang thử trên client (nhập mô tả → xem các slide 3D), làm trước giao diện đầy đủ của giai đoạn 6.
+- **Bộ dữ liệu RQ2:** `experiments/data/rq2-scenes.json`, đặt cùng chỗ với bộ RQ1, RQ3 (đã sửa đường dẫn ở docs/01).
+
+## 19. Quy ước hệ quy chiếu của cảnh (CV5.1, 2/12)
+
+- Tài liệu mới [docs/10](../10-thiet-ke-sap-xep-canh.md): hệ toạ độ, hộp bao trong cảnh, vùng đặt vật, hướng nhìn và vị trí của 7 giới từ, các hằng số khoảng hở, tỉ lệ, camera. Các mục luật đặt vật sẽ bổ sung ở CV5.2–CV5.7.
+- Code [`shared/layout/frame.js`](../../shared/layout/frame.js): hướng giới từ, hằng số, hàm hộp bao `worldBox` (có xoay), vùng đặt vật `placementBox`, khoảng hở `gapBetween`.
+- Kiểm tra lại thư viện: cả 91 mô hình có gốc đúng ở tâm đáy (lệch 0 mm), và mọi vùng đặt vật nằm trong hộp bao của mô hình.
+- Lõi sắp xếp cảnh đặt ở `shared/layout/`; `server/src/services/layout/` (như thiết kế ở docs/08) sẽ chỉ bọc lõi để nạp thư viện và phục vụ `POST /api/layout`.
+
+## 20. Luật đặt vật cho 6 giới từ (CV5.2, 2/12)
+
+[`place.js`](../../shared/layout/place.js), bảng luật ở [docs/10](../10-thiet-ke-sap-xep-canh.md), mục 4. Vật mốc ở gốc toạ độ; vật được đặt được tính tỉ lệ (phóng to vật nhỏ, thu nhỏ khi không vừa, cảnh báo) rồi đặt theo giới từ.
+
+- Thêm hằng số `MAX_GROW = 3` (Claude tự thêm): phóng to vật nhỏ tối đa 3 lần, để bút chì cạnh hươu cao cổ không thành cây bút dài 1 m.
+- *in* phân biệt **ngăn có trần** (giá sách: vật phải vừa cả chiều cao) và **lòng hở** (hộp, bát, cặp: ít nhất nửa vật nằm trong lòng).
+- Chạy trên mọi cặp vật của thư viện:
+
+| Giới từ | Số cảnh | Phóng to | Thu nhỏ | Báo không hợp lý |
+| --- | --- | --- | --- | --- |
+| *in* | 630 | 126 | 424 | 178 |
+| *on* | 1980 | 672 | 822 | 180 |
+| *under* | 900 | 265 | 580 | 224 |
+| *in front of*, *behind*, *next to* | 8190 mỗi giới từ | 1511 | 0 | 0 |
+
+  Các cặp không hợp lý phần lớn là cặp vô lý (con voi trong cái cốc); dàn ý thật do LLM sinh ít gặp. Chưa xem cảnh bằng hình: làm ở CV5.10.
+
+## 21. Luật cho *between* (CV5.3, 2/12)
+
+`placeBetween` trong [`place.js`](../../shared/layout/place.js), bảng luật ở [docs/10](../10-thiet-ke-sap-xep-canh.md), mục 5: ba vật một hàng ngang theo trục X, vật được đặt ở giữa (gốc toạ độ), hai vật mốc hai bên, mỗi bên cách một khoảng hở. Vật được đặt chỉ được phóng to theo vật mốc lớn hơn, không bị thu nhỏ. Thêm `placeRelation` gọi đúng luật cho cả 7 giới từ từ một quan hệ trong dàn ý. Kiểm thử trên khoảng 1100 bộ ba vật của thư viện: luôn trái – giữa – phải, không chạm nhau, cùng đứng trên sàn.
+
+## 22. Xử lý khi không đặt được (CV5.4, 2/12)
+
+Bảng ở [docs/10](../10-thiet-ke-sap-xep-canh.md), mục 6. Bộ sắp xếp cảnh không còn báo lỗi: mỗi cảnh có trạng thái `ok` / `shrunk` / `unreasonable` / `fallback` và cảnh báo tiếng Việt cho giáo viên.
+
+- *on* vật chưa đo mặt đỡ (69/91 mô hình): đặt lên nóc hộp bao (*cat on the box*).
+- *in*, *under* vật không có lòng chứa, gầm: tạm đặt bên cạnh, khuyên giáo viên đổi vật hoặc giới từ (Claude chọn cách này để slide luôn có hình; trước đây báo lỗi).
+- Chạy mọi cặp vật × *in, on, under*: không có lỗi; `fallback` chỉ xảy ra đúng khi vật mốc thiếu vùng đặt vật.
+
+## 23. Kiểm tra chồng lấn (CV5.5, 2/12)
+
+[`overlap.js`](../../shared/layout/overlap.js), mô tả ở [docs/10](../10-thiet-ke-sap-xep-canh.md), mục 7. So hộp bao, nhưng bỏ qua phần giao nằm trong **khoảng trống** của vật (lòng chứa, gầm, phía trên mặt đỡ), vì hộp bao của bàn, hộp bao cả chỗ trống. Hơn 49 nghìn cảnh do bộ sắp xếp tạo ra không có chồng lấn; các cảnh cố ý sai đều bị phát hiện.
+
+## 24. Kiểm tra quan hệ không gian (CV5.6, 2/12)
+
+[`relations.js`](../../shared/layout/relations.js), định nghĩa 7 giới từ bằng hộp bao ở [docs/10](../10-thiet-ke-sap-xep-canh.md), mục 8; viết độc lập với luật đặt vật để chấm RQ2.
+
+- Kiểm tra chéo trên mọi cặp vật × 6 giới từ: mỗi cảnh thoả **đúng** giới từ đã dùng và không thoả giới từ khác; cảnh tạm đặt bên cạnh bị chấm sai với giới từ gốc; 1144 bộ ba *between* đều đúng.
+- Kiểm tra chéo tìm ra 2 lỗi, đã sửa: luật đặt vật làm tròn tỉ lệ lên (18 vật vượt lòng chứa một chút); hàm kiểm tra chấm nhầm *under* với vật dẹt trên vật dẹt (51 cảnh).
+- Lưu ý cho RQ2: kiểm tra chéo này chỉ chứng minh hai phần **khớp nhau** trên định nghĩa bằng hộp bao; RQ2 vẫn cần người đánh giá xem cảnh có **trông** đúng giới từ không.
+
+## 25. Tự chọn góc camera (CV5.7, 2/12)
+
+[`camera.js`](../../shared/layout/camera.js), mô tả ở [docs/10](../10-thiet-ke-sap-xep-canh.md), mục 9. Camera đủ xa để hình cầu bao cảnh nằm trọn khung (BR11: đạt ở mọi cảnh thử); góc mặc định theo giới từ (*under* thấp 15°, *in* cao 45°, còn lại 30°); nếu vật được đặt bị che thì thử 12 góc khác, lấy góc làm vật lộ nhiều nhất.
+
+- Lần đo đầu: cả 180 cảnh *under* bị tính che hoàn toàn, vì vùng gầm đo ở phần giữa nên phần chân bàn bị coi là đặc. Sửa: khi tính bị che, coi chân bàn, chân ghế là mảnh; phía trước ngăn giá sách và phía trước mặt ghế là mở.
+- Kết quả: *on, in front of, next to* lộ hoàn toàn 100%; *in* không có cảnh nào lộ < 50%; *under* chỉ còn vật dưới gầm giường (gầm 9–14 cm, đã bị báo không hợp lý) bị che.
+
+## 26. Bộ dữ liệu RQ2 (CV5.8, 2/12)
+
+- [`rq2-scenes.json`](../../experiments/data/rq2-scenes.json): 70 cảnh = 7 giới từ × (7 cảnh `common` + 3 cảnh `size`). Mọi vật có trong thư viện; vật mốc của *in, on, under* đều có vùng đặt vật, nên không có cảnh tạm đặt bên cạnh.
+- [`rq2-rubric.md`](../../experiments/data/rq2-rubric.md): 5 chỉ số tự động (chính: B1 đúng quan hệ theo `checkRelation`) và chấm tay trên ảnh chụp từ camera mặc định (0–2 điểm, ít nhất 2 người chấm); điều kiện mốc M4: giới từ đạt khi ≥ 8/10 cảnh có điểm trung bình ≥ 1,5.
+- Kiểm thử bộ dữ liệu bắt được lỗi soạn của Claude: 5 giới từ chỉ có 2 cảnh `size`; đã thay mỗi giới từ một cảnh (ví dụ *The elephant is on the rug.*, *The cookie is next to the fridge.*).
+- Chạy thử chỉ số tự động (sơ bộ, chạy chính thức ở CV8.2): B1 đúng 70/70; 7 cảnh phải thu nhỏ vật, 2 cảnh *unreasonable*; vật được đặt lộ ≥ 50% ở 68/70 cảnh (2 cảnh *under* gầm giường). B1 = 100% là điều đã biết từ kiểm tra chéo ở CV5.6, nên RQ2 dựa chủ yếu vào chấm tay.

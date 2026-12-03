@@ -11,7 +11,8 @@
     "search": "node src/cli/searchModels.js",
     "embed-models": "node src/cli/embedModels.js",
     "rq1-tune": "node ../experiments/run/rq1-tune.js",
-    "rq1-eval": "node ../experiments/run/rq1-eval.js"
+    "rq1-eval": "node ../experiments/run/rq1-eval.js",
+    "test:layout": "node --test tests/layoutBetween.test.js tests/layoutCamera.test.js tests/layoutFallback.test.js tests/layoutFrame.test.js tests/layoutOverlap.test.js tests/layoutPlace.test.js tests/layoutPrepositions.test.js tests/layoutRelations.test.js tests/rq2Scenes.test.js"
   },
   "description": "Backend Peekaboo: Express + PostgreSQL + Ollama",
   "dependencies": {

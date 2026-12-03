@@ -22,6 +22,7 @@ Tài liệu này quy định cấu trúc thư mục, cách đặt tên và cách
 │   ├── 07-danh-sach-vat.md                 Danh sách vật trong thư viện
 │   ├── 08-thiet-ke-kien-truc.md            Sơ đồ kiến trúc, luồng xử lý
 │   ├── 09-phac-thao-giao-dien.md           Phác thảo giao diện
+│   ├── 10-thiet-ke-sap-xep-canh.md         Quy ước và luật của bộ sắp xếp cảnh 3D
 │   ├── images/                             Sơ đồ, ảnh chụp màn hình
 │   │   ├── drawio/                         Tệp gốc draw.io (sửa được)
 │   │   └── png/                            Ảnh xuất từ tệp gốc
@@ -52,6 +53,7 @@ Tài liệu này quy định cấu trúc thư mục, cách đặt tên và cách
 │
 ├── shared/                    Dùng chung cho client và server
 │   ├── schemas/                   JSON Schema của dàn ý và cảnh 3D
+│   ├── layout/                    Lõi bộ sắp xếp cảnh (hàm thuần, client và server cùng dùng)
 │   ├── constants.js               Giới từ, chủ đề, mã trạng thái
 │   └── vietnamese.js              Ghép nghĩa tiếng Việt cho câu mẫu và từ vựng
 │
