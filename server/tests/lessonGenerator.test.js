@@ -40,6 +40,11 @@ test('công việc chạy nền: running → done kèm kết quả; lỗi thì f
   await new Promise((r) => setTimeout(r, 10));
   assert.deepEqual([getJob(bad).status, getJob(bad).error], ['failed', 'hỏng']);
   assert.equal(getJob('khong-co'), null);
+  // Chỉ người tạo xem được công việc (CV6.1)
+  const mine = startJob(async () => 1, { ownerId: 7 });
+  assert.equal(getJob(mine, 7).status, 'running');
+  assert.equal(getJob(mine, 8), null);
+  assert.equal(getJob(mine), null);
 });
 
 test('kiểm tra dữ liệu gửi lên: thiếu mô tả, khối lớp, số slide sai thì báo lỗi; mặc định 3 slide', () => {

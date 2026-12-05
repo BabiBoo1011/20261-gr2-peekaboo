@@ -17,6 +17,9 @@ npm-debug.log*
 # Mô hình 3D gốc tải về (nặng); chỉ đưa bản đã chuẩn hoá lên Git
 assets/models/raw/
 
+# Mô hình, ảnh xem trước do quản trị viên tải lên qua ứng dụng (dữ liệu chạy, không phải mã nguồn)
+assets/uploads/
+
 # Tệp tạm của hệ điều hành và trình soạn thảo
 .DS_Store
 Thumbs.db

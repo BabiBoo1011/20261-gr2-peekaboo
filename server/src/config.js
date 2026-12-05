@@ -6,6 +6,8 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 
 export const PORT = Number(process.env.PORT ?? 3001);
 export const DATABASE_URL = process.env.DATABASE_URL;
+// Khoá ký JWT (CV6.1): chuỗi dài, ngẫu nhiên, chỉ nằm trong server/.env
+export const JWT_SECRET = process.env.JWT_SECRET;
 // Nhà cung cấp LLM (CV3.6); hiện chỉ có "ollama"
 export const LLM_PROVIDER = process.env.LLM_PROVIDER ?? 'ollama';
 export const OLLAMA_URL = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
@@ -18,3 +20,5 @@ export const OLLAMA_TIMEOUT_MS = Number(process.env.OLLAMA_TIMEOUT_MS ?? 120000)
 
 // Thư viện mô hình 3D dùng chung với scripts/ (giai đoạn 1)
 export const MODELS_DIR = path.join(ROOT, 'assets/models');
+// Mô hình và ảnh xem trước do quản trị viên tải lên (F40, CV6.9); không đưa lên Git
+export const UPLOADS_DIR = process.env.UPLOADS_DIR ? path.resolve(process.env.UPLOADS_DIR) : path.join(ROOT, 'assets/uploads');

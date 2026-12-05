@@ -433,16 +433,16 @@ Dùng được cả khi giáo viên trình chiếu (F30) và khi học sinh xem 
 
 | Mã | Công việc | Chức năng | Ưu tiên |
 | --- | --- | --- | --- |
-| CV6.1 | Đăng ký, đăng nhập, đăng xuất; phân quyền ở backend; tài khoản quản trị tạo sẵn | F01, F02 | Must |
-| CV6.2 | Danh sách bài giảng: xem, tìm, mở, xoá | F20 | Must |
-| CV6.3 | Màn hình tạo bài giảng; hiển thị tiến trình sinh | F10, F14 | Must / Should |
-| CV6.4 | Màn hình soạn slide: sửa nội dung chữ, đổi mô hình | F21, F22, F23 | Must |
-| CV6.5 | Chỉnh vị trí mô hình bằng chuột; thêm, xoá, sắp xếp slide | F24, F25 | Should |
-| CV6.6 | Chế độ trình chiếu toàn màn hình | F30 | Must |
-| CV6.7 | Tương tác khi trình chiếu: xoay, bấm vật, phát âm, đổi giới từ, đố vui | F27, F33–F36 | Must / Should |
-| CV6.8 | Chia sẻ bằng đường liên kết; trang xem cho khách | F31, F32 | Should |
-| CV6.9 | Quản trị thư viện: nhập mô hình, sửa thông tin, ẩn mô hình | F40, F41, F42 | Must / Should |
-| CV6.10 | Kiểm thử thủ công toàn bộ luồng theo vai trò; sửa lỗi | | Must |
+| CV6.1 | ✅Đăng ký, đăng nhập, đăng xuất; phân quyền ở backend; tài khoản quản trị tạo sẵn | F01, F02 | Must |
+| CV6.2 | ✅Danh sách bài giảng: xem, tìm, mở, xoá | F20 | Must |
+| CV6.3 | ✅Màn hình tạo bài giảng; hiển thị tiến trình sinh | F10, F14 | Must / Should |
+| CV6.4 | ✅Màn hình soạn slide: sửa nội dung chữ, đổi mô hình | F21, F22, F23 | Must |
+| CV6.5 | ✅Chỉnh vị trí mô hình bằng chuột; thêm, xoá, sắp xếp slide | F24, F25 | Should |
+| CV6.6 | ✅Chế độ trình chiếu toàn màn hình | F30 | Must |
+| CV6.7 | ✅Tương tác khi trình chiếu: xoay, bấm vật, phát âm, đổi giới từ, đố vui | F27, F33–F36 | Must / Should |
+| CV6.8 | ✅Chia sẻ bằng đường liên kết; trang xem cho khách | F31, F32 | Should |
+| CV6.9 | ✅Quản trị thư viện: nhập mô hình, sửa thông tin, ẩn mô hình | F40, F41, F42 | Must / Should |
+| CV6.10 | ✅Kiểm thử thủ công toàn bộ luồng theo vai trò; sửa lỗi | | Must |
 
 #### Giai đoạn 7 – Triển khai (2 ngày)
 

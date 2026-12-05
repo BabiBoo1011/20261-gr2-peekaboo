@@ -7,11 +7,11 @@ const KEEP_MS = 60 * 60 * 1000;
 
 /**
  * Tạo công việc chạy hàm run(setStep) ở nền. run trả về kết quả; ném lỗi thì công việc thất bại.
- * Trả về jobId.
+ * ownerId: id người tạo; chỉ người này xem được công việc (CV6.1). Trả về jobId.
  */
-export function startJob(run) {
+export function startJob(run, { ownerId } = {}) {
   const id = crypto.randomBytes(6).toString('hex');
-  const job = { id, status: 'running', step: 'outline', startedAt: Date.now() };
+  const job = { id, ownerId, status: 'running', step: 'outline', startedAt: Date.now() };
   JOBS.set(id, job);
   Promise.resolve()
     .then(() => run((step) => { job.step = step; }))
@@ -24,10 +24,10 @@ export function startJob(run) {
   return id;
 }
 
-// Trạng thái công việc theo dạng trả cho client; null nếu không có
-export function getJob(id) {
+// Trạng thái công việc theo dạng trả cho client; null nếu không có hoặc không phải của ownerId
+export function getJob(id, ownerId) {
   const job = JOBS.get(id);
-  if (!job) return null;
+  if (!job || job.ownerId !== ownerId) return null;
   const { status, step, error, result, durationMs, startedAt } = job;
   return { status, step, ...(error && { error }), ...(result && { result }), elapsedMs: durationMs ?? Date.now() - startedAt };
 }

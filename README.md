@@ -50,7 +50,11 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    createdb -U postgres peekaboo
    ```
 
-2. Chép `server/.env.example` thành `server/.env`, thay `MAT_KHAU` bằng mật khẩu PostgreSQL của máy.
+2. Chép `server/.env.example` thành `server/.env`, thay `MAT_KHAU` bằng mật khẩu PostgreSQL của máy và `JWT_SECRET` bằng một chuỗi ngẫu nhiên (thiếu thì server không chạy). Tạo chuỗi bằng lệnh:
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+   ```
 
 3. Cài thư viện cho server và client:
 
@@ -71,6 +75,12 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    npm --prefix server run embed-models
    ```
 
+   Tạo tài khoản quản trị viên (tự nhập email và mật khẩu ở terminal; thêm `-- --reset` để đặt lại mật khẩu cho email đã có):
+
+   ```bash
+   npm --prefix server run create-admin
+   ```
+
 4. Chạy server (cổng 3001) và client (cổng 5173), mỗi lệnh ở một cửa sổ terminal:
 
    ```bash
@@ -78,7 +88,9 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    npm --prefix client run dev
    ```
 
-5. Mở <http://localhost:5173>. Trang **Thử sinh bài**: nhập mô tả (ví dụ *Bài học về in, on, under cho lớp 3*), chọn khối lớp, số slide, bấm *Sinh bài giảng* rồi xem từng slide có cảnh 3D (cần Ollama đang chạy). Trang **Thư viện mô hình**: trạng thái Server, PostgreSQL, Ollama và danh sách mô hình, bấm vào để xem mô hình 3D.
+5. Mở <http://localhost:5173>:
+   - **Giáo viên:** đăng ký tài khoản, bấm *Tạo bài giảng*, nhập mô tả (ví dụ *Bài học về in, on, under cho lớp 3*), chờ sinh xong (cần Ollama đang chạy) rồi soạn slide: sửa chữ, đổi mô hình, đổi giới từ, kéo vật, thêm, xoá, đổi thứ tự slide (tự lưu). Bấm *Trình chiếu* để chiếu toàn màn hình (phím ← →, Esc để thoát), bấm vào vật, đổi giới từ, đố vui. *Chia sẻ* tạo đường liên kết `/s/…` cho học sinh xem không cần đăng nhập.
+   - **Quản trị viên** (tạo bằng `create-admin`): trang *Thư viện* có thêm tải mô hình `.glb` lên, sửa thông tin, ẩn mô hình. Mô hình tải lên lưu ở `assets/uploads/` (không đưa lên Git).
 
 Sinh thử dàn ý bài giảng từ dòng lệnh (cần Ollama đang chạy; đổi mô hình bằng `--model llama3.1:8b`, đổi nhà cung cấp LLM bằng `--provider`; thêm `--save` để ghi nhật ký vào bảng `generations`):
 
@@ -104,7 +116,7 @@ npm --prefix server run rq1-tune
 npm --prefix server run rq1-eval
 ```
 
-Chạy kiểm thử tự động (thêm `run test:layout` thay cho `test` để chỉ chạy kiểm thử của bộ sắp xếp cảnh):
+Chạy kiểm thử tự động (thêm `run test:layout` thay cho `test` để chỉ chạy kiểm thử của bộ sắp xếp cảnh). Kiểm thử API (`authApi`, `lessonsApi`) chỉ chạy khi đặt biến `TEST_DATABASE_URL` trỏ tới một CSDL **tạm** đã chạy `schema.sql` (kiểm thử xoá sạch các bảng), cần chạy lần lượt bằng `node --test --test-concurrency=1 tests/authApi.test.js tests/lessonsApi.test.js`; không đặt thì bỏ qua:
 
 ```bash
 npm --prefix server test
@@ -114,4 +126,4 @@ Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem t
 
 ## Trạng thái
 
-Đã xong **giai đoạn 5 – Bộ sắp xếp cảnh 3D** (mốc M4: mô tả → bài giảng nhiều slide có cảnh 3D trên trình duyệt); tiếp theo là **giai đoạn 6 – Ứng dụng web** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
+Đã xong **giai đoạn 6 – Ứng dụng web** (mốc M5 phần chức năng: tài khoản, danh sách và soạn bài giảng, trình chiếu có tương tác, chia sẻ bằng đường liên kết, quản trị thư viện). Chưa làm các chức năng *Could*: đổi mật khẩu (F03), sinh lại một slide (F26), kéo thả vật vào đúng vị trí (F37), quản lý tài khoản (F43). Tiếp theo là **giai đoạn 7 – Triển khai** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).

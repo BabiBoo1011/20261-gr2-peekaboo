@@ -40,9 +40,16 @@ Cột **Quyền**: K = khách (không cần đăng nhập), GV = giáo viên, QT
 | POST | `/api/auth/register` | K | Đăng ký tài khoản giáo viên | F01 |
 | POST | `/api/auth/login` | K | Đăng nhập, trả về token | F02 |
 | GET | `/api/auth/me` | GV, QTV | Thông tin tài khoản đang đăng nhập | F02 |
-| PUT | `/api/auth/password` | GV, QTV | Đổi mật khẩu | F03 |
+| PUT | `/api/auth/password` | GV, QTV | Đổi mật khẩu (**chưa làm**, Could) | F03 |
 
 Mật khẩu dưới 8 ký tự khi đăng ký hoặc đổi mật khẩu bị từ chối với mã 400 `VALIDATION_ERROR` (BR12).
+
+Đã làm ở CV6.1 (trừ đổi mật khẩu, F03 – Could):
+
+- Đăng ký thành công trả `201` cùng dạng với đăng nhập (`token`, `user`), tức là đăng nhập luôn. Email lưu chữ thường; email trùng (kể cả khác hoa thường) trả `409 CONFLICT`.
+- Sai email hay sai mật khẩu đều trả chung `401` *"Email hoặc mật khẩu không đúng"*, để không đoán được email nào đã đăng ký. Tài khoản bị khoá trả `403 ACCOUNT_LOCKED`.
+- Mỗi yêu cầu có token, server đọc lại tài khoản từ CSDL: khoá tài khoản hoặc đổi vai trò có hiệu lực ngay, token cũ không dùng tiếp được.
+- Tài khoản quản trị viên không đăng ký qua API; tạo bằng lệnh `npm --prefix server run create-admin`.
 
 ### 2.2 Sinh bài giảng
 
@@ -53,7 +60,7 @@ Mật khẩu dưới 8 ký tự khi đăng ký hoặc đổi mật khẩu bị t
 
 Các bước của công việc sinh: `outline` (sinh dàn ý) → `retrieval` (tìm mô hình) → `layout` (dựng cảnh) → `done`; lỗi thì `failed`. Trạng thái công việc chỉ giữ trong bộ nhớ server; kết quả lưu vào bảng `lessons`, `slides`, còn nhật ký lưu vào `generations`.
 
-> **Bản hiện tại (mốc M4, CV5.10):** hai API này đã chạy nhưng **chưa cần đăng nhập** và **chưa lưu bài** vào `lessons`, `slides`; khi xong, công việc trả luôn bài giảng trong `result.lesson` (tiêu đề, các slide gồm câu mẫu, nghĩa, từ vựng, `scene`) thay cho `lessonId`. Nhật ký vẫn ghi vào `generations`. Giai đoạn 6 thêm đăng nhập, lưu bài và trả `lessonId` như mô tả dưới đây.
+> **Đã làm (CV6.3):** cần đăng nhập vai trò giáo viên; mỗi giáo viên chỉ xem được công việc của mình (của người khác trả 404). Sinh xong thì bài được lưu vào `lessons`, `slides`, nhật ký trong `generations` gắn `lesson_id`; kết quả công việc là `result: { lessonId, timings, warnings }`. Thư viện dùng để sinh là các mô hình không bị ẩn trong bảng `models`.
 
 ### 2.3 Bài giảng và slide
 
@@ -68,13 +75,23 @@ Các bước của công việc sinh: `outline` (sinh dàn ý) → `retrieval` (
 | PATCH | `/api/lessons/:id/slides/:slideId` | GV | Sửa chữ, đổi mô hình, chỉnh vị trí (gửi `scene` mới) | F21, F23, F24 |
 | DELETE | `/api/lessons/:id/slides/:slideId` | GV | Xoá slide | F25 |
 | PUT | `/api/lessons/:id/slides/order` | GV | Sắp xếp lại thứ tự slide | F25 |
-| POST | `/api/lessons/:id/slides/:slideId/regenerate` | GV | Sinh lại một slide | F26 |
+| POST | `/api/lessons/:id/slides/:slideId/regenerate` | GV | Sinh lại một slide (**chưa làm**, Could) | F26 |
+
+Đã làm ở CV6.2–CV6.5 (trừ sinh lại slide):
+
+- `GET /api/lessons` trả thêm `slideCount` và `coverModels` (id mô hình ở slide đầu, để hiện ảnh trên thẻ). `GET /api/lessons/:id` và `GET /api/shared/:shareCode` trả thêm `models`: thông tin các mô hình bài đang dùng, kể cả mô hình đã ẩn (BR08), để client vẽ và sắp xếp lại cảnh.
+- `POST /api/lessons/:id/slides` nhận `{ relation, subjectId, objectId, object2Id? }` (id mô hình); server tự sắp xếp cảnh, ghép câu mẫu, nghĩa và từ vựng. Quá 10 slide → 400.
+- `PATCH .../slides/:slideId` nhận một phần của `{ title, sentence, sentenceVi, vocabulary, scene }`; `scene` kiểm tra bằng `scene.schema.json`, mọi vật trong quan hệ phải có trong cảnh, mọi `modelId` phải có trong thư viện. Client tự lưu khoảng 1 giây sau lần sửa cuối.
+- `PUT .../slides/order` nhận `{ slideIds }` là đủ các slide theo thứ tự mới. Xoá slide cuối cùng → 400 (BR01: ít nhất 1 slide).
+- `PUT /api/lessons/:id/share` nhận `{ enabled }`, trả `{ shareEnabled, shareCode }`; mã 16 ký tự ngẫu nhiên. Tắt thì xoá mã; bật lại tạo mã mới (BR05). Khách không thấy mô tả gốc của giáo viên.
 
 ### 2.4 Cảnh 3D
 
 | Phương thức | Đường dẫn | Quyền | Mô tả | Chức năng |
 | --- | --- | --- | --- | --- |
-| POST | `/api/layout` | K | Nhận danh sách vật và quan hệ, trả về cảnh 3D đã sắp xếp | F35, F36, F23 |
+| POST | `/api/layout` | K | Nhận danh sách vật và quan hệ, trả về cảnh 3D đã sắp xếp (**không làm**, xem dưới) | F35, F36, F23 |
+
+Không cần API này: bộ sắp xếp cảnh là hàm thuần trong `shared/`, client gọi thẳng (`shared/slideEdit.js`) khi đổi giới từ, đổi mô hình, đố vui, nên đổi giới từ khi trình chiếu không phải chờ mạng. Server vẫn kiểm tra lại `scene` khi lưu.
 
 ### 2.5 Xem bài giảng được chia sẻ
 
@@ -90,14 +107,19 @@ Các bước của công việc sinh: `outline` (sinh dàn ý) → `retrieval` (
 | GET | `/api/models/:id` | K | Thông tin một mô hình, kể cả mô hình bị ẩn (bài giảng cũ vẫn hiển thị, BR08) | F22, F32 |
 | GET | `/api/models/search?q=` | GV | Gợi ý mô hình cho một khái niệm (tìm kết hợp từ khoá và ngữ nghĩa) | F12, F23 |
 
+`/api/models/search` trả `{ semantic, results }` (5 mô hình, mỗi mô hình kèm `score`); Ollama tắt hoặc chưa có vector thì chỉ tìm theo từ khoá và `semantic: false`. `GET /api/models` đọc bảng `models`, lọc được theo `topic` và `q` (tên, thẻ hai thứ tiếng).
+
 ### 2.7 Quản trị
 
 | Phương thức | Đường dẫn | Quyền | Mô tả | Chức năng |
 | --- | --- | --- | --- | --- |
 | POST | `/api/admin/models` | QTV | Tải lên tệp `.glb` và thông tin mô hình (`multipart/form-data`) | F40 |
 | PATCH | `/api/admin/models/:id` | QTV | Sửa thông tin, ẩn hoặc hiện mô hình | F42 |
-| GET | `/api/admin/users` | QTV | Danh sách tài khoản | F43 |
-| PATCH | `/api/admin/users/:id` | QTV | Khoá hoặc mở khoá tài khoản | F43 |
+| PUT | `/api/admin/models/:id/preview` | QTV | Ảnh xem trước PNG do trình duyệt vẽ (thêm ở CV6.9) | F40 |
+| GET | `/api/admin/users` | QTV | Danh sách tài khoản (**chưa làm**, Could) | F43 |
+| PATCH | `/api/admin/users/:id` | QTV | Khoá hoặc mở khoá tài khoản (**chưa làm**, Could) | F43 |
+
+Tải mô hình lên (CV6.9): `multipart/form-data` gồm tệp `file` (`.glb`, dưới 2 MB) và các trường `nameEn, nameVi, topic, tagsEn, tagsVi, sourceUrl, author, license` (CC0, CC-BY 4.0, CC-BY 3.0), `attribution` (bắt buộc với CC-BY), `size` (mét), `sizeAxis` (`height` hoặc `longest`), `roles` (`surface, under, container`). Mã mô hình lấy từ tên tiếng Anh (`low table` → `low-table`); trùng → 409. Server chuẩn hoá, đo hộp bao và thuộc tính đặt vật, tạo vector; trả `{ model, warnings }`.
 
 ### 2.8 Tệp tĩnh và kiểm tra hệ thống
 

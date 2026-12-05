@@ -10,15 +10,22 @@
     "import-models": "node src/cli/importModels.js",
     "search": "node src/cli/searchModels.js",
     "embed-models": "node src/cli/embedModels.js",
+    "create-admin": "node src/cli/createAdmin.js",
     "rq1-tune": "node ../experiments/run/rq1-tune.js",
     "rq1-eval": "node ../experiments/run/rq1-eval.js",
     "test:layout": "node --test tests/layoutBetween.test.js tests/layoutCamera.test.js tests/layoutFallback.test.js tests/layoutFrame.test.js tests/layoutOverlap.test.js tests/layoutPlace.test.js tests/layoutPrepositions.test.js tests/layoutRelations.test.js tests/rq2Scenes.test.js"
   },
   "description": "Backend Peekaboo: Express + PostgreSQL + Ollama",
   "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "ajv": "^8.20.0",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "pg": "^8.16.3"
   },
   "type": "module",

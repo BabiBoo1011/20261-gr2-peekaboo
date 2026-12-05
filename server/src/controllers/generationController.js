@@ -1,9 +1,10 @@
-// API sinh bài giảng (docs/03, mục 2.2). Bản cho mốc M4: chưa cần đăng nhập và chưa lưu bài vào bảng
-// lessons, slides (giai đoạn 6); công việc xong trả luôn bài giảng trong result. Nhật ký sinh vẫn được ghi
-// vào bảng generations nếu CSDL kết nối được (CV3.4, dữ liệu RQ3).
-import { listModels } from '../services/modelLibrary.js';
+// API sinh bài giảng (docs/03, mục 2.2). Cần đăng nhập vai trò giáo viên (CV6.1); mỗi giáo viên chỉ xem được
+// công việc của mình. Sinh xong thì lưu bài vào bảng lessons, slides (CV6.3) và trả lessonId.
+// Nhật ký sinh được ghi vào bảng generations, gắn với bài giảng nếu lưu được (CV3.4, dữ liệu RQ3).
+import { libraryForGeneration } from '../services/modelLibrary.js';
 import { generateLesson } from '../services/lessonGenerator.js';
 import { saveGeneration } from '../services/generationLog.js';
+import { createLesson } from '../services/lessons.js';
 import { startJob, getJob } from '../services/generationJobs.js';
 import { getProvider } from '../services/llm/provider.js';
 import { MAX_SLIDES } from '../../../shared/constants.js';
@@ -23,9 +24,9 @@ export function parseGenerateBody(body = {}) {
 }
 
 // Ghi nhật ký; lỗi CSDL không làm hỏng công việc sinh
-async function log(entry) {
+async function log(entry, db) {
   try {
-    await saveGeneration(entry);
+    await saveGeneration(entry, db);
   } catch (err) {
     console.warn(`Không ghi được nhật ký sinh: ${err.message}`);
   }
@@ -34,23 +35,26 @@ async function log(entry) {
 export async function postGenerate(req, res) {
   const { input, error } = parseGenerateBody(req.body);
   if (error) return res.status(400).json({ error, code: 'VALIDATION_ERROR' });
-  const models = await listModels();
+  const db = req.app.locals.db;
+  const teacherId = Number(req.user.id);
+  const models = await libraryForGeneration(db);
   const model = getProvider().defaultModel;
   const jobId = startJob(async (setStep) => {
     try {
-      const result = await generateLesson(input, { models, onStep: setStep });
-      await log({ input, result: result.generation });
-      return { lesson: result.lesson, timings: result.timings, warnings: result.generation.warnings };
+      const result = await generateLesson(input, { models, db, onStep: setStep });
+      const lessonId = await createLesson(db, teacherId, result.lesson);
+      await log({ lessonId, input, result: result.generation }, db);
+      return { lessonId, timings: result.timings, warnings: result.generation.warnings };
     } catch (err) {
-      await log({ input, model, error: err });
+      await log({ input, model, error: err }, db);
       throw err;
     }
-  });
+  }, { ownerId: teacherId });
   res.status(202).json({ jobId });
 }
 
 export function getGenerationJob(req, res) {
-  const job = getJob(req.params.jobId);
+  const job = getJob(req.params.jobId, Number(req.user.id));
   if (!job) return res.status(404).json({ error: 'Không tìm thấy công việc sinh', code: 'NOT_FOUND' });
   res.json(job);
 }

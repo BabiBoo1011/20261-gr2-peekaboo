@@ -1,6 +1,6 @@
 # Nhật ký tuần 4
 
-Ngày: 3–9/12/2026 · Liên quan: CV5.9, CV5.10 (giai đoạn 5, mốc M4)
+Ngày: 3–9/12/2026 · Liên quan: CV5.9, CV5.10 (giai đoạn 5, mốc M4); CV6.1–CV6.10 (giai đoạn 6)
 
 ## 1. Tình hình đầu tuần
 
@@ -33,3 +33,34 @@ Giai đoạn 5 đã xong CV5.1–CV5.8 trong tuần 3 (nhật ký tuần 3, mụ
   - *rug under chair*: LLM có ý "ghế đứng trên thảm", nhưng luật *under* nhét thảm vào gầm ghế (thu nhỏ còn 11%, báo không hợp lý). Có thể thêm luật: vật dẹt + *under* thì đặt vật mốc lên trên vật dẹt.
   - *plant behind bookcase*: chậu cây ló ra 40% bên phải, nhìn dễ tưởng *next to*; cần người chấm đánh giá, có thể giảm phần ló ra.
   - Bài 7 slide mất 98 giây, vượt mức 60 giây (yêu cầu M4 tính cho đề mẫu 3 slide).
+
+## 4. Quyết định trước giai đoạn 6 – Ứng dụng web (4/12)
+
+| Vấn đề | Chọn | Lý do |
+| --- | --- | --- |
+| Chuyển trang ở client | React Router | Mỗi màn hình có URL riêng; link chia sẻ `/s/:mã`, F5 và nút Back không mất chỗ |
+| Băm mật khẩu | `bcryptjs` | bcrypt thuần JavaScript, cài trên Windows và khi triển khai không cần build C++ |
+| Tài khoản quản trị tạo sẵn | Lệnh `npm run create-admin`, người dùng tự nhập email, mật khẩu ở terminal | Mật khẩu không nằm trong mã hay `.env` |
+| Lưu khi soạn slide | Tự lưu khoảng 1 giây sau lần sửa cuối, hiện "Đã lưu" | Giáo viên không lo quên bấm lưu |
+
+Giả định Claude tự đặt (chưa hỏi): JWT ký bằng `jsonwebtoken`, khoá bí mật `JWT_SECRET` trong `server/.env`; kiểm thử API chạy trên CSDL tạm `peekaboo_scratch` rồi xoá; làm lần lượt CV6.1 → CV6.10.
+
+## 5. Đăng ký, đăng nhập, phân quyền (CV6.1, 5/12)
+
+- **Server:** API `/api/auth/register`, `/login`, `/me` (docs/03, mục 2.1); mật khẩu băm bằng bcrypt, JWT 7 ngày ký bằng `JWT_SECRET`. Phân quyền ở [`middlewares/auth.js`](../../server/src/middlewares/auth.js): sinh bài chỉ cho giáo viên, thư viện cho cả giáo viên và quản trị viên, `/api/health` để mở. Mỗi giáo viên chỉ xem được công việc sinh của mình.
+- **Quản trị viên:** lệnh `npm --prefix server run create-admin`, nhập email, mật khẩu ở terminal (mật khẩu không hiện ra).
+- **Client:** React Router; trang đăng nhập, đăng ký; chưa đăng nhập thì chuyển về `/login`, đăng nhập xong quay lại trang đang mở; token hết hạn hoặc tài khoản bị khoá giữa chừng thì đưa về trang đăng nhập kèm thông báo.
+- **Kiểm thử:** 8 kiểm thử không cần CSDL và 6 kiểm thử API trên CSDL tạm (đặt `TEST_DATABASE_URL`, không đặt thì bỏ qua); toàn bộ server 167 kiểm thử. Thử trên trình duyệt với CSDL tạm (đã xoá): đăng ký, nhập lại mật khẩu sai, sai mật khẩu, đăng xuất, F5 vẫn giữ đăng nhập, khoá tài khoản giữa chừng, quản trị viên không vào được trang sinh bài, màn hình điện thoại.
+- **Lỗi tìm thấy khi thử, đã sửa:** trang thư viện đặt ở `/models` trùng với đường dẫn tệp mô hình trên server, F5 ra 404 → đổi thành `/library`.
+- **Chưa làm:** đổi mật khẩu (F03, Could); giới hạn số lần đăng nhập sai. Lệnh `create-admin` chưa được Claude thử trong terminal thật (cần gõ mật khẩu).
+
+## 6. Ứng dụng web: CV6.2–CV6.10 (5/12)
+
+- **Server:** API bài giảng, slide, chia sẻ, thư viện, quản trị (docs/03). Sinh xong thì lưu bài, trả `lessonId`. Ứng dụng web đọc thư viện từ bảng `models` (có cờ ẩn, mô hình tải lên).
+- **Dùng chung:** [`shared/slideEdit.js`](../../shared/slideEdit.js) đổi giới từ, đổi mô hình, slide mới, đố vui, sắp xếp lại; client gọi thẳng nên không cần `POST /api/layout`. Phần đo mô hình tách ra [`shared/modelGeometry.js`](../../shared/modelGeometry.js), `scripts/measure-models.js` dùng lại (chạy lại cho số liệu giống hệt).
+- **Client:** danh sách bài, tạo bài (3 bước, thanh tiến trình, màn hình lỗi), soạn slide (tự lưu, đổi mô hình có gợi ý, đổi giới từ, kéo/xoay/phóng to vật, thêm/xoá/đổi thứ tự slide), trình chiếu (phím, toàn màn hình, bấm vật, phát âm, đổi giới từ, đố vui), chia sẻ, trang khách, thư viện (tải lên, sửa, ẩn; ảnh xem trước vẽ trong trình duyệt). Bỏ hai trang thử cũ.
+- **Kiểm thử:** thêm 12 kiểm thử không cần CSDL (sửa slide, nhập mô hình) và 10 kiểm thử API trên CSDL tạm; toàn bộ server 189 kiểm thử, đều đạt.
+- **Thử theo vai trò (CV6.10, CSDL tạm, đã xoá):** giáo viên sinh bài 3 slide (khoảng 30 giây), soạn, trình chiếu, chia sẻ, xoá; khách mở link đúng và link sai; quản trị viên tải mô hình *low table* (đo được mặt đỡ, gầm, có ảnh và vector), ẩn *cat* (bài cũ vẫn hiện, gợi ý không còn); Ollama tắt thì hiện màn hình lỗi 2c; màn hình điện thoại.
+- **Lỗi tìm thấy khi thử, đã sửa:** khung chữ trình chiếu che chân vật → đặt dưới cảnh; màn hình soạn tràn ngang trên điện thoại; ô kéo vật bám vào vật cũ sau khi đổi slide, đổi mô hình (lỗi TransformControls); nhãn "Đang chia sẻ" kéo dài cả thẻ.
+- **Chưa làm (Could):** F03 đổi mật khẩu, F26 sinh lại slide, F37 kéo thả vật đúng vị trí, F43 quản lý tài khoản. Kéo thả đổi thứ tự slide chưa thử bằng chuột thật (đã thử bằng nút ↑ ↓).
+- **Giả định Claude tự đặt:** thêm slide bằng cách chọn giới từ và vật (không có "slide trống" vì cảnh cần ít nhất 1 vật); đổi mô hình thì vật đổi tên theo mô hình mới (câu, từ vựng đổi theo); đổi giới từ, đố vui khi trình chiếu không lưu; mô hình tải lên ghi vào `assets/uploads/`, không đưa lên Git; ảnh bìa thẻ bài là ảnh xem trước các mô hình slide đầu.

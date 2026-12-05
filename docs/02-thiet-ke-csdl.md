@@ -113,7 +113,7 @@ erDiagram
 
 ## 4. Quyết định thiết kế
 
-1. `models.id` là chuỗi trùng với `catalog.json`, tên tệp `.glb` và `modelId` trong cảnh 3D. Đường dẫn tệp và ảnh suy ra từ id nên không lưu.
+1. `models.id` là chuỗi trùng với `catalog.json`, tên tệp `.glb` và `modelId` trong cảnh 3D. Đường dẫn tệp và ảnh suy ra từ id nên không lưu. Từ giai đoạn 6, ứng dụng web đọc thư viện từ bảng `models` (gồm cả mô hình quản trị viên tải lên, tệp ở `assets/uploads/`); `catalog.json` chỉ còn là nguồn nạp ban đầu và dùng cho dòng lệnh, thực nghiệm.
 2. Vector lưu kiểu `real[]` trong bảng riêng, không dùng pgvector. Thư viện khoảng 100 mô hình nên tính độ tương đồng trực tiếp trong Node.js. Mỗi mô hình có vector "tên đơn lẻ" (`name`) và "mô tả đầy đủ" (`full`) để so sánh ở RQ1.
 3. Cảnh 3D lưu nguyên khối `JSONB` theo [`scene.schema.json`](../shared/schemas/scene.schema.json); server kiểm tra trước khi lưu.
 4. `schema.sql` xoá và tạo lại toàn bộ bảng, chỉ dùng khi đang phát triển. Khi đã có dữ liệu thật, thay đổi cấu trúc phải viết thành tệp sửa đổi riêng.

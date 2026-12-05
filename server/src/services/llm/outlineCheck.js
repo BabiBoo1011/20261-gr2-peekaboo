@@ -2,6 +2,7 @@
 // Quyết định 29/11: lỗi nhỏ thì tự sửa; lỗi lớn thì trả về để sinh lại kèm danh sách lỗi (CV3.2, BR03).
 // Thông báo lỗi viết bằng tiếng Anh vì được gửi lại cho LLM.
 import { PREPOSITIONS } from '../../../../shared/constants.js';
+import { buildSentence } from '../../../../shared/slideEdit.js';
 
 // ---------- Giới từ trong yêu cầu của giáo viên (quyết định 6) ----------
 
@@ -43,12 +44,8 @@ export function preprocessRequest(request) {
 
 // ---------- Kiểm tra dàn ý ----------
 
-// Câu mẫu dạng cố định (quyết định 1), ghép được từ quan hệ
-export function buildSentence({ subject, relation, object, object2 }) {
-  return relation === 'between'
-    ? `The ${subject} is between the ${object} and the ${object2}.`
-    : `The ${subject} is ${relation} the ${object}.`;
-}
+// Câu mẫu dạng cố định (quyết định 1), ghép được từ quan hệ; dùng chung với client (shared/slideEdit.js)
+export { buildSentence };
 
 // Giới từ cần vật làm mốc có vai trò đặt vật tương ứng (CV1.4)
 const ROLE_FOR = { in: 'container', on: 'surface', under: 'under' };

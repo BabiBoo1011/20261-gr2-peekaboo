@@ -225,3 +225,24 @@ Hộp thoại xác nhận trước khi khoá: giáo viên bị khoá không đă
 - Thông báo sai đăng nhập không nói rõ sai email hay sai mật khẩu.
 - Mật khẩu có ít nhất 8 ký tự (BR12).
 - Kích thước khung phác thảo 1366 × 768 (màn hình laptop phổ biến); giao diện bằng tiếng Việt (NFR05).
+
+## 10. Đường dẫn trong ứng dụng (giai đoạn 6)
+
+| Đường dẫn | Màn hình | Ai vào được |
+| --- | --- | --- |
+| `/login`, `/register` | 0a, 0b | Chưa đăng nhập |
+| `/` | 1 – Danh sách bài giảng (quản trị viên chuyển sang `/library`) | Giáo viên |
+| `/lessons/new` | 2 – Tạo bài giảng | Giáo viên |
+| `/lessons/:id` | 3 – Soạn slide | Giáo viên (chủ bài) |
+| `/lessons/:id/present?slide=n` | 4 – Trình chiếu | Giáo viên (chủ bài) |
+| `/s/:mã` | Trang khách xem (như 4a, không có nút thoát) hoặc 4d | Mọi người |
+| `/library` | 5 – Thư viện; phần quản trị chỉ quản trị viên thấy | Giáo viên, quản trị viên |
+
+Không dùng `/models`, `/previews` cho màn hình vì trùng đường dẫn tệp mô hình và ảnh trên server. Màn hình 0d (đổi mật khẩu) và 6 (quản lý tài khoản) chưa làm (Could).
+
+Khác với phác thảo:
+
+- Khung chữ khi trình chiếu đặt dưới cảnh 3D thay vì đè lên cảnh, để không che vật.
+- Soạn slide: thêm chế độ *Di chuyển / Xoay vật / Phóng to* và nút *Sắp xếp lại*; vật bị kéo lệch giới từ thì hiện cảnh báo (dùng hàm kiểm tra quan hệ của CV5.6). Thứ tự slide đổi được bằng kéo thả hoặc nút ↑ ↓.
+- Thêm slide: chọn giới từ và các vật trong thư viện; câu mẫu, nghĩa, từ vựng tự ghép.
+- Ảnh trên thẻ bài giảng là ảnh xem trước các mô hình ở slide đầu, không phải ảnh chụp cảnh.

@@ -42,15 +42,16 @@ flowchart LR
 
 | Thành phần | Vị trí trong mã nguồn | Nhiệm vụ | Giai đoạn |
 | --- | --- | --- | --- |
-| Giao diện React | `client/src/pages`, `components` | Các màn hình soạn bài, trình chiếu, thư viện | 6 |
+| Giao diện React | `client/src/pages`, `components`, `editor`, `present` | Các màn hình soạn bài, trình chiếu, thư viện; đường dẫn ở [docs/09](09-phac-thao-giao-dien.md), mục 10 | 6 |
 | Khung 3D | `client/src/scene` | Hiển thị cảnh theo `scene.schema.json`, xoay, bấm vật, đổi giới từ | 2 (khung), 6 |
 | API | `server/src/routes`, `controllers`, `middlewares` | Nhận yêu cầu, kiểm tra dữ liệu và quyền ([docs/03](03-thiet-ke-api.md)) | 6 |
 | Công việc sinh chạy nền | `server/src/services` | Điều phối 3 bước sinh, lưu trạng thái để client hỏi (F14) | 6 |
 | Sinh dàn ý | `server/src/services/llm` | Gọi LLM qua lớp nhà cung cấp (`provider.js`; hiện có Ollama) kèm `outline.schema.json`, kiểm tra, thử lại tối đa 3 lần | 3 |
 | Tìm mô hình | `server/src/services/retrieval` | Kết hợp từ khoá và vector ngữ nghĩa, so với ngưỡng (BR09) | 4 |
-| Sắp xếp cảnh | `shared/layout` (lõi, hàm thuần), `server/src/services/layout` | Quy tắc cho 7 giới từ, chống chồng lấn, chọn camera; lõi đặt ở `shared/` để client dùng lại khi đổi giới từ, kéo vật ([docs/10](10-thiet-ke-sap-xep-canh.md)) | 5 |
+| Sắp xếp cảnh | `shared/layout` (lõi, hàm thuần), `shared/slideEdit.js` (đổi giới từ, đổi mô hình, đố vui, slide mới) | Quy tắc cho 7 giới từ, chống chồng lấn, chọn camera; lõi đặt ở `shared/` để client dùng lại khi đổi giới từ, kéo vật ([docs/10](10-thiet-ke-sap-xep-canh.md)) | 5 |
 | Truy cập CSDL | `server/src/db` | Mọi câu SQL có tham số (NFR03) | 2 (kết nối), 6 |
-| Dùng chung | `shared/` | JSON Schema, danh sách giới từ và chủ đề | 2 |
+| Dùng chung | `shared/` | JSON Schema, danh sách giới từ và chủ đề; nghĩa tiếng Việt; đo mô hình (`modelGeometry.js`, dùng chung với `scripts/`) | 2, 6 |
+| Nhập mô hình mới | `server/src/services/modelUpload.js` | Chuẩn hoá, đo tệp `.glb` tải lên, tạo vector; tệp ghi vào `assets/uploads/` (không đưa lên Git); ảnh xem trước do trình duyệt của quản trị viên vẽ | 6 |
 
 ## 2. Luồng sinh bài giảng
 
