@@ -25,6 +25,7 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
 | [Thiết kế kiến trúc](docs/08-thiet-ke-kien-truc.md) | Sơ đồ thành phần, luồng xử lý |
 | [Phác thảo giao diện](docs/09-phac-thao-giao-dien.md) | Phác thảo các màn hình, sơ đồ chuyển màn hình |
 | [Thiết kế sắp xếp cảnh](docs/10-thiet-ke-sap-xep-canh.md) | Hệ toạ độ, hướng nhìn, luật đặt vật cho 7 giới từ |
+| [Hướng dẫn chạy bản demo](docs/11-huong-dan-demo.md) | Bản demo một cổng, đường hầm Cloudflare, mạng nội bộ, bài giảng mẫu |
 
 ## Bản thử nghiệm
 
@@ -116,6 +117,12 @@ npm --prefix server run rq1-tune
 npm --prefix server run rq1-eval
 ```
 
+Chạy **bản demo** (giao diện, API, tệp mô hình cùng ở cổng 3001, mở được từ máy khác qua đường hầm hoặc cùng Wi-Fi) và chép bài giảng mẫu vào một tài khoản giáo viên: xem [docs/11](docs/11-huong-dan-demo.md).
+
+```bash
+npm --prefix server run demo
+```
+
 Chạy kiểm thử tự động (thêm `run test:layout` thay cho `test` để chỉ chạy kiểm thử của bộ sắp xếp cảnh). Kiểm thử API (`authApi`, `lessonsApi`) chỉ chạy khi đặt biến `TEST_DATABASE_URL` trỏ tới một CSDL **tạm** đã chạy `schema.sql` (kiểm thử xoá sạch các bảng), cần chạy lần lượt bằng `node --test --test-concurrency=1 tests/authApi.test.js tests/lessonsApi.test.js`; không đặt thì bỏ qua:
 
 ```bash
@@ -126,4 +133,4 @@ Các script xử lý thư viện mô hình (chuẩn hoá, đo, tạo ảnh xem t
 
 ## Trạng thái
 
-Đã xong **giai đoạn 6 – Ứng dụng web** (mốc M5 phần chức năng: tài khoản, danh sách và soạn bài giảng, trình chiếu có tương tác, chia sẻ bằng đường liên kết, quản trị thư viện). Chưa làm các chức năng *Could*: đổi mật khẩu (F03), sinh lại một slide (F26), kéo thả vật vào đúng vị trí (F37), quản lý tài khoản (F43). Tiếp theo là **giai đoạn 7 – Triển khai** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).
+Đã xong **giai đoạn 6 – Ứng dụng web** và phần chuẩn bị của **giai đoạn 7 – Triển khai**: bản demo chạy ở một cổng (`npm --prefix server run demo`), đường hầm Cloudflare (`npm --prefix server run tunnel`), 4 bài giảng mẫu (`seed-demo`); xem [hướng dẫn chạy bản demo](docs/11-huong-dan-demo.md). Còn thử mở đường liên kết chia sẻ từ điện thoại qua đường hầm (CV7.2). Chưa làm các chức năng *Could*: đổi mật khẩu (F03), sinh lại một slide (F26), kéo thả vật vào đúng vị trí (F37), quản lý tài khoản (F43). Tiếp theo là **giai đoạn 8 – Thực nghiệm và đánh giá** (xem mục 12 trong [tài liệu mô tả](docs/01-mo-ta-du-an.md)).

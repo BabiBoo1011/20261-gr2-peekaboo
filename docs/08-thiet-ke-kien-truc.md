@@ -193,9 +193,11 @@ Các giới hạn của Quick Tunnel theo [tài liệu Cloudflare](https://devel
 | 6 | Laptop là máy chủ duy nhất | Khi học sinh đang xem: laptop cắm sạc, tắt chế độ ngủ, Ollama và PostgreSQL đang chạy |
 | 7 | Dự phòng **mạng nội bộ** | Server nghe trên mọi địa chỉ mạng (mặc định của Express); mở cổng 3001 trong tường lửa Windows cho mạng *Private*; học sinh mở `http://(IP laptop):3001` |
 
-### 5.3 Việc cần làm ở giai đoạn 7
+### 5.3 Việc làm ở giai đoạn 7
 
 - **CV7.1:** thêm lệnh build client và cho server phục vụ `client/dist`; hướng dẫn chạy bản demo trong README.
 - **CV7.2:** cài `cloudflared`, chạy `cloudflared tunnel --url http://localhost:3001`, thử mở đường liên kết chia sẻ từ điện thoại dùng 4G (khác mạng với laptop) và từ máy khác cùng Wi-Fi.
 - **CV7.3:** chuẩn bị sẵn 3–5 bài giảng mẫu để demo không phụ thuộc thời gian sinh.
+
+Đã làm (5/12/2026): `npm --prefix server run demo` build client rồi chạy server phục vụ cả giao diện ở cổng 3001 (mọi đường dẫn màn hình trả `index.html`); `npm --prefix server run tunnel` mở Quick Tunnel; server in sẵn địa chỉ mạng nội bộ khi khởi động; 4 bài mẫu ở `database/demo-lessons.json`, chép bằng `seed-demo`. Vì ứng dụng mở ra Internet, thêm: giới hạn đăng nhập sai (5 lần / 15 phút theo email và máy, trả 429) và các header `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`. Hướng dẫn từng bước: [docs/11](11-huong-dan-demo.md).
 - Nếu cả đường hầm và mạng nội bộ đều không dùng được khi bảo vệ: demo trực tiếp trên laptop và dùng video demo (mốc M6).

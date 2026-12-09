@@ -1,0 +1,1238 @@
+[
+  {
+    "title": "In, on, under trong lớp học",
+    "grade": 3,
+    "request": "Bài học về in, on, under cho lớp 3, dùng đồ vật trong lớp học",
+    "slides": [
+      {
+        "title": "In",
+        "sentence": "The book is in the bookcase.",
+        "sentenceVi": "Quyển sách ở trong cái giá sách.",
+        "vocabulary": [
+          {
+            "en": "book",
+            "vi": "quyển sách"
+          },
+          {
+            "en": "bookcase",
+            "vi": "cái giá sách"
+          },
+          {
+            "en": "in",
+            "vi": "ở trong"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.9,
+              0
+            ],
+            "position": [
+              1.253,
+              1.694,
+              2.686
+            ]
+          },
+          "objects": [
+            {
+              "key": "bookcase",
+              "scale": 1,
+              "modelId": "bookcase",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "book",
+              "scale": 2.073,
+              "modelId": "book",
+              "position": [
+                0,
+                0.757,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "bookcase",
+              "subject": "book",
+              "relation": "in"
+            }
+          ]
+        }
+      },
+      {
+        "title": "On",
+        "sentence": "The pencil is on the desk.",
+        "sentenceVi": "Cái bút chì ở trên cái bàn học.",
+        "vocabulary": [
+          {
+            "en": "pencil",
+            "vi": "cái bút chì"
+          },
+          {
+            "en": "desk",
+            "vi": "cái bàn học"
+          },
+          {
+            "en": "on",
+            "vi": "ở trên"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.387,
+              0
+            ],
+            "position": [
+              0.99,
+              1.739,
+              2.122
+            ]
+          },
+          "objects": [
+            {
+              "key": "desk",
+              "scale": 1,
+              "modelId": "desk",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "pencil",
+              "scale": 1.99,
+              "modelId": "pencil",
+              "position": [
+                0,
+                0.75,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "desk",
+              "subject": "pencil",
+              "relation": "on"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Under",
+        "sentence": "The laptop is under the chair.",
+        "sentenceVi": "Cái máy tính xách tay ở dưới cái ghế.",
+        "vocabulary": [
+          {
+            "en": "laptop",
+            "vi": "cái máy tính xách tay"
+          },
+          {
+            "en": "chair",
+            "vi": "cái ghế"
+          },
+          {
+            "en": "under",
+            "vi": "ở dưới"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.45,
+              0
+            ],
+            "position": [
+              0.644,
+              0.858,
+              1.382
+            ]
+          },
+          "objects": [
+            {
+              "key": "chair",
+              "scale": 1,
+              "modelId": "chair",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "laptop",
+              "scale": 0.551,
+              "modelId": "laptop",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [
+            "Đã thu nhỏ \"laptop\" còn 55% để vừa \"under\" \"chair\"."
+          ],
+          "relations": [
+            {
+              "object": "chair",
+              "subject": "laptop",
+              "relation": "under"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Behind, in front of, next to",
+    "grade": 2,
+    "request": "Giới từ behind, in front of, next to với các con vật",
+    "slides": [
+      {
+        "title": "Behind",
+        "sentence": "The cat is behind the chair.",
+        "sentenceVi": "Con mèo ở phía sau cái ghế.",
+        "vocabulary": [
+          {
+            "en": "cat",
+            "vi": "con mèo"
+          },
+          {
+            "en": "chair",
+            "vi": "cái ghế"
+          },
+          {
+            "en": "behind",
+            "vi": "ở phía sau"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0.044,
+              0.45,
+              -0.183
+            ],
+            "position": [
+              0.818,
+              0.941,
+              1.477
+            ]
+          },
+          "objects": [
+            {
+              "key": "chair",
+              "scale": 1,
+              "modelId": "chair",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "cat",
+              "scale": 1,
+              "modelId": "cat",
+              "position": [
+                0.17,
+                0,
+                -0.4
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "chair",
+              "subject": "cat",
+              "relation": "behind"
+            }
+          ]
+        }
+      },
+      {
+        "title": "In front of",
+        "sentence": "The dog is in front of the table.",
+        "sentenceVi": "Con chó ở phía trước cái bàn.",
+        "vocabulary": [
+          {
+            "en": "dog",
+            "vi": "con chó"
+          },
+          {
+            "en": "table",
+            "vi": "cái bàn"
+          },
+          {
+            "en": "in front of",
+            "vi": "ở phía trước"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.375,
+              0.262
+            ],
+            "position": [
+              1.424,
+              2.32,
+              3.315
+            ]
+          },
+          "objects": [
+            {
+              "key": "table",
+              "scale": 1,
+              "modelId": "table",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "dog",
+              "scale": 1,
+              "modelId": "dog",
+              "position": [
+                0,
+                0,
+                0.801
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "table",
+              "subject": "dog",
+              "relation": "in front of"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Next to",
+        "sentence": "The ball is next to the book.",
+        "sentenceVi": "Quả bóng ở bên cạnh quyển sách.",
+        "vocabulary": [
+          {
+            "en": "ball",
+            "vi": "quả bóng"
+          },
+          {
+            "en": "book",
+            "vi": "quyển sách"
+          },
+          {
+            "en": "next to",
+            "vi": "ở bên cạnh"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0.135,
+              0.11,
+              0
+            ],
+            "position": [
+              0.453,
+              0.544,
+              0.682
+            ]
+          },
+          "objects": [
+            {
+              "key": "book",
+              "scale": 1,
+              "modelId": "book",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "ball",
+              "scale": 1,
+              "modelId": "ball",
+              "position": [
+                0.269,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "book",
+              "subject": "ball",
+              "relation": "next to"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Between và next to trong nhà",
+    "grade": 4,
+    "request": "Bài học về between và next to với đồ đạc trong nhà",
+    "slides": [
+      {
+        "title": "Between",
+        "sentence": "The lamp is between the table and the chair.",
+        "sentenceVi": "Cái đèn bàn ở giữa cái bàn và cái ghế.",
+        "vocabulary": [
+          {
+            "en": "lamp",
+            "vi": "cái đèn bàn"
+          },
+          {
+            "en": "table",
+            "vi": "cái bàn"
+          },
+          {
+            "en": "chair",
+            "vi": "cái ghế"
+          },
+          {
+            "en": "between",
+            "vi": "ở giữa"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              -0.775,
+              0.45,
+              0
+            ],
+            "position": [
+              0.864,
+              2.689,
+              3.514
+            ]
+          },
+          "objects": [
+            {
+              "key": "table",
+              "scale": 1,
+              "modelId": "table",
+              "position": [
+                -1.133,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "lamp",
+              "scale": 1.073,
+              "modelId": "lamp",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "chair",
+              "scale": 1,
+              "modelId": "chair",
+              "position": [
+                0.358,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "table",
+              "object2": "chair",
+              "subject": "lamp",
+              "relation": "between"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Next to",
+        "sentence": "The book is next to the bookcase.",
+        "sentenceVi": "Quyển sách ở bên cạnh cái giá sách.",
+        "vocabulary": [
+          {
+            "en": "book",
+            "vi": "quyển sách"
+          },
+          {
+            "en": "bookcase",
+            "vi": "cái giá sách"
+          },
+          {
+            "en": "next to",
+            "vi": "ở bên cạnh"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0.25,
+              0.9,
+              0
+            ],
+            "position": [
+              1.509,
+              2.619,
+              2.699
+            ]
+          },
+          "objects": [
+            {
+              "key": "bookcase",
+              "scale": 1,
+              "modelId": "bookcase",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "book",
+              "scale": 2.073,
+              "modelId": "book",
+              "position": [
+                0.684,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "bookcase",
+              "subject": "book",
+              "relation": "next to"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Between",
+        "sentence": "The bowl is between the sink and the cup.",
+        "sentenceVi": "Cái bát ở giữa cái bồn rửa và cái cốc.",
+        "vocabulary": [
+          {
+            "en": "bowl",
+            "vi": "cái bát"
+          },
+          {
+            "en": "sink",
+            "vi": "cái bồn rửa"
+          },
+          {
+            "en": "cup",
+            "vi": "cái cốc"
+          },
+          {
+            "en": "between",
+            "vi": "ở giữa"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              -0.338,
+              0.45,
+              0
+            ],
+            "position": [
+              0.604,
+              1.737,
+              2.02
+            ]
+          },
+          "objects": [
+            {
+              "key": "sink",
+              "scale": 1,
+              "modelId": "sink",
+              "position": [
+                -0.543,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "bowl",
+              "scale": 1.406,
+              "modelId": "bowl",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "cup",
+              "scale": 1,
+              "modelId": "cup",
+              "position": [
+                0.205,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "sink",
+              "object2": "cup",
+              "subject": "bowl",
+              "relation": "between"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Next to",
+        "sentence": "The microwave is next to the fridge.",
+        "sentenceVi": "Cái lò vi sóng ở bên cạnh cái tủ lạnh.",
+        "vocabulary": [
+          {
+            "en": "microwave",
+            "vi": "cái lò vi sóng"
+          },
+          {
+            "en": "fridge",
+            "vi": "cái tủ lạnh"
+          },
+          {
+            "en": "next to",
+            "vi": "ở bên cạnh"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0.267,
+              0.9,
+              0
+            ],
+            "position": [
+              1.551,
+              2.654,
+              2.754
+            ]
+          },
+          "objects": [
+            {
+              "key": "fridge",
+              "scale": 1,
+              "modelId": "fridge",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "microwave",
+              "scale": 1,
+              "modelId": "microwave",
+              "position": [
+                0.712,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "fridge",
+              "subject": "microwave",
+              "relation": "next to"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Ôn tập 7 giới từ",
+    "grade": 5,
+    "request": "Ôn tập đủ 7 giới từ in, on, under, behind, in front of, next to, between với đồ chơi",
+    "slides": [
+      {
+        "title": "In",
+        "sentence": "The ball is in the box.",
+        "sentenceVi": "Quả bóng ở trong cái hộp.",
+        "vocabulary": [
+          {
+            "en": "ball",
+            "vi": "quả bóng"
+          },
+          {
+            "en": "box",
+            "vi": "cái hộp"
+          },
+          {
+            "en": "in",
+            "vi": "ở trong"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.175,
+              0
+            ],
+            "position": [
+              0.203,
+              1.005,
+              0.434
+            ]
+          },
+          "objects": [
+            {
+              "key": "box",
+              "scale": 1,
+              "modelId": "box",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "ball",
+              "scale": 1,
+              "modelId": "ball",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "box",
+              "subject": "ball",
+              "relation": "in"
+            }
+          ]
+        }
+      },
+      {
+        "title": "On",
+        "sentence": "The book is on the table.",
+        "sentenceVi": "Quyển sách ở trên cái bàn.",
+        "vocabulary": [
+          {
+            "en": "book",
+            "vi": "quyển sách"
+          },
+          {
+            "en": "table",
+            "vi": "cái bàn"
+          },
+          {
+            "en": "on",
+            "vi": "ở trên"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.542,
+              0
+            ],
+            "position": [
+              1.343,
+              2.376,
+              2.88
+            ]
+          },
+          "objects": [
+            {
+              "key": "table",
+              "scale": 1,
+              "modelId": "table",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "book",
+              "scale": 2.225,
+              "modelId": "book",
+              "position": [
+                0,
+                0.75,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "table",
+              "subject": "book",
+              "relation": "on"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Under",
+        "sentence": "The cat is under the chair.",
+        "sentenceVi": "Con mèo ở dưới cái ghế.",
+        "vocabulary": [
+          {
+            "en": "cat",
+            "vi": "con mèo"
+          },
+          {
+            "en": "chair",
+            "vi": "cái ghế"
+          },
+          {
+            "en": "under",
+            "vi": "ở dưới"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.45,
+              0
+            ],
+            "position": [
+              0.644,
+              0.858,
+              1.382
+            ]
+          },
+          "objects": [
+            {
+              "key": "chair",
+              "scale": 1,
+              "modelId": "chair",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "cat",
+              "scale": 0.76,
+              "modelId": "cat",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [
+            "Đã thu nhỏ \"cat\" còn 76% để vừa \"under\" \"chair\"."
+          ],
+          "relations": [
+            {
+              "object": "chair",
+              "subject": "cat",
+              "relation": "under"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Behind",
+        "sentence": "The plant is behind the desk.",
+        "sentenceVi": "Cái chậu cây ở phía sau cái bàn học.",
+        "vocabulary": [
+          {
+            "en": "plant",
+            "vi": "cái chậu cây"
+          },
+          {
+            "en": "desk",
+            "vi": "cái bàn học"
+          },
+          {
+            "en": "behind",
+            "vi": "ở phía sau"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.4,
+              -0.187
+            ],
+            "position": [
+              0,
+              1.901,
+              2.413
+            ]
+          },
+          "objects": [
+            {
+              "key": "desk",
+              "scale": 1,
+              "modelId": "desk",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "plant",
+              "scale": 1,
+              "modelId": "plant",
+              "position": [
+                0,
+                0,
+                -0.61
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "desk",
+              "subject": "plant",
+              "relation": "behind"
+            }
+          ]
+        }
+      },
+      {
+        "title": "In front of",
+        "sentence": "The robot is in front of the table.",
+        "sentenceVi": "Con rô-bốt ở phía trước cái bàn.",
+        "vocabulary": [
+          {
+            "en": "robot",
+            "vi": "con rô-bốt"
+          },
+          {
+            "en": "table",
+            "vi": "cái bàn"
+          },
+          {
+            "en": "in front of",
+            "vi": "ở phía trước"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0,
+              0.375,
+              0.128
+            ],
+            "position": [
+              1.34,
+              2.206,
+              3.002
+            ]
+          },
+          "objects": [
+            {
+              "key": "table",
+              "scale": 1,
+              "modelId": "table",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "robot",
+              "scale": 1,
+              "modelId": "robot",
+              "position": [
+                0,
+                0,
+                0.667
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "table",
+              "subject": "robot",
+              "relation": "in front of"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Next to",
+        "sentence": "The book is next to the bookcase.",
+        "sentenceVi": "Quyển sách ở bên cạnh cái giá sách.",
+        "vocabulary": [
+          {
+            "en": "book",
+            "vi": "quyển sách"
+          },
+          {
+            "en": "bookcase",
+            "vi": "cái giá sách"
+          },
+          {
+            "en": "next to",
+            "vi": "ở bên cạnh"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0.25,
+              0.9,
+              0
+            ],
+            "position": [
+              1.509,
+              2.619,
+              2.699
+            ]
+          },
+          "objects": [
+            {
+              "key": "bookcase",
+              "scale": 1,
+              "modelId": "bookcase",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "book",
+              "scale": 2.073,
+              "modelId": "book",
+              "position": [
+                0.684,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "bookcase",
+              "subject": "book",
+              "relation": "next to"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Between",
+        "sentence": "The ball is between the chair and the box.",
+        "sentenceVi": "Quả bóng ở giữa cái ghế và cái hộp.",
+        "vocabulary": [
+          {
+            "en": "ball",
+            "vi": "quả bóng"
+          },
+          {
+            "en": "chair",
+            "vi": "cái ghế"
+          },
+          {
+            "en": "box",
+            "vi": "cái hộp"
+          },
+          {
+            "en": "between",
+            "vi": "ở giữa"
+          }
+        ],
+        "scene": {
+          "up": "+Y",
+          "front": "+Z",
+          "units": "m",
+          "camera": {
+            "target": [
+              0.04,
+              0.45,
+              0
+            ],
+            "position": [
+              0.04,
+              1.596,
+              1.985
+            ]
+          },
+          "objects": [
+            {
+              "key": "chair",
+              "scale": 1,
+              "modelId": "chair",
+              "position": [
+                -0.354,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "ball",
+              "scale": 1.022,
+              "modelId": "ball",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotationY": 0
+            },
+            {
+              "key": "box",
+              "scale": 1,
+              "modelId": "box",
+              "position": [
+                0.394,
+                0,
+                0
+              ],
+              "rotationY": 0
+            }
+          ],
+          "warnings": [],
+          "relations": [
+            {
+              "object": "chair",
+              "object2": "box",
+              "subject": "ball",
+              "relation": "between"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

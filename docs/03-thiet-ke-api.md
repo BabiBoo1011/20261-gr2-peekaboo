@@ -23,6 +23,7 @@ Liên quan: CV2.4 (giai đoạn 2). Cấu trúc dữ liệu: [04-thiet-ke-json.m
 | 403 | Không có quyền, hoặc tài khoản bị khoá | `FORBIDDEN`, `ACCOUNT_LOCKED` |
 | 404 | Không tìm thấy (kể cả bài giảng của người khác, để không lộ là bài đó có tồn tại) | `NOT_FOUND` |
 | 409 | Trùng dữ liệu (ví dụ email đã đăng ký) | `CONFLICT` |
+| 429 | Đăng nhập sai quá 5 lần trong 15 phút (cùng email, cùng máy; thêm ở giai đoạn 7) | `TOO_MANY_REQUESTS` |
 | 500 | Lỗi máy chủ | `SERVER_ERROR` |
 
 ```json

@@ -7,6 +7,7 @@ import { register, login, me } from '../controllers/authController.js';
 import * as lessons from '../controllers/lessonController.js';
 import { uploadFile, createModel, patchModel, putPreview } from '../controllers/adminModelController.js';
 import { requireAuth, requireRole } from '../middlewares/auth.js';
+import { loginLimit } from '../middlewares/loginLimit.js';
 
 export const apiRouter = Router();
 const teacher = [requireAuth, requireRole('TEACHER')];
@@ -16,7 +17,7 @@ apiRouter.get('/health', getHealth);
 
 // Tài khoản (F01, F02)
 apiRouter.post('/auth/register', register);
-apiRouter.post('/auth/login', login);
+apiRouter.post('/auth/login', loginLimit, login);
 apiRouter.get('/auth/me', requireAuth, me);
 
 // Thư viện mô hình (F41, F23); /search đặt trước /:id

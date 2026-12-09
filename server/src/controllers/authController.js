@@ -24,8 +24,12 @@ export async function login(req, res) {
   const user = await findUserByEmail(req.app.locals.db, input.email);
   // Luôn so sánh mật khẩu (kể cả khi không có email) và báo chung một câu, không lộ email nào đã đăng ký
   const ok = await verifyPassword(input.password, user?.password_hash);
-  if (!user || !ok) return res.status(401).json({ error: 'Email hoặc mật khẩu không đúng', code: 'UNAUTHORIZED' });
+  if (!user || !ok) {
+    req.loginFailed?.(); // đếm lần sai (middlewares/loginLimit.js)
+    return res.status(401).json({ error: 'Email hoặc mật khẩu không đúng', code: 'UNAUTHORIZED' });
+  }
   if (user.is_locked) return res.status(403).json({ error: 'Tài khoản đã bị khoá', code: 'ACCOUNT_LOCKED' });
+  req.loginSucceeded?.();
   res.json(session(user));
 }
 

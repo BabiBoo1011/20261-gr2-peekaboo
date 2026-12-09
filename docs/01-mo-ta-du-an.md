@@ -450,9 +450,9 @@ Vì mô hình ngôn ngữ chạy trên máy cá nhân, **đã chốt (CV2.7)**: 
 
 | Mã | Công việc | Đầu ra |
 | --- | --- | --- |
-| CV7.1 | Chuẩn bị cấu hình chạy cho bản demo (biến môi trường, dữ liệu mẫu, tài khoản mẫu) | Hướng dẫn chạy |
-| CV7.2 | Cấu hình đường hầm, kiểm tra mở đường liên kết chia sẻ từ điện thoại và máy khác | Địa chỉ demo |
-| CV7.3 | Chuẩn bị sẵn 3–5 bài giảng mẫu đã sinh để demo không phụ thuộc thời gian sinh | Bài giảng mẫu |
+| CV7.1 | ✅Chuẩn bị cấu hình chạy cho bản demo (biến môi trường, dữ liệu mẫu, tài khoản mẫu) | Hướng dẫn chạy: [docs/11](11-huong-dan-demo.md) |
+| CV7.2 | ⏳Cấu hình đường hầm, kiểm tra mở đường liên kết chia sẻ từ điện thoại và máy khác (đã có lệnh `npm run tunnel`; chờ thử từ điện thoại) | Địa chỉ demo |
+| CV7.3 | ✅Chuẩn bị sẵn 3–5 bài giảng mẫu đã sinh để demo không phụ thuộc thời gian sinh | `database/demo-lessons.json`, `npm run seed-demo` |
 
 **Mốc M5:** ứng dụng web hoạt động đủ các chức năng Must và phần lớn Should; mở được bài giảng chia sẻ từ thiết bị khác.
 

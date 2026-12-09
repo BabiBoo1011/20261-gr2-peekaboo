@@ -20,5 +20,7 @@ export const OLLAMA_TIMEOUT_MS = Number(process.env.OLLAMA_TIMEOUT_MS ?? 120000)
 
 // Thư viện mô hình 3D dùng chung với scripts/ (giai đoạn 1)
 export const MODELS_DIR = path.join(ROOT, 'assets/models');
+// Bản build của client (npm run build-client); có thì server phục vụ luôn giao diện ở cổng PORT (CV7.1)
+export const CLIENT_DIST = path.join(ROOT, 'client/dist');
 // Mô hình và ảnh xem trước do quản trị viên tải lên (F40, CV6.9); không đưa lên Git
 export const UPLOADS_DIR = process.env.UPLOADS_DIR ? path.resolve(process.env.UPLOADS_DIR) : path.join(ROOT, 'assets/uploads');
