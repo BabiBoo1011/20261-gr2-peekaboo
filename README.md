@@ -57,11 +57,11 @@ Giáo viên chỉ cần mô tả nội dung bài học bằng lời; hệ thốn
    node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
    ```
 
-3. Cài thư viện cho server và client:
+3. Cài thư viện cho server và client (vào hẳn từng thư mục; trong PowerShell, `npm --prefix … install` báo lỗi không tìm thấy package.json):
 
    ```bash
-   npm --prefix server install
-   npm --prefix client install
+   cd server; npm install; cd ..
+   cd client; npm install; cd ..
    ```
 
    Nạp thư viện mô hình từ `catalog.json` vào bảng `models` (chạy lại mỗi khi `catalog.json` thay đổi):

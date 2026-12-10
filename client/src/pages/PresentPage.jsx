@@ -34,11 +34,13 @@ export default function PresentPage({ shared = false }) {
   if (!lesson) return <p className="loading">Đang tải bài giảng…</p>
   // Thoát: quay lại màn hình vừa mở trình chiếu (danh sách hoặc soạn slide); mở thẳng link thì về trang soạn
   const exit = () => (location.key !== 'default' ? navigate(-1) : navigate(`/lessons/${id}`))
+  // Mở từ màn hình soạn thì vào thẳng slide đang soạn; mở từ danh sách hoặc link chia sẻ thì vào slide mở đầu
+  const startSlide = Number(search.get('slide') ?? 0) || 0
   return (
     <Presenter
       lesson={lesson}
       models={lesson.models}
-      startIndex={Number(search.get('slide') ?? 1) - 1}
+      startSlide={startSlide}
       onExit={shared ? undefined : exit}
     />
   )

@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Grid, Html, OrbitControls, PerspectiveCamera, Text, TransformControls, useGLTF } from '@react-three/drei'
-import { Color, MathUtils, Vector3 } from 'three'
+import { ContactShadows, Grid, Html, OrbitControls, PerspectiveCamera, Text, TransformControls, useGLTF } from '@react-three/drei'
+import { CanvasTexture, Color, MathUtils, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
 import { CAMERA_FOV_DEG } from '../../../shared/layout/camera.js'
 import { TEXT_CARD_BBOX } from '../../../shared/layout/place.js'
 
@@ -168,6 +168,67 @@ function Gizmo({ object, mode, draggingRef, onChange }) {
   )
 }
 
+// Sàn kiểu "sân khấu" khi trình chiếu cho học sinh: lát ô màu kem (cỡ ô theo độ rộng của cảnh, giúp ước lượng khoảng cách),
+// mờ dần ra rìa để hoà vào nền trời của trang
+function canvasTexture(size, draw) {
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  draw(c.getContext('2d'), size)
+  const t = new CanvasTexture(c)
+  t.colorSpace = SRGBColorSpace
+  return t
+}
+
+function useFloorTextures(radius, tile) {
+  const tiles = useMemo(() => {
+    const t = canvasTexture(128, (g, n) => {
+      g.fillStyle = '#fbe9c8'
+      g.fillRect(0, 0, n, n)
+      g.fillStyle = '#f7e2bd'
+      g.fillRect(0, 0, n / 2, n / 2)
+      g.fillRect(n / 2, n / 2, n / 2, n / 2)
+    })
+    t.wrapS = t.wrapT = RepeatWrapping
+    // Mỗi ảnh kẻ 2 × 2 ô nên một lần lặp ảnh = 2 ô
+    t.repeat.set(radius / tile, radius / tile)
+    return t
+  }, [radius, tile])
+  const fade = useMemo(() => canvasTexture(256, (g, n) => {
+    const grad = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2)
+    grad.addColorStop(0, '#fff')
+    grad.addColorStop(0.5, '#fff')
+    grad.addColorStop(1, '#000')
+    g.fillStyle = grad
+    g.fillRect(0, 0, n, n)
+  }), [])
+  return { tiles, fade }
+}
+
+// Độ rộng của cảnh trên mặt sàn (m), để đặt sàn và bóng đổ vừa với các vật
+function sceneExtent(objects, models) {
+  let r = 0.5
+  for (const o of objects) {
+    const [w, , d] = models.find((m) => m.id === o.modelId)?.bbox ?? TEXT_CARD_BBOX
+    r = Math.max(r, Math.hypot(o.position[0], o.position[2]) + (Math.max(w, d) * o.scale) / 2)
+  }
+  return r
+}
+
+function Stage({ extent }) {
+  const floor = Math.max(3, extent * 3.2)
+  // Cảnh nhỏ (quả bóng trong hộp) thì ô nhỏ, cảnh lớn (đồ đạc) thì ô lớn hơn
+  const { tiles, fade } = useFloorTextures(floor, MathUtils.clamp(extent * 0.3, 0.08, 0.5))
+  return (
+    <>
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.002, 0]}>
+        <circleGeometry args={[floor, 64]} />
+        <meshBasicMaterial map={tiles} alphaMap={fade} transparent depthWrite={false} />
+      </mesh>
+      <ContactShadows position={[0, 0.001, 0]} scale={extent * 3} far={Math.max(1.5, extent * 2)} blur={2.4} opacity={0.5} resolution={512} color="#6b4f2a" />
+    </>
+  )
+}
+
 /**
  * Cảnh 3D của một slide theo shared/schemas/scene.schema.json; camera mặc định do bộ sắp xếp chọn (CV5.7).
  * Giữ một Canvas cho mọi slide, chỉ thay nội dung bên trong: tạo lại Canvas mỗi lần đổi slide làm trình duyệt
@@ -176,8 +237,10 @@ function Gizmo({ object, mode, draggingRef, onChange }) {
  *   resetToken:  tăng lên để đưa camera về góc mặc định
  *   selectedKey, onSelect(key | null): chọn vật (F34, F24); bubble: nội dung bong bóng trên vật được chọn
  *   transformMode ('translate' | 'rotate' | 'scale'), onObjectChange(key, { position, rotationY, scale }): chế độ soạn (F24)
+ *   variant: 'grid' (màn hình soạn: lưới đo khoảng cách) hoặc 'stage' (trình chiếu: sàn, bóng đổ, nền trong suốt
+ *            để thấy nền màu của trang)
  */
-export default function LessonScene({ scene, sceneKey, resetToken = 0, models = [], selectedKey = null, onSelect, bubble, transformMode = null, onObjectChange }) {
+export default function LessonScene({ scene, sceneKey, resetToken = 0, models = [], selectedKey = null, onSelect, bubble, transformMode = null, onObjectChange, variant = 'grid' }) {
   const { camera, objects } = scene
   const draggingRef = useRef(false)
   const [objects3d, setObjects3d] = useState(() => new Map())
@@ -192,13 +255,13 @@ export default function LessonScene({ scene, sceneKey, resetToken = 0, models = 
   const candidate = transformMode && selectedKey ? objects3d.get(selectedKey) : null
   const selectedObject = candidate?.parent ? candidate : null // chỉ gắn khi vật còn nằm trong cảnh
   return (
-    <Canvas onPointerMissed={() => onSelect?.(null)}>
+    <Canvas onPointerMissed={() => onSelect?.(null)} gl={{ alpha: variant === 'stage' }}>
       <PerspectiveCamera makeDefault fov={CAMERA_FOV_DEG} position={camera.position} near={0.01} far={200} />
       <OrbitControls makeDefault target={camera.target} enabled />
       <CameraRig camera={camera} sceneKey={sceneKey} resetToken={resetToken} />
-      <color attach="background" args={['#f3f2ee']} />
-      <hemisphereLight args={['#ffffff', '#9a9a9a', 2.2]} />
-      <directionalLight position={[2, 4, 3]} intensity={2} />
+      {variant === 'grid' && <color attach="background" args={['#f3f2ee']} />}
+      <hemisphereLight args={['#ffffff', variant === 'stage' ? '#c9a77a' : '#9a9a9a', 2.2]} />
+      <directionalLight position={[2, 4, 3]} intensity={variant === 'stage' ? 2.3 : 2} />
       <Suspense fallback={null}>
         <group key={sceneKey}>
           {objects.map((o) => (
@@ -219,7 +282,9 @@ export default function LessonScene({ scene, sceneKey, resetToken = 0, models = 
         <Gizmo key={`${sceneKey}-${selectedKey}`} object={selectedObject} mode={transformMode} draggingRef={draggingRef}
           onChange={(v) => onObjectChange?.(selectedKey, v)} />
       )}
-      <Grid infiniteGrid cellSize={0.1} sectionSize={1} fadeDistance={20} cellColor="#d6d3cb" sectionColor="#b9b5aa" />
+      {variant === 'stage'
+        ? <Stage key={sceneKey} extent={sceneExtent(objects, models)} />
+        : <Grid infiniteGrid cellSize={0.1} sectionSize={1} fadeDistance={20} cellColor="#d6d3cb" sectionColor="#b9b5aa" />}
     </Canvas>
   )
 }
