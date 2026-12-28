@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { LogoMark } from '../components/Logo.jsx'
 
 const MIN_PASSWORD = 8 // BR12, kiểm tra lại ở server
 
@@ -34,7 +35,7 @@ export default function AuthPage({ mode }) {
   return (
     <main className="auth">
       <form className="auth-card" onSubmit={submit}>
-        <h1>Peekaboo</h1>
+        <h1><LogoMark />Peekaboo</h1>
         <p className="auth-sub">{isRegister ? 'Tạo tài khoản giáo viên' : 'Đăng nhập để soạn bài giảng'}</p>
         {!isRegister && notice && <p className="warning">{notice}</p>}
         <label>

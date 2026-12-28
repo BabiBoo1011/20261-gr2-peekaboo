@@ -4,6 +4,7 @@
 // câu mẫu, nghĩa tiếng Việt theo mẫu cố định (quyết định giai đoạn 3).
 import { PREPOSITIONS } from './constants.js';
 import { layoutScene } from './layout/index.js';
+import { challengeStart } from './layout/spatial.js';
 import { buildNameMap, sentenceVi, wordVi } from './vietnamese.js';
 
 // Câu mẫu dạng cố định, ghép từ quan hệ (quyết định 1 giai đoạn 3)
@@ -134,6 +135,21 @@ export function quizRound(slide, library, random = Math.random) {
     const r = slide.scene.relations[0];
     const sentenceOf = (p) => buildSentence(p === 'between' ? { ...r, relation: p } : { subject: r.subject, relation: p, object: r.object });
     return { scene: s.scene, answer: s.sentence, options: shuffle([preposition, ...others], random).map(sentenceOf) };
+  }
+  return null;
+}
+
+/**
+ * Một lượt bài tập "đặt vật đúng chỗ" (F37): chọn giới từ (cho trước, hoặc ngẫu nhiên trong các giới từ đặt được),
+ * dời vật được đặt ra xa để học sinh tự kéo vào. Trả về { scene, relation, sentence } hoặc null nếu không đặt được.
+ */
+export function challengeRound(slide, library, preposition = null, random = Math.random) {
+  const byId = new Map(library.map((m) => [m.id, m]));
+  const candidates = preposition ? [preposition] : shuffle(allowedPrepositions(slide), random);
+  for (const p of candidates) {
+    const { slide: s, layout } = changePreposition(slide, p, library);
+    if (!placedWell(layout, p)) continue;
+    return { scene: challengeStart(s.scene, byId), relation: s.scene.relations[0], sentence: s.sentence };
   }
   return null;
 }

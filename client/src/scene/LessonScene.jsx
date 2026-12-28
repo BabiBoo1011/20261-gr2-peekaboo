@@ -1,11 +1,15 @@
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Grid, Html, OrbitControls, PerspectiveCamera, Text, TransformControls, useGLTF } from '@react-three/drei'
-import { CanvasTexture, Color, MathUtils, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
+import { CanvasTexture, Color, MathUtils, RepeatWrapping, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { CAMERA_FOV_DEG } from '../../../shared/layout/camera.js'
 import { TEXT_CARD_BBOX } from '../../../shared/layout/place.js'
+import { landingPoint, landingRegions } from '../../../shared/layout/spatial.js'
+import Room, { slideRoom } from './Room.jsx'
 
 const HIGHLIGHT = new Color('#2f6fd6')
+// Kiểu dữ liệu khi kéo một mô hình từ thư viện vào cảnh (màn hình soạn): thả lên vật nào thì thay vật đó
+export const MODEL_DRAG_TYPE = 'application/x-peekaboo-model'
 const SPEED = 8 // tốc độ vật trượt tới vị trí mới (F35); càng lớn càng nhanh
 
 // Một mô hình: bản sao riêng (kể cả vật liệu) để tô sáng vật được chọn không lan sang slide khác
@@ -51,7 +55,7 @@ function TextCard({ label, selected }) {
  * Một vật trong cảnh: tâm đáy ở position, tỉ lệ scale, xoay rotationY (độ) — quy ước docs/10, mục 1.
  * Khi vị trí đích đổi (đổi giới từ, F35), vật trượt mượt tới chỗ mới thay vì nhảy.
  */
-function SceneObject({ object, selected, onSelect, draggingRef, setRef, bubble, height }) {
+function SceneObject({ object, selected, onSelect, onGrab, draggingRef, setRef, bubble, height }) {
   const group = useRef()
   const target = useMemo(() => ({ p: new Vector3(...object.position), s: object.scale, r: MathUtils.degToRad(object.rotationY) }), [object])
   useLayoutEffect(() => {
@@ -81,8 +85,9 @@ function SceneObject({ object, selected, onSelect, draggingRef, setRef, bubble, 
     <group
       ref={group}
       onClick={onSelect && ((e) => { e.stopPropagation(); onSelect(object.key) })}
-      onPointerOver={onSelect && ((e) => { e.stopPropagation(); document.body.style.cursor = 'pointer' })}
-      onPointerOut={onSelect && (() => { document.body.style.cursor = '' })}
+      onPointerDown={onGrab && ((e) => { e.stopPropagation(); onGrab(e) })}
+      onPointerOver={(onSelect || onGrab) && ((e) => { e.stopPropagation(); document.body.style.cursor = onGrab ? 'grab' : 'pointer' })}
+      onPointerOut={(onSelect || onGrab) && (() => { document.body.style.cursor = '' })}
     >
       {object.modelId ? <ModelMesh modelId={object.modelId} selected={selected} /> : <TextCard label={object.key} selected={selected} />}
       {selected && bubble && (
@@ -168,6 +173,65 @@ function Gizmo({ object, mode, draggingRef, onChange }) {
   )
 }
 
+/**
+ * Kéo vật bằng chuột hoặc ngón tay trong bài tập "đặt vật đúng chỗ" (F37): vật đi theo con trỏ trên sàn, gặp mặt bàn,
+ * lòng hộp thì đứng lên mặt đó (shared/layout/spatial.js). Trong lúc kéo tắt xoay camera; thả tay thì báo vị trí mới.
+ */
+function DragController({ active, group, objects, models, dragKey, onHoverKey, onEnd, draggingRef, limit }) {
+  const gl = useThree((s) => s.gl)
+  const camera = useThree((s) => s.camera)
+  const raycaster = useThree((s) => s.raycaster)
+  const controls = useThree((s) => s.controls)
+  const regions = useMemo(() => landingRegions(objects, new Map(models.map((m) => [m.id, m])), dragKey), [objects, models, dragKey])
+  // Vòng tròn dưới chân vật đang kéo: cho thấy vật đứng ở đâu trên sàn (tránh nhầm "xa phía sau" với "trên nóc")
+  const marker = useRef()
+  const o = objects.find((x) => x.key === dragKey)
+  const m = models.find((x) => x.id === o?.modelId)
+  const radius = (Math.max((m?.bbox ?? TEXT_CARD_BBOX)[0], (m?.bbox ?? TEXT_CARD_BBOX)[2]) * (o?.scale ?? 1)) * 0.7
+  useEffect(() => {
+    if (!active || !group) return
+    const el = gl.domElement
+    let last = null
+    if (controls) controls.enabled = false
+    draggingRef.current = true
+    document.body.style.cursor = 'grabbing'
+    const move = (e) => {
+      const r = el.getBoundingClientRect()
+      raycaster.setFromCamera(new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera)
+      const { origin, direction } = raycaster.ray
+      const p = landingPoint(origin.toArray(), direction.toArray(), regions)
+      if (!p || Math.hypot(p.position[0], p.position[2]) > limit) return
+      last = p
+      group.position.set(...p.position)
+      if (marker.current) {
+        marker.current.visible = true
+        marker.current.position.set(p.position[0], p.position[1] + 0.003, p.position[2])
+      }
+      onHoverKey(p.on)
+    }
+    const up = () => {
+      if (controls) controls.enabled = true
+      document.body.style.cursor = ''
+      onHoverKey(null)
+      if (marker.current) marker.current.visible = false
+      onEnd(last?.position ?? null)
+      setTimeout(() => { draggingRef.current = false }, 150)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up, { once: true })
+    return () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+    }
+  }, [active, group, gl, camera, raycaster, controls, regions, onHoverKey, onEnd, draggingRef, limit])
+  return (
+    <mesh ref={marker} visible={false} rotation-x={-Math.PI / 2}>
+      <ringGeometry args={[radius * 0.8, radius, 40]} />
+      <meshBasicMaterial color="#2f6fd6" transparent opacity={0.6} depthTest={false} />
+    </mesh>
+  )
+}
+
 // Sàn kiểu "sân khấu" khi trình chiếu cho học sinh: lát ô màu kem (cỡ ô theo độ rộng của cảnh, giúp ước lượng khoảng cách),
 // mờ dần ra rìa để hoà vào nền trời của trang
 function canvasTexture(size, draw) {
@@ -214,7 +278,19 @@ function sceneExtent(objects, models) {
   return r
 }
 
-function Stage({ extent }) {
+function Stage({ extent, room }) {
+  if (room) {
+    // Cả bài trong một phòng (room.bounds do trang trình chiếu tính) hoặc một góc phòng cho riêng slide
+    const bounds = room.bounds ?? slideRoom(extent, room.height, room.word)
+    const span = room.bounds ? Math.max(bounds.right - bounds.left, bounds.front - bounds.back) : extent * 3
+    const center = room.bounds ? [(bounds.left + bounds.right) / 2, 0.001, (bounds.back + bounds.front) / 2] : [0, 0.001, 0]
+    return (
+      <>
+        <Room topic={room.topic} bounds={bounds} />
+        <ContactShadows position={center} scale={span} far={Math.max(1.5, extent * 2)} blur={2.4} opacity={0.45} resolution={1024} color="#6b4f2a" />
+      </>
+    )
+  }
   const floor = Math.max(3, extent * 3.2)
   // Cảnh nhỏ (quả bóng trong hộp) thì ô nhỏ, cảnh lớn (đồ đạc) thì ô lớn hơn
   const { tiles, fade } = useFloorTextures(floor, MathUtils.clamp(extent * 0.3, 0.08, 0.5))
@@ -229,6 +305,45 @@ function Stage({ extent }) {
   )
 }
 
+// Nhận mô hình kéo từ thư viện (HTML5 drag-and-drop) và tìm vật nằm dưới con trỏ bằng tia chiếu từ camera
+function DropTarget({ objects3d, onHover, onDrop }) {
+  const gl = useThree((s) => s.gl)
+  const camera = useThree((s) => s.camera)
+  const raycaster = useThree((s) => s.raycaster)
+  useEffect(() => {
+    const el = gl.domElement
+    const keyAt = (e) => {
+      const r = el.getBoundingClientRect()
+      raycaster.setFromCamera(new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera)
+      let best = null
+      let dist = Infinity
+      for (const [key, obj] of objects3d) {
+        const hit = obj.parent && raycaster.intersectObject(obj, true)[0]
+        if (hit && hit.distance < dist) { dist = hit.distance; best = key }
+      }
+      return best
+    }
+    const accepts = (e) => e.dataTransfer?.types.includes(MODEL_DRAG_TYPE)
+    const over = (e) => { if (!accepts(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; onHover(keyAt(e)) }
+    const leave = () => onHover(null)
+    const drop = (e) => {
+      if (!accepts(e)) return
+      e.preventDefault()
+      onHover(null)
+      onDrop(e.dataTransfer.getData(MODEL_DRAG_TYPE), keyAt(e))
+    }
+    el.addEventListener('dragover', over)
+    el.addEventListener('dragleave', leave)
+    el.addEventListener('drop', drop)
+    return () => {
+      el.removeEventListener('dragover', over)
+      el.removeEventListener('dragleave', leave)
+      el.removeEventListener('drop', drop)
+    }
+  }, [gl, camera, raycaster, objects3d, onHover, onDrop])
+  return null
+}
+
 /**
  * Cảnh 3D của một slide theo shared/schemas/scene.schema.json; camera mặc định do bộ sắp xếp chọn (CV5.7).
  * Giữ một Canvas cho mọi slide, chỉ thay nội dung bên trong: tạo lại Canvas mỗi lần đổi slide làm trình duyệt
@@ -237,10 +352,20 @@ function Stage({ extent }) {
  *   resetToken:  tăng lên để đưa camera về góc mặc định
  *   selectedKey, onSelect(key | null): chọn vật (F34, F24); bubble: nội dung bong bóng trên vật được chọn
  *   transformMode ('translate' | 'rotate' | 'scale'), onObjectChange(key, { position, rotationY, scale }): chế độ soạn (F24)
- *   variant: 'grid' (màn hình soạn: lưới đo khoảng cách) hoặc 'stage' (trình chiếu: sàn, bóng đổ, nền trong suốt
- *            để thấy nền màu của trang)
+ *   variant: 'grid' (lưới đo khoảng cách, nền xám) hoặc 'stage' (sàn, bóng đổ, nền trong suốt để thấy nền màu của trang)
+ *   showGrid: thêm lưới lên sàn kiểu 'stage' (màn hình soạn, khi đang kéo, xoay vật)
+ *   onDropModel(modelId, key | null): thả một mô hình kéo từ thư viện lên vật key (màn hình soạn)
+ *   room: { topic, word, bounds? } — phông phòng theo chủ đề (Room.jsx) thay cho sàn trống, kiểu 'stage';
+ *         có bounds thì vẽ một phòng lớn cho cả bài (các slide đứng cạnh nhau trong cùng phòng)
+ *   dragKey, onDragEnd(key, position): cho kéo vật dragKey trên sàn, mặt bàn, lòng hộp (bài tập F37)
  */
-export default function LessonScene({ scene, sceneKey, resetToken = 0, models = [], selectedKey = null, onSelect, bubble, transformMode = null, onObjectChange, variant = 'grid' }) {
+export default function LessonScene({ scene, sceneKey, resetToken = 0, models = [], selectedKey = null, onSelect, bubble, transformMode = null, onObjectChange, variant = 'grid', showGrid = false, onDropModel, dragKey = null, onDragEnd, room = null }) {
+  const [dropKey, setDropKey] = useState(null)
+  const [grabbing, setGrabbing] = useState(false)
+  const endDrag = useCallback((position) => {
+    setGrabbing(false)
+    if (position) onDragEnd?.(dragKey, position)
+  }, [dragKey, onDragEnd])
   const { camera, objects } = scene
   const draggingRef = useRef(false)
   const [objects3d, setObjects3d] = useState(() => new Map())
@@ -251,11 +376,21 @@ export default function LessonScene({ scene, sceneKey, resetToken = 0, models = 
     next.delete(key)
     return next
   }), [])
+  // Cỡ phòng tính một lần cho mỗi slide (không đổi khi vật trượt, khi làm bài tập kéo thả) để tường không nhảy
+  const sizeRef = useRef(null)
+  if (sizeRef.current?.key !== sceneKey) {
+    sizeRef.current = {
+      key: sceneKey,
+      extent: sceneExtent(objects, models),
+      height: Math.max(0.3, ...objects.map((o) => (models.find((m) => m.id === o.modelId)?.bbox ?? TEXT_CARD_BBOX)[1] * o.scale)),
+    }
+  }
+  const roomSize = sizeRef.current
   const heightOf = (o) => (models.find((m) => m.id === o.modelId)?.bbox ?? TEXT_CARD_BBOX)[1] * o.scale
   const candidate = transformMode && selectedKey ? objects3d.get(selectedKey) : null
   const selectedObject = candidate?.parent ? candidate : null // chỉ gắn khi vật còn nằm trong cảnh
   return (
-    <Canvas onPointerMissed={() => onSelect?.(null)} gl={{ alpha: variant === 'stage' }}>
+    <Canvas onPointerMissed={() => onSelect?.(null)} gl={{ alpha: true }}>
       <PerspectiveCamera makeDefault fov={CAMERA_FOV_DEG} position={camera.position} near={0.01} far={200} />
       <OrbitControls makeDefault target={camera.target} enabled />
       <CameraRig camera={camera} sceneKey={sceneKey} resetToken={resetToken} />
@@ -268,8 +403,9 @@ export default function LessonScene({ scene, sceneKey, resetToken = 0, models = 
             <SceneObject
               key={o.key}
               object={o}
-              selected={o.key === selectedKey}
-              onSelect={onSelect}
+              selected={o.key === selectedKey || o.key === dropKey}
+              onSelect={o.key === dragKey ? undefined : onSelect}
+              onGrab={o.key === dragKey ? () => setGrabbing(true) : undefined}
               draggingRef={draggingRef}
               setRef={setRef}
               bubble={o.key === selectedKey ? bubble : null}
@@ -282,9 +418,15 @@ export default function LessonScene({ scene, sceneKey, resetToken = 0, models = 
         <Gizmo key={`${sceneKey}-${selectedKey}`} object={selectedObject} mode={transformMode} draggingRef={draggingRef}
           onChange={(v) => onObjectChange?.(selectedKey, v)} />
       )}
-      {variant === 'stage'
-        ? <Stage key={sceneKey} extent={sceneExtent(objects, models)} />
-        : <Grid infiniteGrid cellSize={0.1} sectionSize={1} fadeDistance={20} cellColor="#d6d3cb" sectionColor="#b9b5aa" />}
+      {variant === 'stage' && <Stage key={sceneKey} extent={roomSize.extent} room={room && { ...room, height: roomSize.height }} />}
+      {(variant === 'grid' || showGrid) && (
+        <Grid position={[0, 0.0005, 0]} infiniteGrid cellSize={0.1} sectionSize={1} fadeDistance={variant === 'grid' ? 20 : 8} cellColor="#d6d3cb" sectionColor="#b9b5aa" />
+      )}
+      {dragKey && (
+        <DragController active={grabbing} group={objects3d.get(dragKey)} objects={objects} models={models} dragKey={dragKey}
+          onHoverKey={setDropKey} onEnd={endDrag} draggingRef={draggingRef} limit={sceneExtent(objects, models) * 2} />
+      )}
+      {onDropModel && <DropTarget objects3d={objects3d} onHover={setDropKey} onDrop={onDropModel} />}
     </Canvas>
   )
 }

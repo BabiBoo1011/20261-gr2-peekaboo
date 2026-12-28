@@ -1,5 +1,6 @@
-import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router'
+import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router'
 import { useAuth } from './auth/AuthContext.jsx'
+import Logo from './components/Logo.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import LessonListPage from './pages/LessonListPage.jsx'
 import CreateLessonPage from './pages/CreateLessonPage.jsx'
@@ -39,11 +40,12 @@ function Layout() {
   return (
     <div className="app">
       <nav className="tabs">
-        <b className="logo">Peekaboo</b>
+        <Link to="/" className="logo-link" aria-label="Peekaboo – về trang chủ"><Logo /></Link>
         {links.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}
         <span className="user">
-          {user.displayName} <small>({ROLE_LABEL[user.role]})</small>
-          <button type="button" onClick={logout}>Đăng xuất</button>
+          <span className="avatar" aria-hidden>{user.displayName.trim().split(/s+/).pop()?.[0]?.toUpperCase()}</span>
+          <span>{user.displayName}<small>{ROLE_LABEL[user.role]}</small></span>
+          <button type="button" className="icon" onClick={logout}>Đăng xuất</button>
         </span>
       </nav>
       <Outlet />

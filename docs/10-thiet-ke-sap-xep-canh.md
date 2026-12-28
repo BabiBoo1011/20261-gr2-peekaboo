@@ -222,4 +222,22 @@ Hàm `layoutScene(quan hệ, tên vật → mô hình)` trong [`shared/layout/in
 | 10 cảnh RQ2 | Đúng cấu trúc JSON, đúng quan hệ, không chồng lấn, không phải tạm đặt bên cạnh, camera thấy đủ mọi vật (BR11), vật được đặt lộ ≥ 50% (trừ ngoại lệ đã biết: vật dưới gầm giường) |
 | Dời vật | Dời vật được đặt ra chỗ sai thì hàm kiểm tra phải chấm sai |
 
-Cùng các kiểm thử của từng bước (mục 1–9), toàn bộ kiểm thử của bộ sắp xếp cảnh chạy bằng `npm --prefix server run test:layout` (65 kiểm thử).
+Cùng các kiểm thử của từng bước (mục 1–9), toàn bộ kiểm thử của bộ sắp xếp cảnh chạy bằng `cd server; npm run test:layout` (gồm cả kiểm thử bài tập kéo thả ở mục 11).
+
+## 11. Bài tập "đặt vật đúng chỗ" khi trình chiếu (F37)
+
+Học sinh tự kéo vật theo câu (ví dụ *The cat is under the chair.*), hệ thống tự chấm. Mã ở [`shared/layout/spatial.js`](../shared/layout/spatial.js), giao diện ở [`Presenter.jsx`](../client/src/present/Presenter.jsx) (nút *✋ Tự đặt vật*) và [`LessonScene.jsx`](../client/src/scene/LessonScene.jsx) (`DragController`).
+
+| Bước | Cách làm |
+| --- | --- |
+| Ra đề | `challengeRound` (trong `slideEdit.js`) chọn giới từ đặt được thật (như đố vui), dựng cảnh đúng rồi `challengeStart` dời vật được đặt ra phía trước bên trái, xa đến mức **không thoả giới từ nào**; camera lùi ra để thấy cả chỗ xuất phát |
+| Kéo | Tia chiếu từ camera qua con trỏ; `landingPoint` dò các mặt có thể đứng, **từ cao xuống thấp**: mặt đỡ, lòng chứa (dò ở miệng nếu lòng hở, ở đáy nếu ngăn có trần như giá sách); tia cắt mặt phẳng ngang của mặt nào tại điểm nằm trong mặt đó thì vật đứng ở mặt đó, không thì đứng trên sàn. Nhìn chéo từ trên xuống nên tia tới sàn dưới gầm bàn cắt mặt phẳng mặt bàn ở **ngoài** mặt bàn — đi được xuống gầm. Vòng tròn xanh dưới chân vật cho biết vật đang đứng ở đâu |
+| Nam châm | Thả mà vật chạm vật khác (trẻ khó thả chính xác) thì `settle` cho vật trượt dần về tâm vùng gần nhất cùng độ cao (gầm, lòng chứa, mặt đỡ), tối đa bằng chiều rộng vật; vẫn chạm thì giữ nguyên để học sinh thấy |
+| Chấm | `describeRelations` chạy hàm kiểm tra quan hệ (mục 8) với **cả 7 giới từ** → danh sách giới từ đang đúng. Đúng giới từ của đề thì khen và đọc câu; sai thì nói vật **đang** ở đâu (*Bây giờ: The cat is next to the chair.*), chạm vật khác thì nhắc kéo ra, ở xa thì nhắc kéo lại gần |
+
+Vì chấm bằng hàm kiểm tra (độc lập với luật đặt vật), bài tập cũng là một cách kiểm tra hàm kiểm tra: mọi cảnh bộ sắp xếp tạo ra phải được nhận ra **đúng một** giới từ — đúng giới từ đã dùng ([`layoutSpatial.test.js`](../server/tests/layoutSpatial.test.js)).
+
+## 12. Phông phòng và "cả bài trong một phòng"
+
+- **Phông theo chủ đề** ([`Room.jsx`](../client/src/scene/Room.jsx)): góc phòng kiểu nhà búp bê — sàn, tường sau (−Z), tường trái (−X), đúng hai bức tường camera mặc định nhìn thấy. Lớp học có bảng đen viết giới từ của slide (xoá khi đố vui, làm bài tập để không lộ đáp án), nhà và đồ chơi có tranh treo, đồ ăn lát gạch, con vật là bãi cỏ có hàng rào và cây. Chủ đề của bài là chủ đề gặp nhiều nhất trong các vật. Tường chỉ vẽ mặt quay vào phòng nên xoay ra sau thì tường tự ẩn. Phông chỉ để trang trí, không tham gia bố cục hay chấm quan hệ.
+- **Cả bài trong một phòng** ([`shared/layout/world.js`](../shared/layout/world.js), nút 🏠 khi trình chiếu, mặc định bật): các slide đứng cạnh nhau dọc tường sau, mỗi slide một góc, cách nhau theo độ rộng cảnh (bên trái chừa rộng hơn cho chỗ xuất phát của bài tập kéo thả). Chỉ **dời cả cụm** theo trục X nên bố cục bên trong mỗi slide và mọi kiểm tra quan hệ giữ nguyên. Chuyển slide thì camera bay sang góc kế bên; slide mở đầu, tổng kết dùng camera nhìn bao quát cả phòng. Camera mỗi góc giữ góc lệch do bộ sắp xếp chọn nhưng đứng xa ít nhất 2,4 m và không dốc quá 36° (riêng *in* 50° để nhìn vào lòng hộp), để cảnh nhỏ vẫn thấy tường và đồ của các slide bên cạnh. Bấm vào vật của slide khác thì chuyển sang slide đó.

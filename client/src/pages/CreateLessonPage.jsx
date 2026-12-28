@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { getGenerationJob, startGeneration } from '../api/client.js'
 import { PREPOSITIONS } from '../../../shared/constants.js'
 
@@ -15,7 +15,9 @@ const ESTIMATE_S = 60 // NFR01: khoảng 60 giây cho một bài
 // Màn hình 2 – Tạo bài giảng (F10, F14): 2a nhập mô tả → 2b đang sinh → tự chuyển sang soạn slide; 2c lỗi
 export default function CreateLessonPage() {
   const navigate = useNavigate()
-  const [form, setForm] = useState({ request: '', grade: '3', slideCount: '5' })
+  const location = useLocation()
+  // Mô tả gõ sẵn ở ô "Hôm nay cô dạy gì?" trên trang chủ
+  const [form, setForm] = useState({ request: location.state?.request ?? '', grade: '3', slideCount: '5' })
   const [job, setJob] = useState(null)
   const [error, setError] = useState(null)
   const timer = useRef(null)

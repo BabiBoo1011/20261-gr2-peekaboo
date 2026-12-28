@@ -30,6 +30,35 @@ function CardMenu({ lesson, onShare, onDelete }) {
   )
 }
 
+const HERO_IDEAS = [
+  ['In, on, under', 'Bài học về in, on, under cho lớp 3, dùng đồ vật trong lớp học'],
+  ['Con vật', 'Giới từ behind, in front of, next to với các con vật'],
+  ['Đồ chơi', 'Ôn tập đủ 7 giới từ với đồ chơi cho lớp 4'],
+  ['Phòng khách', 'Bài học về between và next to trong phòng khách'],
+]
+
+// Dải đầu trang: gõ mô tả bài học là sang thẳng màn hình tạo bài (như ô "Bạn muốn thiết kế gì?" của Canva)
+function Hero() {
+  const navigate = useNavigate()
+  const [request, setRequest] = useState('')
+  const go = (text) => navigate('/lessons/new', { state: { request: text } })
+  return (
+    <section className="hero">
+      <img className="hero-peek left" src="/previews/cat.png" alt="" />
+      <img className="hero-peek right" src="/previews/teddy-bear.png" alt="" />
+      <h1>Hôm nay cô dạy gì?</h1>
+      <p>Mô tả bài học bằng lời, Peekaboo soạn sẵn các slide có cảnh 3D.</p>
+      <form className="hero-form" onSubmit={(e) => { e.preventDefault(); go(request.trim()) }}>
+        <input value={request} onChange={(e) => setRequest(e.target.value)} placeholder="Ví dụ: con mèo ở dưới gầm bàn, quả bóng trong hộp…" aria-label="Mô tả bài học" />
+        <button type="submit" className="primary">Tạo bài giảng</button>
+      </form>
+      <div className="hero-chips">
+        {HERO_IDEAS.map(([label, text]) => <button type="button" key={label} onClick={() => go(text)}>{label}</button>)}
+      </div>
+    </section>
+  )
+}
+
 // Màn hình 1 – Danh sách bài giảng của giáo viên (F20): xem, tìm, mở, xoá
 export default function LessonListPage() {
   const navigate = useNavigate()
@@ -64,20 +93,18 @@ export default function LessonListPage() {
   const empty = lessons && !lessons.length && !q
   return (
     <main className="page-body">
+      <Hero />
       <div className="toolbar">
-        <h1>Bài giảng của tôi</h1>
+        <h2>Bài giảng của tôi</h2>
         {!empty && <input type="search" className="search" placeholder="Tìm theo tiêu đề…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Tìm bài giảng" />}
-        <Link className="button primary" to="/lessons/new">+ Tạo bài giảng</Link>
       </div>
       {error && <p className="error">{error}</p>}
       {!lessons && !error && <p className="loading">Đang tải…</p>}
 
       {empty && (
         <div className="empty">
-          <p className="empty-art" aria-hidden>🧸📦</p>
           <h2>Chưa có bài giảng nào</h2>
-          <p className="muted">Mô tả nội dung bài học bằng lời, Peekaboo sẽ tự soạn các slide có cảnh 3D minh hoạ giới từ.</p>
-          <Link className="button primary" to="/lessons/new">Tạo bài giảng đầu tiên</Link>
+          <p className="muted">Gõ mô tả bài học vào ô ở trên, hoặc bấm một gợi ý để tạo bài đầu tiên.</p>
         </div>
       )}
       {lessons && !lessons.length && q && <p className="muted">Không có bài giảng nào có tiêu đề chứa "{q}".</p>}
